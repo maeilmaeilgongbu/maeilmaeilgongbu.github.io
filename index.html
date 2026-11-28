@@ -480,6 +480,39 @@
   .profile-account{margin:2px 0 0;font-size:11.5px;font-weight:800;color:var(--muted)}
   .logout-btn{width:100%;background:var(--soft-bg);color:var(--ghost-ink)}
 
+  /* 데이터 백업·복원 (v1.9.4) */
+  .backup-desc{margin:0 2px 10px;font-size:12px;color:var(--muted);line-height:1.55;font-weight:600}
+  .backup-summary{margin:0 2px 12px;font-size:11.5px;font-weight:800;color:var(--primary-dark);font-variant-numeric:tabular-nums}
+  .backup-block{margin:0}
+  .backup-block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
+  .backup-block-head b{font-size:13px;font-weight:900;color:var(--ink)}
+  .backup-json{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.5;background:var(--soft-bg-2);color:var(--ghost-ink);min-height:64px;max-height:110px;padding:10px 12px;word-break:break-all;margin-bottom:8px}
+  .backup-actions{display:grid;gap:8px}
+  .backup-actions .btn-primary,.backup-actions .btn-ghost{width:100%}
+  .backup-file-btn{position:relative;display:flex;align-items:center;justify-content:center;width:100%;overflow:hidden;text-align:center}
+  .backup-file-btn input[type="file"]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;border:0;padding:0}
+  .backup-err{margin:8px 2px 0;font-size:11.5px;font-weight:800;color:var(--danger-ink);line-height:1.5}
+  .backup-err[hidden]{display:none}
+  .backup-state{margin:8px 2px 0;font-size:11.5px;font-weight:800;color:var(--mint-ink);line-height:1.5}
+  .backup-state[hidden]{display:none}
+  .backup-sep{height:1px;background:var(--line);margin:14px 0}
+  .auth-backup-row{display:flex;justify-content:center;margin-top:2px}
+
+  /* 내 계정(건호) 수치 · 무한 설정 (v1.9.4) */
+  .boost-current{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:0 2px 10px}
+  .boost-current[hidden]{display:none}
+  .boost-current > div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;background:var(--soft-bg-2);border-radius:11px;padding:7px 10px;min-width:0}
+  .boost-current span{font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .boost-current b{font-size:13px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .boost-current > div.wide{grid-column:1 / -1}
+  .boost-row .admin-line{margin-bottom:0}
+  .boost-row{margin-bottom:8px}
+  .boost-row .field label{margin-bottom:4px}
+  .boost-actions{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 0}
+  .boost-actions .btn-small,.boost-actions .btn-ghost{flex:1 1 auto;min-height:40px}
+  .boost-infinite-line{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
+  .boost-infinite-line .creator-chip{margin-left:auto}
+
   /* 관리(내 계정 전용) */
   .btn-primary[disabled],.btn-small[disabled],.btn-ghost[disabled],.btn-danger[disabled]{
     opacity:.45;box-shadow:none;cursor:not-allowed;
@@ -833,6 +866,7 @@
     </div>
     <p class="auth-note">아이디·이메일·전화번호 중 편한 것으로 로그인할 수 있어요. 간편 로그인은 실제 Google·네이버·카카오·삼성 로그인이 아니라, 이 기기에만 저장되는 로컬 로그인이에요.</p>
     <p class="auth-hint" id="auth-hint"></p>
+    <div class="auth-backup-row"><button class="auth-find-btn" id="btn-backup-open-auth" type="button">💾 데이터 백업 · 복원</button></div>
     <button class="btn-ghost" id="btn-owner-recover" type="button" style="width:100%;margin-top:10px" hidden>기본 관리자 계정 복구</button>
     <p class="auth-note" id="owner-recover-note" hidden>관리자 계정이 없어졌을 때 geonho(cnrqhr2881@gmail.com · 010-3918-5091) / 0000 기본 계정을 다시 만들어요.</p>
   </div>
@@ -1024,8 +1058,23 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title"><span aria-hidden="true">🏅</span>달성 배지</h2>
+        <div class="card-head">
+          <h2 class="card-title"><span aria-hidden="true">🏅</span>달성 배지</h2>
+          <span class="creator-chip" id="badge-count">0/11</span>
+        </div>
         <div class="badge-grid" id="badge-grid"></div>
+      </div>
+
+      <!-- 데이터 백업·복원 (v1.9.4): 로그인 상태와 상관없이 이 기기 데이터를 옮길 수 있다 -->
+      <div class="card backup-card" id="backup-card">
+        <div class="card-head">
+          <h2 class="card-title"><span aria-hidden="true">💾</span>데이터 백업·복원</h2>
+          <span class="creator-chip" id="backup-state-chip">이 기기 데이터</span>
+        </div>
+        <p class="backup-desc">지금 이 기기에 저장된 계정·출석·공부·친구 기록을 JSON으로 내보내 다른 폰이나 웹 주소로 옮길 수 있어요. 로그인하지 않아도 쓸 수 있어요.</p>
+        <p class="backup-summary" id="backup-summary">계정 0개 · 출석 0일</p>
+        <button class="btn-primary" id="btn-backup-open" type="button">백업 · 복원 열기</button>
+        <p class="admin-note">백업 JSON에는 계정 비밀번호도 함께 들어가요. 다른 사람에게 보내지 말고 본인 기기로 옮길 때만 써 주세요.</p>
       </div>
 
       <!-- 관리(관리자 계정 전용): cnrqhr2881@gmail.com / geonho 계정에서만 보인다 -->
@@ -1037,6 +1086,14 @@
         <p class="admin-note" id="creator-note">관리자 계정(geonho · cnrqhr2881@gmail.com 연동)으로 로그인했을 때만 보이는 관리 도구예요. 관리자 본인 계정은 조정 목록에 나오지 않고, 위에서 고른 다른 사람 계정의 포인트·연속 출석·비밀번호·이메일·전화번호를 조정하거나 그 계정을 정지·삭제할 수 있어요.</p>
 
         <div id="creator-panel">
+          <div class="admin-sep"></div>
+          <div class="admin-block">
+            <div class="admin-row"><span class="admin-label">데이터 백업 · 복원</span><span class="creator-chip" id="admin-backup-chip">이 기기</span></div>
+            <div class="admin-line">
+              <button class="btn-ghost" id="btn-admin-backup-open" type="button">데이터 백업·복원 열기</button>
+            </div>
+            <p class="admin-note">이 기기의 계정·출석·공부·친구 기록 전체를 JSON으로 내보내고, 백업 파일이나 붙여넣은 JSON으로 되돌릴 수 있어요. 로그인 화면에서도 같은 기능을 쓸 수 있어요.</p>
+          </div>
           <div class="admin-sep"></div>
           <div class="admin-block">
             <div class="admin-row"><span class="admin-label">조정할 계정</span><span class="creator-chip" id="admin-target-chip">다른 계정</span><span class="suspend-badge" id="admin-target-suspend" hidden>⛔ 정지됨</span></div>
@@ -1139,6 +1196,103 @@
           </div>
 
           <div class="admin-sep"></div>
+          <div class="admin-block" id="owner-boost-block">
+            <div class="admin-row">
+              <span class="admin-label">내 계정(건호) 수치 · 무한 설정</span>
+              <span class="creator-chip" id="owner-inf-chip">꺼짐</span>
+            </div>
+            <p class="admin-note">건호 계정 전용이에요. 삭제·정지 목록에서는 본인 계정이 빠져 있지만, 여기서는 내 계정의 수치를 직접 맞출 수 있어요. 숫자에 상한선은 없고 0 이상의 정수면 얼마든지 들어가요. 출석 달력의 실제 기록은 그대로 두고 화면 수치만 맞춰요.</p>
+
+            <label class="switch-row" for="owner-inf-toggle">
+              <span class="admin-label">전체 무한(∞) 모드</span>
+              <input type="checkbox" id="owner-inf-toggle" class="switch-input">
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+            <p class="admin-note">켜면 총 출석·연속 출석·최장 연속·포인트·보낸 응원·퀴즈 통과 세트·퀴즈로 받은 P·달성 배지가 화면(프로필·출석·친구 순위 등)에서 모두 ∞로 보여요. 퀴즈·타이머·출석은 그대로 안전하게 동작하고 기록도 쌓여요.</p>
+
+            <div class="boost-current" id="owner-boost-current">
+              <div><span>총 출석</span><b id="owner-now-total">0일</b></div>
+              <div><span>연속 출석</span><b id="owner-now-streak">0일</b></div>
+              <div><span>최장 연속</span><b id="owner-now-longest">0일</b></div>
+              <div><span>포인트</span><b id="owner-now-points">0P</b></div>
+              <div><span>보낸 응원</span><b id="owner-now-cheers">0회</b></div>
+              <div><span>퀴즈 통과</span><b id="owner-now-quizpassed">0세트</b></div>
+              <div><span>퀴즈로 받은 P</span><b id="owner-now-quizpoints">0P</b></div>
+              <div><span>달성 배지</span><b id="owner-now-badges">0/11</b></div>
+            </div>
+
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-total">총 출석 (일)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-total" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 1000">
+                  <button class="btn-ghost" id="btn-owner-fig-total" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-streak">연속 출석 (일)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-streak" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 365">
+                  <button class="btn-ghost" id="btn-owner-fig-streak" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-longest">최장 연속 (일)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-longest" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 500">
+                  <button class="btn-ghost" id="btn-owner-fig-longest" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-points">포인트 (P)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-points" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 999999999">
+                  <button class="btn-ghost" id="btn-owner-fig-points" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-cheers">보낸 응원 (회)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-cheers" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 1000">
+                  <button class="btn-ghost" id="btn-owner-fig-cheers" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-quizPassed">퀴즈 통과 세트</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-quizPassed" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 100">
+                  <button class="btn-ghost" id="btn-owner-fig-quizPassed" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-quizPoints">퀴즈로 받은 P</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-quizPoints" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 50000">
+                  <button class="btn-ghost" id="btn-owner-fig-quizPoints" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-actions">
+              <button class="btn-small" id="btn-owner-fig-all" type="button">입력한 수치 모두 적용</button>
+            </div>
+            <div class="admin-sep"></div>
+            <div class="admin-row"><span class="admin-label">달성 배지</span></div>
+            <div class="boost-actions">
+              <button class="btn-small" id="btn-owner-badges-all" type="button">배지 전체 달성</button>
+              <button class="btn-ghost" id="btn-owner-badges-clear" type="button">실제 기록 기준</button>
+            </div>
+            <p class="admin-note">‘배지 전체 달성’은 11개 배지를 모두 달성으로 표시해요. ‘실제 기록 기준’을 누르면 출석·응원·공부·퀴즈 기록으로 다시 계산해요.</p>
+            <div class="admin-sep"></div>
+            <button class="btn-danger" id="btn-owner-boost-reset" type="button">내 계정 수치 설정 모두 해제</button>
+            <p class="admin-note">무한 모드를 끄고 직접 맞춘 총 출석·연속·최장·퀴즈 수치·배지 표시를 실제 기록으로 되돌려요. 이미 올린 포인트와 보낸 응원 수는 0으로 만들지 않고 그대로 둬요.</p>
+          </div>
+
+          <div class="admin-sep"></div>
           <div class="admin-block">
             <div class="admin-row"><span class="admin-label">앱 이름 &amp; 상단 문구</span><span class="chip" id="cfg-app-chip">앱 전체 적용</span></div>
             <div class="cfg-grid">
@@ -1234,7 +1388,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.3</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.4</span></div>
         </div>
         <p class="ai-desc">매일 한 번 출석을 찍고, 11과목 퀴즈와 집중 타이머로 공부를 기록하고, 친구와 응원하며 하루의 습관을 이어 가는 앱이에요.</p>
         <dl class="ai-list">
@@ -1244,7 +1398,8 @@
           <div><dt>친구</dt><dd>이 기기에 가입된 계정을 아이디·이름·이메일·전화번호로 찾아 친구로 추가하고, 그 계정의 실제 포인트·연속 출석을 함께 봐요</dd></div>
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
-          <div><dt>버전</dt><dd>1.9.3</dd></div>
+          <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
+          <div><dt>버전</dt><dd>1.9.4</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1377,6 +1532,48 @@
   </div>
 </div>
 
+<!-- 데이터 백업·복원 시트 (v1.9.4) -->
+<div class="backdrop" id="sheet-backup" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-backup-title">
+    <div class="sheet-head">
+      <b id="sheet-backup-title">데이터 백업 · 복원</b>
+      <button class="sheet-close" id="sheet-backup-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="backup-summary" id="backup-info">이 기기에 저장된 계정·출석·공부·친구 기록을 JSON으로 옮겨요.</p>
+
+    <div class="backup-block">
+      <div class="backup-block-head"><b>① 내보내기 (백업)</b><span class="creator-chip" id="backup-size-chip">0B</span></div>
+      <p class="admin-note">지금 이 기기의 앱 데이터를 그대로 담아요. ‘클립보드에 복사’로 다른 주소에 붙여넣거나, 파일로 저장해 폰으로 옮길 수 있어요.</p>
+      <textarea class="backup-json" id="backup-json" readonly aria-label="백업 JSON 데이터" spellcheck="false"></textarea>
+      <div class="backup-actions">
+        <button class="btn-ghost" id="btn-backup-copy" type="button">클립보드에 복사</button>
+        <button class="btn-primary" id="btn-backup-download" type="button">백업 파일(.json) 저장</button>
+      </div>
+      <p class="backup-state" id="backup-copy-state" hidden></p>
+    </div>
+
+    <div class="backup-sep"></div>
+
+    <div class="backup-block">
+      <div class="backup-block-head"><b>② 가져오기 (복원)</b></div>
+      <p class="admin-note">다른 기기 주소에서 만든 백업을 이 기기에 되돌려요. 복원을 확인하면 지금 이 기기의 데이터는 백업 내용으로 바뀌어요.</p>
+      <div class="field">
+        <label for="backup-import-text">백업 JSON 붙여넣기</label>
+        <textarea id="backup-import-text" rows="3" spellcheck="false" autocomplete="off" placeholder="여기에 백업 JSON을 붙여넣으세요"></textarea>
+      </div>
+      <div class="backup-actions">
+        <button class="btn-primary" id="btn-backup-restore-text" type="button">붙여넣은 데이터로 복원</button>
+        <label class="btn-ghost backup-file-btn" for="backup-file-input">백업 파일(.json)로 복원
+          <input type="file" id="backup-file-input" accept=".json,application/json,text/plain,application/octet-stream">
+        </label>
+      </div>
+      <p class="backup-state" id="backup-file-state" hidden></p>
+      <p class="backup-err" id="backup-import-error" hidden></p>
+    </div>
+    <p class="admin-note">복원은 확인을 거친 뒤에 적용되고, 깨진 JSON이나 매일매일 백업이 아니면 아무것도 바꾸지 않아요.</p>
+  </div>
+</div>
+
 <!-- 확인 다이얼로그 -->
 <div class="backdrop center" id="confirm" hidden>
   <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
@@ -1398,7 +1595,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '1.9.3';
+  var APP_VERSION = '1.9.4';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -1407,6 +1604,18 @@
   var DEFAULT_QUIZ_REWARDS = { q1: 2, q2: 3, q3: 4, pass: 10, cap: 100 };
   var STUDY_PRESETS = [0, 15, 25, 50];
   var TIMER_MAX_SEC = 12 * 3600;
+  /* 데이터 백업·복원 (v1.9.4) */
+  var BACKUP_KIND = 'maeilmaeil-backup';
+  var BACKUP_FORMAT = 1;
+  var BACKUP_MAX_BYTES = 8 * 1024 * 1024;
+  /* 내 계정(건호) 수치·무한 설정 (v1.9.4) */
+  var OWNER_FIG_KEYS = ['total', 'streak', 'longest', 'points', 'cheers', 'quizPassed', 'quizPoints'];
+  var OWNER_FIG_LABELS = {
+    total: '총 출석', streak: '연속 출석', longest: '최장 연속', points: '포인트',
+    cheers: '보낸 응원', quizPassed: '퀴즈 통과 세트', quizPoints: '퀴즈로 받은 P'
+  };
+  var OWNER_FIG_SUFFIX = { total: '일', streak: '일', longest: '일', points: 'P', cheers: '회', quizPassed: '세트', quizPoints: 'P' };
+  var BADGE_TOTAL = 11;
   /* 관리 도구의 숫자에는 인위적인 상한을 두지 않는다. 안전한 정수 범위까지만 쓴다. */
   var FREE_MAX = 9007199254740991;
   /* 주인(관리자) 계정은 저장 키 'geonho' 하나로 통합한다.
@@ -1613,6 +1822,53 @@
 
   function currentStreak(today) {
     return stateStreak(state, today);
+  }
+
+  /* ---------------- 내 계정(건호) 화면 수치 헬퍼 (v1.9.4) ---------------- */
+  /* 건호 계정에서만 수치 보정·무한 모드가 화면에 반영된다. 다른 계정 화면은 그대로다. */
+  function myBoost() {
+    if (!state || !currentUser || !isOwnerId(currentUser)) { return null; }
+    return (state.boost && typeof state.boost === 'object') ? state.boost : null;
+  }
+
+  function infOn() {
+    var b = myBoost();
+    return !!(b && b.infinite === true);
+  }
+
+  function ownerFig(key, real) {
+    var b = myBoost(), v;
+    if (b && b.fig) {
+      v = normalizeFigNumber(b.fig[key]);
+      if (v !== null) { return v; }
+    }
+    v = Math.floor(num(real, 0));
+    if (!isFinite(v) || v < 0) { v = 0; }
+    return v;
+  }
+
+  function figText(key, real, suffix) {
+    if (infOn()) { return '\u221E' + (suffix || ''); }
+    return formatNumber(ownerFig(key, real)) + (suffix || '');
+  }
+
+  function badgeAllOn() {
+    var b = myBoost();
+    return !!(b && (b.badges === true || b.infinite === true));
+  }
+
+  /* 화면·관리 도구가 쓰는 실제 수치(내 계정). 보정 전 원래 값이다. */
+  function myFigures() {
+    var qt = quizTotals();
+    return {
+      total: keyCount(state.checkins),
+      streak: currentStreak(todayISO()),
+      longest: Math.max(0, Math.floor(num(state.longestStreak, 0))),
+      points: Math.max(0, Math.floor(num(state.points, 0))),
+      cheers: Math.max(0, Math.floor(num(state.cheersSent, 0))),
+      quizPassed: qt.passed,
+      quizPoints: qt.points
+    };
   }
 
   function countInMonth(checkins, ym) {
@@ -2047,7 +2303,8 @@
       studyDays: {},
       quiz: { days: {} },
       timer: { running: false, startAt: 0, baseSec: 0, preset: 0 },
-      creator: { streakOffset: 0 }
+      creator: { streakOffset: 0 },
+      boost: defaultBoost()
     };
   }
 
@@ -2090,6 +2347,39 @@
     };
   }
 
+  /* ---------------- 내 계정(건호) 수치·무한 설정 (v1.9.4) ---------------- */
+  /* 건호 계정 상태(state)에만 쓰는 보정값이다.
+     fig: 화면에 보여 줄 직접 입력 수치(0 이상 정수, 상한 없이 안전한 정수 범위까지)
+     infinite: 전체 무한(∞) 모드 / badges: 배지 전체 달성 */
+  function defaultBoost() {
+    return {
+      infinite: false,
+      fig: { total: null, streak: null, longest: null, points: null, cheers: null, quizPassed: null, quizPoints: null },
+      badges: false
+    };
+  }
+
+  function normalizeFigNumber(v) {
+    if (v === null || v === undefined || v === '') { return null; }
+    var n = Number(v);
+    if (!isFinite(n) || n < 0) { return null; }
+    return Math.min(Math.floor(n), FREE_MAX);
+  }
+
+  function normalizeBoost(raw) {
+    var out = defaultBoost(), i, v;
+    if (!raw || typeof raw !== 'object') { return out; }
+    out.infinite = raw.infinite === true;
+    out.badges = raw.badges === true;
+    if (raw.fig && typeof raw.fig === 'object') {
+      for (i = 0; i < OWNER_FIG_KEYS.length; i++) {
+        v = normalizeFigNumber(raw.fig[OWNER_FIG_KEYS[i]]);
+        out.fig[OWNER_FIG_KEYS[i]] = v;
+      }
+    }
+    return out;
+  }
+
   function normalizeCreator(raw) {
     var src = (raw && typeof raw === 'object') ? raw : {};
     var off = Math.floor(num(src.streakOffset, 0));
@@ -2118,7 +2408,8 @@
       lastOpen: isDateKey(raw.lastOpen) ? raw.lastOpen : today,
       studyDays: {},
       timer: normalizeTimer(raw.timer),
-      creator: normalizeCreator(raw.creator)
+      creator: normalizeCreator(raw.creator),
+      boost: normalizeBoost(raw.boost)
     };
 
     var k, sum = 0, hasPoints = false;
@@ -3346,19 +3637,19 @@
 
     $('today-date').textContent = formatKoreanDate(today);
 
-    if (streak > 0) {
+    if (streak > 0 || infOn()) {
       $('streak-line').innerHTML = '';
       $('streak-line').appendChild(document.createTextNode('지금 '));
-      var b = el('b', null, streak + '일');
+      var b = el('b', null, figText('streak', streak, '일'));
       $('streak-line').appendChild(b);
       $('streak-line').appendChild(document.createTextNode(' 연속 출석 중이에요'));
     } else {
       $('streak-line').textContent = '아직 기록이 없어요. 오늘부터 시작해 볼까요?';
     }
 
-    $('stat-streak').textContent = formatNumber(streak);
-    $('stat-total').textContent = formatNumber(total);
-    $('stat-points').textContent = formatNumber(state.points);
+    $('stat-streak').textContent = infOn() ? '\u221E' : formatNumber(ownerFig('streak', streak));
+    $('stat-total').textContent = infOn() ? '\u221E' : formatNumber(ownerFig('total', total));
+    $('stat-points').textContent = infOn() ? '\u221E' : formatNumber(ownerFig('points', state.points));
 
     btn.classList.toggle('done', done);
     btn.setAttribute('aria-label', done ? '오늘 출석을 마쳤어요' : '오늘 출석 체크하기');
@@ -3367,6 +3658,8 @@
       $('checkin-hint').textContent = state.checkins[today].points > 0
         ? '오늘 +' + state.checkins[today].points + 'P 적립 · 내일 또 만나요 🌙'
         : '오늘 출석 완료 · 내일 또 만나요 🌙';
+    } else if (infOn()) {
+      $('checkin-hint').textContent = '오늘 도장을 찍으면 ∞일 연속이 돼요';
     } else if (streak > 0) {
       $('checkin-hint').textContent = '어제 출석했어요. 오늘 도장을 찍으면 ' + (streak + 1) + '일 연속이 돼요';
     } else {
@@ -3443,7 +3736,9 @@
       points: Math.max(0, Math.floor(num(st.points, 0))),
       streak: stateStreak(st, today),
       checkedToday: !!st.checkins[today],
-      suspended: isSuspendedUser(u)
+      suspended: isSuspendedUser(u),
+      /* 그 계정이 무한(∞) 모드를 켰으면 친구 목록·순위에도 ∞로 보여 준다. */
+      inf: !!(st.boost && typeof st.boost === 'object' && st.boost.infinite === true)
     };
   }
 
@@ -3519,8 +3814,8 @@
     main.appendChild(status);
 
     var meta = el('div', 'f-meta');
-    meta.appendChild(el('span', 'chip' + (snap.streak > 0 ? ' streak' : ''), '🔥 ' + snap.streak + '일 연속'));
-    meta.appendChild(el('span', 'chip pts', formatNumber(snap.points) + 'P'));
+    meta.appendChild(el('span', 'chip' + (snap.streak > 0 ? ' streak' : ''), '🔥 ' + (snap.inf ? '∞일' : formatNumber(snap.streak) + '일') + ' 연속'));
+    meta.appendChild(el('span', 'chip pts', snap.inf ? '∞P' : formatNumber(snap.points) + 'P'));
     meta.appendChild(el('span', 'chip ' + (snap.checkedToday ? 'ok' : 'wait'), snap.checkedToday ? '오늘 출석' : '오늘 아직'));
     main.appendChild(meta);
 
@@ -3568,11 +3863,15 @@
     clear(host);
     var today = todayISO();
     var entries = [], list = liveFriends(), i;
+    var myStreak = currentStreak(today);
+    var myPoints = Math.max(0, Math.floor(num(state.points, 0)));
     entries.push({
       name: state.me.name,
       avatar: state.me.avatar,
-      streak: currentStreak(today),
-      points: Math.max(0, Math.floor(num(state.points, 0))),
+      streak: infOn() ? FREE_MAX : ownerFig('streak', myStreak),
+      points: infOn() ? FREE_MAX : ownerFig('points', myPoints),
+      streakText: infOn() ? '∞일' : formatNumber(ownerFig('streak', myStreak)) + '일',
+      pointsText: infOn() ? '∞P' : formatNumber(ownerFig('points', myPoints)) + 'P',
       checkedToday: !!state.checkins[today],
       suspended: false,
       isMe: true
@@ -3581,8 +3880,10 @@
       entries.push({
         name: list[i].name,
         avatar: list[i].avatar,
-        streak: list[i].streak,
-        points: list[i].points,
+        streak: list[i].inf ? FREE_MAX : list[i].streak,
+        points: list[i].inf ? FREE_MAX : list[i].points,
+        streakText: list[i].inf ? '∞일' : formatNumber(list[i].streak) + '일',
+        pointsText: list[i].inf ? '∞P' : formatNumber(list[i].points) + 'P',
         checkedToday: list[i].checkedToday,
         suspended: list[i].suspended,
         isMe: false
@@ -3608,9 +3909,9 @@
       var info = el('div', 'rank-info');
       info.appendChild(el('b', 'rank-name', e.name + (e.isMe ? ' (나)' : '')));
       info.appendChild(el('span', 'rank-sub',
-        (e.checkedToday ? '오늘 출석 완료' : '오늘 아직 출석 전') + ' · ' + formatNumber(e.points) + 'P' + (e.suspended ? ' · 정지됨' : '')));
+        (e.checkedToday ? '오늘 출석 완료' : '오늘 아직 출석 전') + ' · ' + e.pointsText + (e.suspended ? ' · 정지됨' : '')));
       row.appendChild(info);
-      row.appendChild(el('div', 'rank-streak', '🔥 ' + e.streak + '일'));
+      row.appendChild(el('div', 'rank-streak', '🔥 ' + e.streakText));
       host.appendChild(row);
     }
 
@@ -5060,18 +5361,19 @@
       if ($('input-email')) { $('input-email').value = (me && me.email) ? me.email : ''; }
       if ($('input-phone')) { $('input-phone').value = (me && me.phone) ? formatPhone(me.phone) : ''; }
     }
-    $('rec-total').textContent = keyCount(state.checkins) + '일';
-    $('rec-longest').textContent = state.longestStreak + '일';
-    $('rec-points').textContent = formatNumber(state.points) + 'P';
-    $('rec-cheers').textContent = formatNumber(state.cheersSent) + '회';
+    $('rec-total').textContent = figText('total', keyCount(state.checkins), '일');
+    $('rec-longest').textContent = figText('longest', state.longestStreak, '일');
+    $('rec-points').textContent = figText('points', state.points, 'P');
+    $('rec-cheers').textContent = figText('cheers', state.cheersSent, '회');
     var totals = studyTotals();
     $('rec-study-time').textContent = formatDuration(totals.seconds);
     var qt = quizTotals();
-    if ($('rec-quiz-passed')) { $('rec-quiz-passed').textContent = formatNumber(qt.passed) + '세트'; }
-    if ($('rec-quiz-points')) { $('rec-quiz-points').textContent = formatNumber(qt.points) + 'P'; }
+    if ($('rec-quiz-passed')) { $('rec-quiz-passed').textContent = figText('quizPassed', qt.passed, '세트'); }
+    if ($('rec-quiz-points')) { $('rec-quiz-points').textContent = figText('quizPoints', qt.points, 'P'); }
     /* 관리자 본인 계정에서는 회원 탈퇴 버튼·안내를 숨기고, 일반 계정에서는 그대로 보여 준다. */
     if ($('withdraw-zone')) { $('withdraw-zone').hidden = isOwnerAccount(); }
     renderAdminValues();
+    refreshBackupSummary();
   }
 
   function saveProfile() {
@@ -5117,33 +5419,41 @@
 
   function renderBadges() {
     var host = $('badge-grid');
+    if (!host) { return; }
     clear(host);
-    var total = keyCount(state.checkins);
-    var best = Math.max(state.longestStreak, currentStreak(todayISO()));
+    var all = badgeAllOn();
+    var total = ownerFig('total', keyCount(state.checkins));
+    var best = Math.max(ownerFig('longest', state.longestStreak), ownerFig('streak', currentStreak(todayISO())));
     var study = studyTotals();
     var qt = quizTotals();
+    var passed = ownerFig('quizPassed', qt.passed);
+    var cheers = ownerFig('cheers', state.cheersSent);
     var list = [
       { emoji: '🌱', name: '첫 발걸음', desc: '출석 1일', on: total >= 1 },
       { emoji: '🔥', name: '3일 연속', desc: '3일 연속 출석', on: best >= 3 },
       { emoji: '🚀', name: '일주일', desc: '7일 연속 출석', on: best >= 7 },
       { emoji: '👑', name: '한 달', desc: '30일 연속 출석', on: best >= 30 },
-      { emoji: '💌', name: '응원 요정', desc: '응원 10번 보내기', on: state.cheersSent >= 10 },
+      { emoji: '💌', name: '응원 요정', desc: '응원 10번 보내기', on: cheers >= 10 },
       { emoji: '🍀', name: '백일 기념', desc: '총 출석 100일', on: total >= 100 },
       { emoji: '⏱️', name: '첫 집중', desc: '공부 10분', on: study.seconds >= 600 },
       { emoji: '📚', name: '집중 1시간', desc: '누적 공부 1시간', on: study.seconds >= 3600 },
-      { emoji: '🧠', name: '첫 퀴즈', desc: '퀴즈 세트 1회 통과', on: qt.passed >= 1 },
-      { emoji: '🎓', name: '퀴즈 10세트', desc: '퀴즈 세트 10회 통과', on: qt.passed >= 10 },
+      { emoji: '🧠', name: '첫 퀴즈', desc: '퀴즈 세트 1회 통과', on: passed >= 1 },
+      { emoji: '🎓', name: '퀴즈 10세트', desc: '퀴즈 세트 10회 통과', on: passed >= 10 },
       { emoji: '🌍', name: '4과목', desc: '4과목 이상 통과', on: qt.subjects >= 4 }
     ];
-    var i, item, box;
+    var i, item, box, done = 0;
     for (i = 0; i < list.length; i++) {
       item = list[i];
-      box = el('div', 'badge ' + (item.on ? 'on' : 'off'));
+      if (all || item.on) { done++; }
+      box = el('div', 'badge ' + ((all || item.on) ? 'on' : 'off'));
       box.appendChild(el('span', 'b-emoji', item.emoji));
       box.appendChild(el('span', 'b-name', item.name));
-      box.appendChild(el('span', 'b-desc', item.on ? '달성!' : item.desc));
-      box.setAttribute('title', item.name + ' · ' + item.desc + (item.on ? ' (달성)' : ' (미달성)'));
+      box.appendChild(el('span', 'b-desc', (all || item.on) ? '달성!' : item.desc));
+      box.setAttribute('title', item.name + ' · ' + item.desc + ((all || item.on) ? ' (달성)' : ' (미달성)'));
       host.appendChild(box);
+    }
+    if ($('badge-count')) {
+      $('badge-count').textContent = (all || infOn()) ? '\u221E' : (done + '/' + list.length);
     }
   }
 
@@ -5553,6 +5863,7 @@
     if (!owner) { clearAdminInputs(); clearAdminTargetUI(); }
     else { renderAdminTargetOptions(); renderAdminValues(); }
     refreshCfgUI();
+    applyOwnerBoostUI();
   }
 
   /* 조정 대상이 없거나 관리자 본인 계정이면 조정을 거부한다(화면 잠금에 대한 이중 방어). */
@@ -5759,6 +6070,567 @@
   }
 
   /* ---------------- 전체 렌더 ---------------- */
+  /* ---------------- 데이터 백업·복원 (v1.9.4) ---------------- */
+  function formatBytes(n) {
+    var b = Math.max(0, Math.floor(num(n, 0)));
+    if (b < 1024) { return b + 'B'; }
+    if (b < 1024 * 1024) { return (Math.round(b / 102.4) / 10) + 'KB'; }
+    return (Math.round(b / 104857.6) / 10) + 'MB';
+  }
+
+  /* 내보낼 앱 전체 데이터. 화면 상태(state)를 먼저 db에 맞춘 뒤 db 전체를 쓴다. */
+  function backupDataObject() {
+    if (currentUser && db && db.users && db.users[currentUser] && state) {
+      db.users[currentUser].state = state;
+    }
+    if (db && typeof db === 'object' && db.users) { return db; }
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed === 'object') { return parsed; }
+    } catch (e) {}
+    return { users: {}, session: '' };
+  }
+
+  function backupStats(d) {
+    var users = 0, checkins = 0, k, u;
+    if (d && d.users && typeof d.users === 'object' && !(d.users instanceof Array)) {
+      for (k in d.users) {
+        if (!hasOwn(d.users, k)) { continue; }
+        u = d.users[k];
+        if (!u || typeof u !== 'object') { continue; }
+        users++;
+        if (u.state && u.state.checkins && typeof u.state.checkins === 'object') {
+          checkins += keyCount(u.state.checkins);
+        }
+      }
+    }
+    return { users: users, checkins: checkins };
+  }
+
+  function backupByteSize(text) {
+    try {
+      if (window.Blob) { return new Blob([text]).size; }
+    } catch (e) {}
+    return text.length;
+  }
+
+  function backupSnapshot() {
+    var data = backupDataObject();
+    var text = JSON.stringify({
+      app: '매일매일',
+      kind: BACKUP_KIND,
+      format: BACKUP_FORMAT,
+      version: APP_VERSION,
+      storeKey: STORE_KEY,
+      exportedAt: nowDate().toISOString(),
+      data: data
+    });
+    return { text: text, data: data, stats: backupStats(data), bytes: backupByteSize(text) };
+  }
+
+  function backupText() { return backupSnapshot().text; }
+
+  function updateBackupUI() {
+    var snap;
+    try { snap = backupSnapshot(); } catch (e) { snap = null; }
+    if (!snap) { return { text: '', data: null, stats: { users: 0, checkins: 0 }, bytes: 0 }; }
+    var line = '계정 ' + snap.stats.users + '개 · 출석 ' + formatNumber(snap.stats.checkins) + '일 · ' + formatBytes(snap.bytes);
+    if ($('backup-summary')) { $('backup-summary').textContent = line; }
+    if ($('backup-info')) { $('backup-info').textContent = '이 기기 데이터 · ' + line; }
+    if ($('backup-size-chip')) { $('backup-size-chip').textContent = formatBytes(snap.bytes); }
+    if ($('backup-json')) { $('backup-json').value = snap.text; }
+    if ($('backup-state-chip')) { $('backup-state-chip').textContent = currentUser ? ('@' + currentUser) : '로그인 전'; }
+    if ($('admin-backup-chip')) { $('admin-backup-chip').textContent = formatBytes(snap.bytes); }
+    return snap;
+  }
+
+  function refreshBackupSummary() { updateBackupUI(); }
+
+  function openBackupSheet() {
+    if ($('backup-copy-state')) { $('backup-copy-state').hidden = true; }
+    if ($('backup-import-error')) { $('backup-import-error').textContent = ''; $('backup-import-error').hidden = true; }
+    if ($('backup-file-state')) { $('backup-file-state').hidden = true; }
+    updateBackupUI();
+    openSheet('sheet-backup');
+  }
+
+  /* 예전 브라우저·앱 내 미리보기용 복사 fallback: textarea.select() + execCommand('copy') */
+  function legacyCopyBackup(text) {
+    var ta = $('backup-json');
+    if (!ta) { return false; }
+    var wasHidden = ta.hidden;
+    try {
+      ta.hidden = false;
+      ta.readOnly = false;
+      ta.value = text;
+      if (ta.focus) { ta.focus(); }
+      if (ta.select) { ta.select(); }
+      if (ta.setSelectionRange) { ta.setSelectionRange(0, text.length); }
+      if (!document.execCommand) { return false; }
+      return document.execCommand('copy') === true;
+    } catch (e) {
+      return false;
+    } finally {
+      ta.readOnly = true;
+      ta.hidden = wasHidden;
+      if (ta.blur) { try { ta.blur(); } catch (e2) {} }
+    }
+  }
+
+  function backupCopyResult(ok) {
+    var node = $('backup-copy-state');
+    if (node) {
+      node.hidden = false;
+      node.className = ok ? 'backup-state' : 'backup-err';
+      node.textContent = ok
+        ? '백업 데이터를 클립보드에 복사했어요. 다른 주소의 붙여넣기 칸에 그대로 넣으면 돼요.'
+        : '자동 복사가 안 됐어요. 위 JSON 칸을 길게 눌러 전체 선택 후 복사해 주세요.';
+    }
+    showToast(ok ? '백업 데이터를 복사했어요 📋' : '자동 복사가 안 됐어요 · JSON을 직접 복사해 주세요');
+    return ok;
+  }
+
+  function onBackupCopy() {
+    var snap = updateBackupUI();
+    var text = snap.text;
+    if (!text) { showToast('복사할 데이터가 없어요'); return false; }
+    if (window.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(function () {
+          backupCopyResult(true);
+        }, function () {
+          backupCopyResult(legacyCopyBackup(text));
+        });
+        return true;
+      } catch (e) {}
+    }
+    return backupCopyResult(legacyCopyBackup(text));
+  }
+
+  function backupFileName() {
+    var d = nowDate();
+    return '매일매일-백업-' + isoOf(d) + '-' + pad2(d.getHours()) + pad2(d.getMinutes()) + '.json';
+  }
+
+  function onBackupDownload() {
+    var snap = updateBackupUI();
+    var name = backupFileName();
+    var url = '';
+    try {
+      var blob = new Blob([snap.text], { type: 'application/json;charset=utf-8' });
+      url = (window.URL && window.URL.createObjectURL) ? window.URL.createObjectURL(blob) : '';
+    } catch (e) { url = ''; }
+    if (!url) {
+      showToast('이 브라우저에서는 파일 저장이 안 돼요 · 클립보드 복사를 써 주세요');
+      return '';
+    }
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { document.body.removeChild(a); } catch (e) {}
+      try { window.URL.revokeObjectURL(url); } catch (e2) {}
+    }, 2000);
+    showToast('백업 파일을 저장했어요 💾');
+    return name;
+  }
+
+  function countBackupUsers(d) {
+    var n = 0, k, u;
+    if (!d || !d.users || typeof d.users !== 'object' || d.users instanceof Array) { return 0; }
+    for (k in d.users) {
+      if (!hasOwn(d.users, k)) { continue; }
+      u = d.users[k];
+      if (!u || typeof u !== 'object') { continue; }
+      if (validUserId(resolveAccountId(String(u.id || k)))) { n++; }
+    }
+    return n;
+  }
+
+  function looksLikeBackupData(d) {
+    if (!d || typeof d !== 'object' || d instanceof Array) { return false; }
+    if (countBackupUsers(d) > 0) { return true; }
+    /* v1.6 이하의 한 사람짜리 저장 구조도 받아 준다. */
+    if (d.me || d.checkins || d.studyDays || d.quizDays || d.points !== undefined) { return true; }
+    return false;
+  }
+
+  function backupFail(msg) { return { ok: false, error: msg }; }
+
+  /* 백업 JSON 검증: 올바른 매일매일 백업이면 {ok:true, db:정리된 db, stats, version} */
+  function parseBackupText(text) {
+    var raw = String(text === undefined || text === null ? '' : text).trim();
+    if (!raw) { return backupFail('백업 데이터를 붙여넣어 주세요.'); }
+    if (raw.length > BACKUP_MAX_BYTES) { return backupFail('백업 데이터가 너무 커요(8MB 초과). 파일이 맞는지 확인해 주세요.'); }
+    var parsed;
+    try { parsed = JSON.parse(raw); } catch (e) {
+      return backupFail('JSON 형식이 아니에요. 백업 파일 내용을 처음부터 끝까지 그대로 붙여넣어 주세요.');
+    }
+    if (!parsed || typeof parsed !== 'object' || parsed instanceof Array) { return backupFail('매일매일 백업 데이터가 아니에요.'); }
+    if (hasOwn(parsed, 'kind') && parsed.kind !== BACKUP_KIND) {
+      return backupFail('다른 앱의 백업 파일 같아요. 매일매일에서 내보낸 JSON을 써 주세요.');
+    }
+    var data, wrapped = false;
+    if (parsed.kind === BACKUP_KIND) {
+      data = parsed.data;
+      wrapped = true;
+    } else if (parsed.app === '매일매일' && parsed.data && typeof parsed.data === 'object') {
+      data = parsed.data;
+      wrapped = true;
+    } else {
+      data = parsed;
+    }
+    if (wrapped && (!data || typeof data !== 'object' || data instanceof Array)) {
+      return backupFail('백업 파일에 데이터가 비어 있어요.');
+    }
+    if (wrapped && keyCount(data) === 0) {
+      return backupFail('백업 파일에 데이터가 비어 있어요.');
+    }
+    if (!looksLikeBackupData(data)) {
+      return backupFail('매일매일 백업 데이터가 아니에요. 이 앱의 ‘백업 파일(.json) 저장’으로 만든 JSON을 써 주세요.');
+    }
+    if (countBackupUsers(data) === 0 && !(data.me || data.checkins || data.studyDays || data.quizDays || data.points !== undefined)) {
+      return backupFail('백업 데이터에 쓸 수 있는 계정이 없어요. 기존 데이터는 그대로 두었어요.');
+    }
+    var normalized = normalizeDb(data);
+    if (!normalized.users || keyCount(normalized.users) === 0) {
+      return backupFail('백업 데이터의 계정 정보를 읽을 수 없어요. 기존 데이터는 그대로 두었어요.');
+    }
+    return {
+      ok: true,
+      db: normalized,
+      stats: backupStats(normalized),
+      version: String(parsed.version || ''),
+      wrapped: wrapped
+    };
+  }
+
+  function showBackupError(msg) {
+    var node = $('backup-import-error');
+    if (!node) { return; }
+    node.textContent = msg || '';
+    node.hidden = !msg;
+  }
+
+  function backupRestoreWarning(stats) {
+    var cur = backupStats(backupDataObject());
+    return '지금 이 기기의 데이터(계정 ' + cur.users + '개 · 출석 ' + formatNumber(cur.checkins) + '일)가 백업 내용(계정 ' + stats.users + '개 · 출석 ' + formatNumber(stats.checkins) + '일)으로 바뀌어요. 되돌릴 수 없어요.';
+  }
+
+  function closeTransientSheets() {
+    closeSheet('sheet-avatar');
+    closeSheet('sheet-friend');
+    closeSheet('sheet-social');
+    closeSheet('sheet-find-id');
+    closeSheet('sheet-find-pw');
+    closeSheet('confirm');
+    confirmHandler = null;
+  }
+
+  /* 복원 뒤 저장소에서 다시 읽어 세션·화면·설정을 즉시 새로 그린다. */
+  function reloadAfterBackupRestore() {
+    db = loadDb();
+    pruneFriends();
+    calView = currentMonth();
+    lastDay = todayISO();
+    quizSession = null;
+    profileDirty = false;
+    friendView = 'list';
+    timerTargetHit = false;
+    applyAppConfig();
+    closeTransientSheets();
+    var session = db.session;
+    if (session && db.users[session] && isSuspendedUser(db.users[session])) {
+      db.session = '';
+      persistDb();
+      session = '';
+    }
+    if (session && db.users[session]) {
+      currentUser = session;
+      state = db.users[session].state = normalizeState(db.users[session].state, lastDay);
+      state.lastOpen = lastDay;
+      db.users[session].state = state;
+      persistDb();
+      clearAuthForms();
+      hideAuth();
+      renderAvatarGrids();
+      renderAll();
+      setFriendView('list');
+      switchTab('checkin');
+      applyAdminUI();
+      startTimerLoop();
+      timerTargetHit = timerReached();
+      saveState();
+    } else {
+      currentUser = '';
+      state = null;
+      db.session = '';
+      persistDb();
+      applyAdminUI();
+      showAuth('login');
+      resetPwToggles();
+      renderAuthHint();
+    }
+  }
+
+  function applyBackupParsed(parsed) {
+    var raw;
+    try { raw = JSON.stringify(parsed.db); } catch (e) { raw = ''; }
+    if (!raw) {
+      showBackupError('백업 데이터를 저장할 수 없어요.');
+      return false;
+    }
+    var stored = false;
+    try {
+      window.localStorage.setItem(STORE_KEY, raw);
+      storeAvailable = true;
+      stored = (window.localStorage.getItem(STORE_KEY) || '') === raw;
+    } catch (e2) {
+      storeAvailable = false;
+      stored = false;
+    }
+    if (!stored) {
+      showBackupError('이 브라우저에서는 저장이 막혀 복원할 수 없어요. 시크릿 모드가 아닌지 확인해 주세요.');
+      showToast('복원하지 못했어요 · 기존 데이터는 그대로예요');
+      return false;
+    }
+    closeSheet('sheet-backup');
+    if ($('backup-import-text')) { $('backup-import-text').value = ''; }
+    if ($('backup-file-input')) { $('backup-file-input').value = ''; }
+    if ($('backup-file-state')) { $('backup-file-state').hidden = true; }
+    showBackupError('');
+    reloadAfterBackupRestore();
+    var st = parsed.stats;
+    showToast(!currentUser
+      ? '데이터를 복원했어요 · 백업에 든 계정으로 로그인해 주세요'
+      : '데이터를 복원했어요 ✨ 계정 ' + st.users + '개 · 출석 ' + formatNumber(st.checkins) + '일');
+    updateBackupUI();
+    return true;
+  }
+
+  /* 유효성 검사를 먼저 하고, 통과하면 확인 다이얼로그를 띄운다. 실패하면 아무것도 바꾸지 않는다. */
+  function restoreFromBackupText(text, sourceLabel) {
+    var parsed = parseBackupText(text);
+    if (!parsed.ok) {
+      showBackupError((sourceLabel ? sourceLabel + ' · ' : '') + parsed.error);
+      showToast('복원하지 않았어요 · ' + parsed.error);
+      return false;
+    }
+    showBackupError('');
+    askConfirm('백업 데이터로 복원할까요?', (sourceLabel ? sourceLabel + ' · ' : '') + backupRestoreWarning(parsed.stats), function () {
+      applyBackupParsed(parsed);
+    });
+    return true;
+  }
+
+  function onBackupRestoreText() {
+    var ta = $('backup-import-text');
+    var text = ta ? ta.value : '';
+    if (!String(text || '').trim()) {
+      showBackupError('백업 데이터를 붙여넣어 주세요.');
+      showToast('붙여넣은 데이터가 없어요');
+      return false;
+    }
+    return restoreFromBackupText(text, '');
+  }
+
+  function onBackupFilePick() {
+    var input = $('backup-file-input');
+    var file = (input && input.files && input.files[0]) ? input.files[0] : null;
+    var stateNode = $('backup-file-state');
+    if (!file) { return false; }
+    var name = file.name || 'backup.json';
+    if (file.size > BACKUP_MAX_BYTES) {
+      if (input) { input.value = ''; }
+      showBackupError(name + ' 파일이 너무 커요(8MB 초과).');
+      return false;
+    }
+    var reader = new window.FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || '');
+      if (input) { input.value = ''; }
+      var parsed = parseBackupText(text);
+      if (!parsed.ok) {
+        if (stateNode) { stateNode.hidden = true; }
+        showBackupError(name + ' · ' + parsed.error);
+        showToast('백업 파일을 읽지 못했어요 · 기존 데이터는 그대로예요');
+        return;
+      }
+      showBackupError('');
+      if (stateNode) {
+        stateNode.hidden = false;
+        stateNode.className = 'backup-state';
+        stateNode.textContent = name + ' 파일을 읽었어요 · 확인을 누르면 복원해요';
+      }
+      askConfirm('백업 파일로 복원할까요?', name + ' · ' + backupRestoreWarning(parsed.stats), function () {
+        applyBackupParsed(parsed);
+      });
+    };
+    reader.onerror = function () {
+      if (input) { input.value = ''; }
+      showBackupError(name + ' 파일을 읽지 못했어요. 다른 파일로 다시 시도해 주세요.');
+    };
+    reader.readAsText(file, 'utf-8');
+    return true;
+  }
+
+  /* ---------------- 내 계정(건호) 수치·무한 설정 실행 (v1.9.4) ---------------- */
+  function ownerBoostReady() {
+    if (!requireOwner()) { return false; }
+    if (!state || !isOwnerId(currentUser)) {
+      showToast('내 계정 수치 도구는 건호 계정에서만 쓸 수 있어요');
+      return false;
+    }
+    return true;
+  }
+
+  /* 입력한 수치를 화면·기록에 반영한다(저장·그리기는 호출부에서). */
+  function writeOwnerFig(key, value) {
+    var v = normalizeFigNumber(value);
+    if (v === null || !OWNER_FIG_LABELS[key]) { return false; }
+    state.boost = normalizeBoost(state.boost);
+    state.boost.fig[key] = v;
+    var today = todayISO();
+    if (key === 'points') {
+      state.points = v;
+    } else if (key === 'cheers') {
+      state.cheersSent = v;
+    } else if (key === 'longest') {
+      state.longestStreak = Math.max(v, computeLongestStreak(state.checkins));
+      state.longestDate = v > 0 ? today : '';
+    } else if (key === 'streak') {
+      state.creator = state.creator || { streakOffset: 0 };
+      state.creator.streakOffset = v - computeStreak(state.checkins, today);
+      if (v > state.longestStreak) {
+        state.longestStreak = v;
+        state.longestDate = v > 0 ? today : '';
+      }
+    }
+    return true;
+  }
+
+  function commitOwnerBoost(msg) {
+    saveState();
+    renderAll();
+    applyAdminUI();
+    if (msg) { showToast(msg); }
+  }
+
+  function onOwnerFigApply(key) {
+    if (!ownerBoostReady()) { return false; }
+    var node = $('owner-fig-' + key);
+    var raw = node ? trimText(node.value) : '';
+    if (raw === '') {
+      showToast(OWNER_FIG_LABELS[key] + '에 맞출 수치를 입력해 주세요');
+      return false;
+    }
+    var v = normalizeFigNumber(raw);
+    if (v === null) {
+      showToast('0 이상의 정수를 입력해 주세요');
+      return false;
+    }
+    if (!writeOwnerFig(key, v)) { return false; }
+    commitOwnerBoost('내 계정 ' + OWNER_FIG_LABELS[key] + '을 ' + formatNumber(v) + (OWNER_FIG_SUFFIX[key] || '') + '로 맞췄어요');
+    return true;
+  }
+
+  function onOwnerFigApplyAll() {
+    if (!ownerBoostReady()) { return false; }
+    var i, key, node, raw, v, applied = 0;
+    for (i = 0; i < OWNER_FIG_KEYS.length; i++) {
+      key = OWNER_FIG_KEYS[i];
+      node = $('owner-fig-' + key);
+      raw = node ? trimText(node.value) : '';
+      if (raw === '') { continue; }
+      v = normalizeFigNumber(raw);
+      if (v === null) {
+        showToast(OWNER_FIG_LABELS[key] + '은 0 이상의 정수로 입력해 주세요');
+        return false;
+      }
+      if (writeOwnerFig(key, v)) { applied++; }
+    }
+    if (!applied) {
+      showToast('적용할 수치를 하나 이상 입력해 주세요');
+      return false;
+    }
+    commitOwnerBoost('내 계정 수치 ' + applied + '개를 적용했어요');
+    return true;
+  }
+
+  function onOwnerInfinite(on) {
+    if (!ownerBoostReady()) { applyOwnerBoostUI(); return false; }
+    state.boost = normalizeBoost(state.boost);
+    state.boost.infinite = on === true;
+    commitOwnerBoost(on === true ? '전체 무한(∞) 모드를 켰어요' : '무한 모드를 끄고 실제 수치로 돌아왔어요');
+    return true;
+  }
+
+  function onOwnerInfiniteToggle() {
+    var node = $('owner-inf-toggle');
+    return onOwnerInfinite(!!(node && node.checked));
+  }
+
+  function onOwnerBadgesAll() {
+    if (!ownerBoostReady()) { return false; }
+    state.boost = normalizeBoost(state.boost);
+    state.boost.badges = true;
+    commitOwnerBoost('내 계정 배지를 전체 달성으로 표시해요 🏅');
+    return true;
+  }
+
+  function onOwnerBadgesClear() {
+    if (!ownerBoostReady()) { return false; }
+    state.boost = normalizeBoost(state.boost);
+    state.boost.badges = false;
+    commitOwnerBoost('배지를 실제 기록 기준으로 되돌렸어요');
+    return true;
+  }
+
+  function onOwnerBoostReset() {
+    if (!ownerBoostReady()) { return false; }
+    askConfirm('내 계정 수치 설정을 모두 해제할까요?', '무한 모드를 끄고, 직접 맞춘 총 출석·연속 출석·최장 연속·퀴즈 수치·배지 표시를 실제 기록으로 되돌려요. 이미 올린 포인트와 보낸 응원 수는 0으로 만들지 않고 그대로 둬요.', function () {
+      state.boost = defaultBoost();
+      state.creator = state.creator || { streakOffset: 0 };
+      state.creator.streakOffset = 0;
+      state.longestStreak = computeLongestStreak(state.checkins);
+      commitOwnerBoost('내 계정 수치 설정을 모두 해제했어요');
+    });
+    return true;
+  }
+
+  function applyOwnerBoostUI() {
+    var ready = !!(state && currentUser && isOwnerId(currentUser));
+    var b = ready ? normalizeBoost(state.boost) : defaultBoost();
+    var on = !!(b.infinite);
+    if ($('owner-inf-toggle')) { $('owner-inf-toggle').checked = on; }
+    if ($('owner-inf-chip')) {
+      $('owner-inf-chip').textContent = on ? '∞ 무한' : '꺼짐';
+      $('owner-inf-chip').className = 'creator-chip' + (on ? ' on' : '');
+    }
+    var figs = ready ? myFigures() : null;
+    var i, key, node, current;
+    for (i = 0; i < OWNER_FIG_KEYS.length; i++) {
+      key = OWNER_FIG_KEYS[i];
+      current = figs ? figs[key] : 0;
+      if ($('owner-now-' + key)) {
+        $('owner-now-' + key).textContent = figs ? figText(key, current, OWNER_FIG_SUFFIX[key]) : '-';
+      }
+      node = $('owner-fig-' + key);
+      if (node && document.activeElement !== node) {
+        node.value = (b.fig[key] === null || b.fig[key] === undefined) ? '' : String(b.fig[key]);
+      }
+    }
+    if ($('owner-now-badges')) {
+      var onCount = 0;
+      try { onCount = document.querySelectorAll('#badge-grid .badge.on').length; } catch (e) { onCount = 0; }
+      $('owner-now-badges').textContent = (on || b.badges) ? '∞' : (onCount + '/' + BADGE_TOTAL);
+    }
+  }
+
   function renderAll() {
     renderCheckin();
     renderCalendar();
@@ -6028,6 +6900,35 @@
       }
     })();
 
+    /* 데이터 백업·복원 (v1.9.4) */
+    bind('btn-backup-open', 'click', openBackupSheet);
+    bind('btn-admin-backup-open', 'click', openBackupSheet);
+    bind('btn-backup-open-auth', 'click', openBackupSheet);
+    bind('sheet-backup-close', 'click', function () { closeSheet('sheet-backup'); });
+    bind('sheet-backup', 'click', function (ev) {
+      if (ev && ev.target === this) { closeSheet('sheet-backup'); }
+    });
+    bind('btn-backup-copy', 'click', onBackupCopy);
+    bind('btn-backup-download', 'click', onBackupDownload);
+    bind('btn-backup-restore-text', 'click', onBackupRestoreText);
+    bind('backup-file-input', 'change', onBackupFilePick);
+
+    /* 내 계정(건호) 수치·무한 설정 (v1.9.4) */
+    (function () {
+      var i, key;
+      for (i = 0; i < OWNER_FIG_KEYS.length; i++) {
+        key = OWNER_FIG_KEYS[i];
+        bind('btn-owner-fig-' + key, 'click', (function (k) {
+          return function () { onOwnerFigApply(k); };
+        })(key));
+      }
+    })();
+    bind('btn-owner-fig-all', 'click', onOwnerFigApplyAll);
+    bind('owner-inf-toggle', 'change', onOwnerInfiniteToggle);
+    bind('btn-owner-badges-all', 'click', onOwnerBadgesAll);
+    bind('btn-owner-badges-clear', 'click', onOwnerBadgesClear);
+    bind('btn-owner-boost-reset', 'click', onOwnerBoostReset);
+
     bind('confirm-cancel', 'click', function () { closeSheet('confirm'); confirmHandler = null; });
     bind('confirm-ok', 'click', onConfirmOk);
     bindPwToggles();
@@ -6040,6 +6941,7 @@
           closeSheet('sheet-social');
           closeSheet('sheet-find-id');
           closeSheet('sheet-find-pw');
+          closeSheet('sheet-backup');
           closeSheet('confirm');
           confirmHandler = null;
         }
@@ -6072,6 +6974,7 @@
     closeSheet('sheet-social');
     closeSheet('sheet-find-id');
     closeSheet('sheet-find-pw');
+    closeSheet('sheet-backup');
     closeSheet('confirm');
     confirmHandler = null;
     persistDb();
@@ -6218,7 +7121,46 @@
         rewardQuizCorrect: rewardQuizCorrect,
         rewardQuizPass: rewardQuizPass,
         rewardQuizCap: rewardQuizCap,
-        quizRender: renderQuiz
+        quizRender: renderQuiz,
+        backup: {
+          build: backupText,
+          snapshot: backupSnapshot,
+          open: openBackupSheet,
+          copy: onBackupCopy,
+          legacyCopy: legacyCopyBackup,
+          download: onBackupDownload,
+          validate: parseBackupText,
+          restoreText: onBackupRestoreText,
+          restoreNow: function (text) {
+            var parsed = parseBackupText(text);
+            if (!parsed.ok) { showBackupError(parsed.error); return false; }
+            return applyBackupParsed(parsed);
+          },
+          pickFile: onBackupFilePick,
+          apply: applyBackupParsed,
+          fileName: backupFileName,
+          stats: function () { return backupStats(backupDataObject()); }
+        },
+        boost: {
+          on: infOn,
+          setInfinite: onOwnerInfinite,
+          toggle: onOwnerInfiniteToggle,
+          apply: onOwnerFigApply,
+          applyAll: onOwnerFigApplyAll,
+          setFig: function (k, v) {
+            if (!ownerBoostReady()) { return false; }
+            if (!writeOwnerFig(k, v)) { return false; }
+            commitOwnerBoost();
+            return true;
+          },
+          badgesAll: onOwnerBadgesAll,
+          badgesClear: onOwnerBadgesClear,
+          reset: onOwnerBoostReset,
+          figures: function () { return myFigures(); },
+          state: function () { return myBoost(); },
+          text: figText,
+          normalize: normalizeBoost
+        }
       };
     }
 
