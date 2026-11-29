@@ -864,11 +864,8 @@
       <button class="social-btn" id="btn-social-kakao" type="button"><span class="social-mark k" aria-hidden="true">K</span>카카오로 계속하기</button>
       <button class="social-btn" id="btn-social-samsung" type="button"><span class="social-mark s" aria-hidden="true">S</span>삼성 계정으로 계속하기</button>
     </div>
-    <p class="auth-note">아이디·이메일·전화번호 중 편한 것으로 로그인할 수 있어요. 간편 로그인은 실제 Google·네이버·카카오·삼성 로그인이 아니라, 이 기기에만 저장되는 로컬 로그인이에요.</p>
-    <p class="auth-hint" id="auth-hint"></p>
     <div class="auth-backup-row"><button class="auth-find-btn" id="btn-backup-open-auth" type="button">💾 데이터 백업 · 복원</button></div>
     <button class="btn-ghost" id="btn-owner-recover" type="button" style="width:100%;margin-top:10px" hidden>기본 관리자 계정 복구</button>
-    <p class="auth-note" id="owner-recover-note" hidden>관리자 계정이 없어졌을 때 geonho(cnrqhr2881@gmail.com · 010-3918-5091) / 0000 기본 계정을 다시 만들어요.</p>
   </div>
 </div>
 
@@ -982,7 +979,6 @@
           <button class="btn-primary" id="btn-timer-toggle" type="button">시작</button>
           <button class="btn-ghost" id="btn-timer-save" type="button">기록 저장</button>
         </div>
-        <p class="hint" id="study-timer-hint">‘기록 저장’을 누르면 오늘 공부 시간에 더해지고, 1분마다 1P가 쌓여요.</p>
       </div>
 
       <div class="card">
@@ -1009,7 +1005,6 @@
 
       <div class="friend-list" id="friend-list"></div>
       <div class="rank-list" id="rank-list" hidden></div>
-      <p class="list-note" id="friend-note">이 기기에 가입된 계정을 아이디·이름·이메일·전화번호로 찾아 친구로 추가해요. 친구의 포인트·연속 출석은 그 계정의 실제 기록이에요.</p>
     </section>
 
     <!-- ================= 프로필 ================= -->
@@ -1071,7 +1066,6 @@
           <h2 class="card-title"><span aria-hidden="true">💾</span>데이터 백업·복원</h2>
           <span class="creator-chip" id="backup-state-chip">이 기기 데이터</span>
         </div>
-        <p class="backup-desc">지금 이 기기에 저장된 계정·출석·공부·친구 기록을 JSON으로 내보내 다른 폰이나 웹 주소로 옮길 수 있어요. 로그인하지 않아도 쓸 수 있어요.</p>
         <p class="backup-summary" id="backup-summary">계정 0개 · 출석 0일</p>
         <button class="btn-primary" id="btn-backup-open" type="button">백업 · 복원 열기</button>
         <p class="admin-note">백업 JSON에는 계정 비밀번호도 함께 들어가요. 다른 사람에게 보내지 말고 본인 기기로 옮길 때만 써 주세요.</p>
@@ -1083,7 +1077,6 @@
           <h2 class="card-title"><span aria-hidden="true">🔐</span>관리</h2>
           <span class="creator-chip on" id="creator-state-chip">관리자 전용</span>
         </div>
-        <p class="admin-note" id="creator-note">관리자 계정(geonho · cnrqhr2881@gmail.com 연동)으로 로그인했을 때만 보이는 관리 도구예요. 관리자 본인 계정은 조정 목록에 나오지 않고, 위에서 고른 다른 사람 계정의 포인트·연속 출석·비밀번호·이메일·전화번호를 조정하거나 그 계정을 정지·삭제할 수 있어요.</p>
 
         <div id="creator-panel">
           <div class="admin-sep"></div>
@@ -1092,7 +1085,6 @@
             <div class="admin-line">
               <button class="btn-ghost" id="btn-admin-backup-open" type="button">데이터 백업·복원 열기</button>
             </div>
-            <p class="admin-note">이 기기의 계정·출석·공부·친구 기록 전체를 JSON으로 내보내고, 백업 파일이나 붙여넣은 JSON으로 되돌릴 수 있어요. 로그인 화면에서도 같은 기능을 쓸 수 있어요.</p>
           </div>
           <div class="admin-sep"></div>
           <div class="admin-block">
@@ -1109,8 +1101,6 @@
               <div><span>연속 출석</span><b id="admin-target-streak">0일</b></div>
               <div><span>최장 연속</span><b id="admin-target-longest">0일</b></div>
             </div>
-            <p class="admin-note admin-target-empty" id="admin-target-empty" hidden><b>조정할 다른 계정이 없어요.</b> 이 기기에서 다른 사람이 회원가입하면 여기 목록에 나타나요. 그때까지는 아래 조정 입력이 잠겨요. 앱 이름·테마·탭·보상 규칙은 그대로 바꿀 수 있어요.</p>
-            <p class="admin-note" id="admin-target-note">관리자 본인 계정(geonho)은 이 목록에 나오지 않아요. 이 기기에 함께 쓰는 다른 사람의 계정만 골라 아래 포인트·연속 출석·비밀번호·이메일·전화번호 조정과 정지·삭제를 할 수 있어요.</p>
           </div>
 
           <div class="admin-sep"></div>
@@ -1152,7 +1142,6 @@
               <button class="pw-eye" id="toggle-admin-account-pw" type="button" data-pw-target="admin-account-pw" aria-label="비밀번호 보기" aria-pressed="false" title="비밀번호 보기"><span class="pw-eye-ico" aria-hidden="true">👁</span></button>
               <button class="btn-ghost" id="btn-account-pw-change" type="button">변경</button>
             </div>
-            <p class="admin-note">선택한 계정으로 로그인할 때 쓰는 비밀번호예요. 바꾸면 그 계정은 새 비밀번호로만 로그인할 수 있어요.</p>
           </div>
 
           <div class="admin-sep"></div>
@@ -1167,14 +1156,12 @@
               <input type="tel" id="admin-phone-input" maxlength="20" autocomplete="off" placeholder="전화번호 (선택)">
               <button class="btn-small" id="btn-admin-contact-apply" type="button">저장</button>
             </div>
-            <p class="admin-note">선택한 계정의 이메일·전화번호를 저장하면 그 계정도 아이디 대신 이메일이나 전화번호로 로그인할 수 있어요. 비워 두면 아이디로만 로그인해요.</p>
           </div>
 
           <div class="admin-sep"></div>
           <div class="admin-block">
             <div class="admin-row"><span class="admin-label">선택한 계정 삭제(강제 탈퇴)</span></div>
             <button class="btn-danger" id="btn-admin-delete-target" type="button">선택한 계정 삭제</button>
-            <p class="admin-note" id="admin-delete-note">선택한 계정과 그 계정의 출석·포인트·공부·친구 기록을 이 기기에서 모두 지워요. 되돌릴 수 없어요.</p>
           </div>
 
           <div class="admin-sep"></div>
@@ -1192,7 +1179,6 @@
               <button class="btn-danger" id="btn-admin-suspend" type="button">계정 정지</button>
               <button class="btn-small" id="btn-admin-unsuspend" type="button" hidden>정지 해제</button>
             </div>
-            <p class="admin-note" id="admin-suspend-note">정지하면 그 계정은 아이디·이메일·전화번호·간편 로그인 어디로도 들어올 수 없어요. 사유를 비워 두어도 바로 정지되고, 정지 해제를 누르면 기록 그대로 다시 로그인할 수 있어요.</p>
           </div>
 
           <div class="admin-sep"></div>
@@ -1201,14 +1187,12 @@
               <span class="admin-label">내 계정(건호) 수치 · 무한 설정</span>
               <span class="creator-chip" id="owner-inf-chip">꺼짐</span>
             </div>
-            <p class="admin-note">건호 계정 전용이에요. 삭제·정지 목록에서는 본인 계정이 빠져 있지만, 여기서는 내 계정의 수치를 직접 맞출 수 있어요. 숫자에 상한선은 없고 0 이상의 정수면 얼마든지 들어가요. 출석 달력의 실제 기록은 그대로 두고 화면 수치만 맞춰요.</p>
 
             <label class="switch-row" for="owner-inf-toggle">
               <span class="admin-label">전체 무한(∞) 모드</span>
               <input type="checkbox" id="owner-inf-toggle" class="switch-input">
               <span class="switch-ui" aria-hidden="true"></span>
             </label>
-            <p class="admin-note">켜면 총 출석·연속 출석·최장 연속·포인트·보낸 응원·퀴즈 통과 세트·퀴즈로 받은 P·달성 배지가 화면(프로필·출석·친구 순위 등)에서 모두 ∞로 보여요. 퀴즈·타이머·출석은 그대로 안전하게 동작하고 기록도 쌓여요.</p>
 
             <div class="boost-current" id="owner-boost-current">
               <div><span>총 출석</span><b id="owner-now-total">0일</b></div>
@@ -1286,10 +1270,8 @@
               <button class="btn-small" id="btn-owner-badges-all" type="button">배지 전체 달성</button>
               <button class="btn-ghost" id="btn-owner-badges-clear" type="button">실제 기록 기준</button>
             </div>
-            <p class="admin-note">‘배지 전체 달성’은 11개 배지를 모두 달성으로 표시해요. ‘실제 기록 기준’을 누르면 출석·응원·공부·퀴즈 기록으로 다시 계산해요.</p>
             <div class="admin-sep"></div>
             <button class="btn-danger" id="btn-owner-boost-reset" type="button">내 계정 수치 설정 모두 해제</button>
-            <p class="admin-note">무한 모드를 끄고 직접 맞춘 총 출석·연속·최장·퀴즈 수치·배지 표시를 실제 기록으로 되돌려요. 이미 올린 포인트와 보낸 응원 수는 0으로 만들지 않고 그대로 둬요.</p>
           </div>
 
           <div class="admin-sep"></div>
@@ -1310,7 +1292,6 @@
               </div>
             </div>
             <button class="btn-primary" id="btn-cfg-name-apply" type="button">이름·문구 저장</button>
-            <p class="admin-note">로그인 화면과 상단바, 문서 제목까지 한 번에 바뀌어요.</p>
           </div>
 
           <div class="admin-sep"></div>
@@ -1328,7 +1309,6 @@
               <input type="checkbox" id="cfg-dark" class="switch-input">
               <span class="switch-ui" aria-hidden="true"></span>
             </label>
-            <p class="admin-note">색을 고르면 앱 전체 포인트 색이 바로 바뀌고, 다크 모드는 화면 전체를 어둡게 바꿔요.</p>
           </div>
 
           <div class="admin-sep"></div>
@@ -1350,7 +1330,6 @@
               <span class="switch-ui" aria-hidden="true"></span>
             </label>
             <button class="btn-primary" id="btn-cfg-tabs-apply" type="button">탭 설정 저장</button>
-            <p class="admin-note">프로필 탭은 관리 메뉴를 열기 위해 항상 남겨 둬요.</p>
           </div>
 
           <div class="admin-sep"></div>
@@ -1366,13 +1345,11 @@
               <div class="field"><label for="cfg-pts-quizcap">퀴즈 하루 상한 (P, 0=제한 없음)</label><input type="number" id="cfg-pts-quizcap" inputmode="numeric" min="0" autocomplete="off" placeholder="기본: 100"></div>
             </div>
             <button class="btn-primary" id="btn-cfg-points-apply" type="button">보상 규칙 저장</button>
-            <p class="admin-note">출석에는 연속 보너스(최대 +10P)가 더해지고, 이미 쌓인 포인트는 바뀌지 않아요. 퀴즈는 같은 과목·단계를 하루에 한 번만 포인트가 쌓이고, 그 뒤에는 연습으로 기록만 남아요. 하루 상한 0은 제한 없음을 뜻해요.</p>
           </div>
 
           <div class="admin-sep"></div>
           <div class="admin-block">
             <button class="btn-danger" id="btn-cfg-reset" type="button">앱 설정 기본값으로 복구</button>
-            <p class="admin-note">앱 설정만 처음 상태로 돌아가고, 출석·포인트·친구·공부 기록은 그대로 남아요.</p>
           </div>
         </div>
       </div>
@@ -1381,16 +1358,14 @@
         <button class="btn-ghost logout-btn" id="btn-logout" type="button">로그아웃</button>
         <div class="withdraw-zone" id="withdraw-zone">
           <button class="btn-danger" id="btn-delete-account" type="button" style="margin-top:10px">회원 탈퇴</button>
-          <p class="admin-note">이 기기에 저장된 내 계정과 기록(출석·포인트·공부·친구)을 모두 지워요. 되돌릴 수 없어요.</p>
         </div>
       </div>
 
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.4</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.6</span></div>
         </div>
-        <p class="ai-desc">매일 한 번 출석을 찍고, 11과목 퀴즈와 집중 타이머로 공부를 기록하고, 친구와 응원하며 하루의 습관을 이어 가는 앱이에요.</p>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>이 기기 브라우저(localStorage)에만 저장 · 인터넷 없이 동작</dd></div>
           <div><dt>앱 설정</dt><dd>내 계정 관리에서 앱 이름·테마·탭 구성·보상 규칙을 바꿀 수 있어요 (앱 전체 적용)</dd></div>
@@ -1399,7 +1374,7 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>버전</dt><dd>1.9.4</dd></div>
+          <div><dt>버전</dt><dd>1.9.6</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1457,7 +1432,6 @@
       <input type="text" id="friend-search" maxlength="40" autocomplete="off" autocapitalize="none" placeholder="예: buddy / 민수 / 010-2222-3333">
     </div>
     <div class="acct-list" id="friend-search-results" role="list"></div>
-    <p class="list-note" id="friend-search-note">이 기기에 가입된 계정 중에서 찾아요. 정지된 계정은 추가할 수 없어요.</p>
   </div>
 </div>
 
@@ -1474,7 +1448,6 @@
     </div>
     <p class="auth-err" id="social-error" hidden></p>
     <button class="btn-primary" id="btn-social-continue" type="button">계속하기</button>
-    <p class="admin-note" style="text-align:center">이 기기에 저장되는 로컬 간편 로그인이에요. 실제 제공자 서버와 연결되지 않아요.</p>
   </div>
 </div>
 
@@ -1492,7 +1465,6 @@
     <button class="btn-primary" id="btn-find-id-search" type="button">아이디 찾기</button>
     <p class="auth-err" id="find-id-error" hidden></p>
     <div class="acct-list" id="find-id-results" role="list"></div>
-    <p class="list-note" id="find-id-note">이 기기에 가입된 계정에서만 찾아요. 이름으로 찾으면 같은 이름의 계정이 모두 나와요. 정지된 계정은 로그인할 수 없어요.</p>
   </div>
 </div>
 
@@ -1528,7 +1500,6 @@
       <p class="auth-err" id="find-pw-save-error" hidden></p>
       <button class="btn-ghost find-back" id="btn-find-pw-back" type="button">처음으로</button>
     </div>
-    <p class="admin-note" style="text-align:center">본인 확인이 통과돼야 새 비밀번호를 정할 수 있어요. 관리자 계정은 연동된 이메일이나 전화번호가 일치해야 바뀌어요.</p>
   </div>
 </div>
 
@@ -1539,11 +1510,10 @@
       <b id="sheet-backup-title">데이터 백업 · 복원</b>
       <button class="sheet-close" id="sheet-backup-close" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="backup-summary" id="backup-info">이 기기에 저장된 계정·출석·공부·친구 기록을 JSON으로 옮겨요.</p>
+    <p class="backup-summary" id="backup-info"></p>
 
     <div class="backup-block">
       <div class="backup-block-head"><b>① 내보내기 (백업)</b><span class="creator-chip" id="backup-size-chip">0B</span></div>
-      <p class="admin-note">지금 이 기기의 앱 데이터를 그대로 담아요. ‘클립보드에 복사’로 다른 주소에 붙여넣거나, 파일로 저장해 폰으로 옮길 수 있어요.</p>
       <textarea class="backup-json" id="backup-json" readonly aria-label="백업 JSON 데이터" spellcheck="false"></textarea>
       <div class="backup-actions">
         <button class="btn-ghost" id="btn-backup-copy" type="button">클립보드에 복사</button>
@@ -1556,7 +1526,6 @@
 
     <div class="backup-block">
       <div class="backup-block-head"><b>② 가져오기 (복원)</b></div>
-      <p class="admin-note">다른 기기 주소에서 만든 백업을 이 기기에 되돌려요. 복원을 확인하면 지금 이 기기의 데이터는 백업 내용으로 바뀌어요.</p>
       <div class="field">
         <label for="backup-import-text">백업 JSON 붙여넣기</label>
         <textarea id="backup-import-text" rows="3" spellcheck="false" autocomplete="off" placeholder="여기에 백업 JSON을 붙여넣으세요"></textarea>
@@ -1570,7 +1539,6 @@
       <p class="backup-state" id="backup-file-state" hidden></p>
       <p class="backup-err" id="backup-import-error" hidden></p>
     </div>
-    <p class="admin-note">복원은 확인을 거친 뒤에 적용되고, 깨진 JSON이나 매일매일 백업이 아니면 아무것도 바꾸지 않아요.</p>
   </div>
 </div>
 
@@ -1595,7 +1563,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '1.9.4';
+  var APP_VERSION = '1.9.6';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -2350,13 +2318,40 @@
   /* ---------------- 내 계정(건호) 수치·무한 설정 (v1.9.4) ---------------- */
   /* 건호 계정 상태(state)에만 쓰는 보정값이다.
      fig: 화면에 보여 줄 직접 입력 수치(0 이상 정수, 상한 없이 안전한 정수 범위까지)
-     infinite: 전체 무한(∞) 모드 / badges: 배지 전체 달성 */
+     infinite: 전체 무한(∞) 모드 / infiniteOff: 관리자가 직접 끈 표시 / badges: 배지 전체 달성 */
   function defaultBoost() {
     return {
       infinite: false,
+      infiniteOff: false,
       fig: { total: null, streak: null, longest: null, points: null, cheers: null, quizPassed: null, quizPoints: null },
       badges: false
     };
+  }
+
+  /* 건호 계정의 기본값: 처음 앱을 열 때부터 전체 무한(∞) 모드와 배지 전체 달성이 켜져 있다.
+     관리자 패널에서 무한을 직접 끄면 infiniteOff 로 남겨 두어 다음에 열어도 다시 켜지 않는다. */
+  function ownerBoostDefault() {
+    var b = defaultBoost();
+    b.infinite = true;
+    b.badges = true;
+    return b;
+  }
+
+  /* 저장된 건호 계정에 기본 무한을 적용한다.
+     이미 저장돼 있던 계정도 무한을 직접 끈 적(infiniteOff)이 없으면 ∞ 로 맞춘다. */
+  function ensureOwnerBoost(st) {
+    if (!st || typeof st !== 'object') { return st; }
+    if (!st.boost || typeof st.boost !== 'object') {
+      st.boost = ownerBoostDefault();
+      return st;
+    }
+    var b = normalizeBoost(st.boost);
+    if (!b.infinite && !b.infiniteOff) {
+      b.infinite = true;
+      b.badges = true;
+    }
+    st.boost = b;
+    return st;
   }
 
   function normalizeFigNumber(v) {
@@ -2370,6 +2365,7 @@
     var out = defaultBoost(), i, v;
     if (!raw || typeof raw !== 'object') { return out; }
     out.infinite = raw.infinite === true;
+    out.infiniteOff = raw.infiniteOff === true;
     out.badges = raw.badges === true;
     if (raw.fig && typeof raw.fig === 'object') {
       for (i = 0; i < OWNER_FIG_KEYS.length; i++) {
@@ -3106,10 +3102,11 @@
       /* 관리자 계정이 아직 없으면 v1.7.0 처럼 처음 상태로 한 번 마련해 둔다. */
       out.users[OWNER_ACCOUNT] = makeUser(OWNER_ACCOUNT, DEFAULT_USER_PW, defaultState(today), { email: DEFAULT_USER_ID, phone: DEFAULT_PHONE });
     }
-    /* 주인 계정에는 이메일·전화번호 기본 연동을 채워 둔다. */
+    /* 주인 계정에는 이메일·전화번호 기본 연동을 채우고, 전체 무한(∞) 기본값을 맞춘다. */
     if (out.users[OWNER_ACCOUNT]) {
       out.users[OWNER_ACCOUNT].email = out.users[OWNER_ACCOUNT].email || DEFAULT_USER_ID;
       out.users[OWNER_ACCOUNT].phone = out.users[OWNER_ACCOUNT].phone || DEFAULT_PHONE_KEY;
+      ensureOwnerBoost(out.users[OWNER_ACCOUNT].state);
     }
     /* 한 번 관리자 계정을 마련한 뒤에는 회원 탈퇴로 지워도 함부로 되살리지 않는다. */
     out.ownerSeeded = true;
@@ -3254,33 +3251,23 @@
     if (db.users[OWNER_ACCOUNT]) {
       db.users[OWNER_ACCOUNT].email = db.users[OWNER_ACCOUNT].email || DEFAULT_USER_ID;
       db.users[OWNER_ACCOUNT].phone = db.users[OWNER_ACCOUNT].phone || DEFAULT_PHONE_KEY;
+      db.users[OWNER_ACCOUNT].state = ensureOwnerBoost(normalizeState(db.users[OWNER_ACCOUNT].state, todayISO()));
       persistDb();
       return true;
     }
-    db.users[OWNER_ACCOUNT] = makeUser(OWNER_ACCOUNT, DEFAULT_USER_PW, defaultState(todayISO()), { email: DEFAULT_USER_ID, phone: DEFAULT_PHONE });
+    db.users[OWNER_ACCOUNT] = makeUser(OWNER_ACCOUNT, DEFAULT_USER_PW, ensureOwnerBoost(defaultState(todayISO())), { email: DEFAULT_USER_ID, phone: DEFAULT_PHONE });
     db.ownerSeeded = true;
     persistDb();
     return true;
   }
 
   function renderAuthHint() {
-    var node = $('auth-hint');
-    if (!node) { return; }
     var def = (db && db.users) ? db.users[OWNER_ACCOUNT] : null;
     if (def && passwordMatches(def, DEFAULT_USER_PW)) {
-      var hasData = !!(def.state && (keyCount(def.state.checkins) > 0 || num(def.state.points, 0) > 0));
-      node.innerHTML = '';
-      node.appendChild(document.createTextNode(hasData ? '이전에 쓰던 기록은 기본 계정에 그대로 있어요 · ' : '처음이라면 기본 계정으로 시작해 보세요 · '));
-      node.appendChild(document.createTextNode('아이디 '));
-      node.appendChild(el('b', null, OWNER_ACCOUNT));
-      node.appendChild(document.createTextNode(' (이메일 ' + DEFAULT_USER_ID + ' · 전화 ' + DEFAULT_PHONE + ') / 비밀번호 ' + DEFAULT_USER_PW));
       if ($('login-id') && !$('login-id').value) { $('login-id').value = DEFAULT_USER_ID; }
-    } else {
-      node.textContent = '아이디·이메일·전화번호 중 편한 것으로 로그인할 수 있어요. 아이디와 비밀번호는 이 기기에만 저장돼요.';
     }
     var hasOwner = ownerExists();
     if ($('btn-owner-recover')) { $('btn-owner-recover').hidden = hasOwner; }
-    if ($('owner-recover-note')) { $('owner-recover-note').hidden = hasOwner; }
   }
 
   function onOwnerRecover() {
@@ -3380,6 +3367,7 @@
     currentUser = id;
     db.session = id;
     state = user.state = normalizeState(user.state, todayISO());
+    if (isOwnerId(id)) { ensureOwnerBoost(state); }
     quizSession = null;
     profileDirty = false;
     calView = currentMonth();
@@ -3915,10 +3903,6 @@
       host.appendChild(row);
     }
 
-    if (entries.length === 1) {
-      var note = el('p', 'list-note', '친구를 추가하면 함께 순위를 볼 수 있어요.');
-      host.appendChild(note);
-    }
   }
 
   function setFriendView(view) {
@@ -3929,7 +3913,6 @@
     $('seg-rank').setAttribute('aria-selected', friendView === 'rank' ? 'true' : 'false');
     $('friend-list').hidden = friendView !== 'list';
     $('rank-list').hidden = friendView !== 'rank';
-    $('friend-note').hidden = friendView !== 'list';
     if (friendView === 'rank') { renderRank(); }
   }
 
@@ -4014,10 +3997,6 @@
         ? '찾는 계정이 없어요. 아이디·이름·이메일·전화번호를 확인해 주세요.'
         : '친구로 추가할 다른 계정이 아직 없어요.'));
       host.appendChild(empty);
-    }
-    if ($('friend-search-note')) {
-      $('friend-search-note').textContent = '이 기기에 가입된 계정 중 내 계정을 뺀 '
-        + Math.max(0, keyCount(db.users) - 1) + '개에서 찾아요. 정지된 계정은 추가할 수 없어요.';
     }
   }
 
@@ -4191,11 +4170,6 @@
       p.setAttribute('aria-pressed', sel ? 'true' : 'false');
     }
 
-    if ($('study-timer-hint')) {
-      $('study-timer-hint').textContent = rewardPerMinute() > 0
-        ? '‘기록 저장’을 누르면 오늘 공부 시간에 더해지고, 1분마다 ' + rewardPerMinute() + 'P가 쌓여요.'
-        : '‘기록 저장’을 누르면 오늘 공부 시간에 더해져요. 지금은 1분당 보상이 0P로 설정돼 있어요.';
-    }
     renderQuiz();
     renderTimerFace();
     renderStudySummary();
@@ -5370,7 +5344,7 @@
     var qt = quizTotals();
     if ($('rec-quiz-passed')) { $('rec-quiz-passed').textContent = figText('quizPassed', qt.passed, '세트'); }
     if ($('rec-quiz-points')) { $('rec-quiz-points').textContent = figText('quizPoints', qt.points, 'P'); }
-    /* 관리자 본인 계정에서는 회원 탈퇴 버튼·안내를 숨기고, 일반 계정에서는 그대로 보여 준다. */
+    /* 관리자 본인 계정에서는 회원 탈퇴 버튼을 숨기고, 일반 계정에서는 그대로 보여 준다. */
     if ($('withdraw-zone')) { $('withdraw-zone').hidden = isOwnerAccount(); }
     renderAdminValues();
     refreshBackupSummary();
@@ -5487,6 +5461,7 @@
   function resetAll() {
     askConfirm('데이터를 초기화할까요?', '출석 기록, 포인트, 친구 목록, 공부·퀴즈 기록, 관리 조정값이 모두 지워지고 처음 상태로 돌아가요. 계정은 그대로 유지되고, 앱 설정(이름·테마·탭·보상)도 그대로예요. 되돌릴 수 없어요.', function () {
       state = db.users[currentUser].state = defaultState(todayISO());
+      if (isOwnerId(currentUser)) { ensureOwnerBoost(state); }
       quizSession = null;
       calView = currentMonth();
       profileDirty = false;
@@ -5516,7 +5491,7 @@
       if (db.session === id) { db.session = ''; }
       /* 마지막 계정까지 지운 경우에만 기본 계정을 새로 만들어 로그인 화면이 막히지 않게 한다. */
       if (!keyCount(db.users)) {
-        db.users[OWNER_ACCOUNT] = makeUser(OWNER_ACCOUNT, DEFAULT_USER_PW, defaultState(todayISO()), { email: DEFAULT_USER_ID, phone: DEFAULT_PHONE });
+        db.users[OWNER_ACCOUNT] = makeUser(OWNER_ACCOUNT, DEFAULT_USER_PW, ensureOwnerBoost(defaultState(todayISO())), { email: DEFAULT_USER_ID, phone: DEFAULT_PHONE });
         db.ownerSeeded = true;
       }
       currentUser = '';
@@ -5668,9 +5643,8 @@
   function renderAdminTargetSummary() {
     var u = adminTargetUser();
     if (!u) {
-      /* 조정할 다른 계정이 없음: 숫자 표 대신 안내를 보여 주고 입력을 모두 잠근다. */
+      /* 조정할 다른 계정이 없음: 숫자 표를 숨기고 입력을 모두 잠근다. */
       if ($('admin-target-summary')) { $('admin-target-summary').hidden = true; }
-      if ($('admin-target-empty')) { $('admin-target-empty').hidden = false; }
       setNodeText('admin-target-id', '-');
       setNodeText('admin-target-name', '-');
       setNodeText('admin-target-points', '-');
@@ -5680,15 +5654,11 @@
       if ($('admin-target-suspend')) { $('admin-target-suspend').hidden = true; }
       if ($('admin-target-status-wrap')) { $('admin-target-status-wrap').hidden = true; }
       if ($('admin-target-status')) { $('admin-target-status').textContent = ''; }
-      if ($('admin-delete-note')) {
-        $('admin-delete-note').textContent = '이 기기에 조정할 다른 계정이 없어요. 다른 사람이 이 기기에서 회원가입하면 목록에 나타나요.';
-      }
       renderAdminSuspend();
       setAdminTargetControlsEnabled(false);
       return;
     }
     if ($('admin-target-summary')) { $('admin-target-summary').hidden = false; }
-    if ($('admin-target-empty')) { $('admin-target-empty').hidden = true; }
     var ts = adminTargetState();
     if (!ts) { return; }
     setNodeText('admin-target-name', ts.me.name);
@@ -5703,9 +5673,6 @@
       $('admin-target-chip').textContent = '다른 계정';
     }
     if ($('btn-admin-delete-target')) { $('btn-admin-delete-target').disabled = false; }
-    if ($('admin-delete-note')) {
-      $('admin-delete-note').textContent = '선택한 계정(' + u.id + ')과 그 계정의 출석·포인트·공부·친구 기록을 이 기기에서 모두 지워요. 되돌릴 수 없어요.';
-    }
     setAdminTargetControlsEnabled(true);
     renderAdminSuspend();
   }
@@ -5731,15 +5698,6 @@
     if ($('admin-suspend-state')) {
       $('admin-suspend-state').hidden = !suspended;
       $('admin-suspend-state').textContent = suspended ? suspendStateText(u) : '';
-    }
-    if ($('admin-suspend-note')) {
-      $('admin-suspend-note').textContent = !u
-        ? '이 기기에 조정할 다른 계정이 없어서 정지·정지 해제를 할 수 없어요. 다른 사람이 회원가입하면 여기 목록에 나타나요.'
-        : (locked
-          ? '관리자 본인 계정(geonho)은 정지할 수 없어요. 다른 계정을 골라 주세요.'
-          : (suspended
-            ? '이 계정은 지금 정지 상태라 어떤 방법으로도 로그인할 수 없어요. 정지 해제를 누르면 기록 그대로 바로 다시 로그인할 수 있어요.'
-            : '정지하면 이 계정은 아이디·이메일·전화번호·간편 로그인 어디로도 들어올 수 없어요. 사유를 비워 두어도 바로 정지돼요.'));
     }
   }
 
@@ -5822,7 +5780,6 @@
     setNodeText('admin-target-streak', '-');
     setNodeText('admin-target-longest', '-');
     if ($('admin-target-summary')) { $('admin-target-summary').hidden = true; }
-    if ($('admin-target-empty')) { $('admin-target-empty').hidden = true; }
     if ($('admin-target-chip')) { $('admin-target-chip').textContent = '숨김'; }
     if ($('admin-target-suspend')) { $('admin-target-suspend').hidden = true; }
     if ($('admin-target-status-wrap')) { $('admin-target-status-wrap').hidden = true; }
@@ -5854,11 +5811,6 @@
     if ($('creator-state-chip')) {
       $('creator-state-chip').textContent = owner ? '관리자 전용' : '숨김';
       $('creator-state-chip').classList.toggle('on', owner);
-    }
-    if ($('creator-note')) {
-      $('creator-note').textContent = owner
-        ? '관리자 계정(geonho · cnrqhr2881@gmail.com 연동)으로 로그인했을 때만 보이는 관리 도구예요. 관리자 본인 계정은 조정 목록에 나오지 않고, 고른 다른 사람 계정의 포인트·연속 출석·비밀번호·이메일·전화번호를 조정하거나 그 계정을 정지·삭제할 수 있어요. 앱 이름·테마·탭·보상 규칙은 앱 전체(로그인 화면 포함)에 적용돼요.'
-        : '관리 도구는 관리자 계정에서만 쓸 수 있어요.';
     }
     if (!owner) { clearAdminInputs(); clearAdminTargetUI(); }
     else { renderAdminTargetOptions(); renderAdminValues(); }
@@ -6352,6 +6304,7 @@
     if (session && db.users[session]) {
       currentUser = session;
       state = db.users[session].state = normalizeState(db.users[session].state, lastDay);
+      if (isOwnerId(session)) { ensureOwnerBoost(state); }
       state.lastOpen = lastDay;
       db.users[session].state = state;
       persistDb();
@@ -6565,6 +6518,9 @@
     if (!ownerBoostReady()) { applyOwnerBoostUI(); return false; }
     state.boost = normalizeBoost(state.boost);
     state.boost.infinite = on === true;
+    /* 직접 끄면 직접 끈 표시를 남긴다. 다음에 열어도 기본 ∞ 로 되돌아가지 않는다. */
+    state.boost.infiniteOff = on !== true;
+    state.boost.badges = on === true;
     commitOwnerBoost(on === true ? '전체 무한(∞) 모드를 켰어요' : '무한 모드를 끄고 실제 수치로 돌아왔어요');
     return true;
   }
@@ -6594,6 +6550,8 @@
     if (!ownerBoostReady()) { return false; }
     askConfirm('내 계정 수치 설정을 모두 해제할까요?', '무한 모드를 끄고, 직접 맞춘 총 출석·연속 출석·최장 연속·퀴즈 수치·배지 표시를 실제 기록으로 되돌려요. 이미 올린 포인트와 보낸 응원 수는 0으로 만들지 않고 그대로 둬요.', function () {
       state.boost = defaultBoost();
+      /* 모두 해제도 직접 끈 것으로 기억해 두어 새로고침해도 기본 ∞ 로 돌아가지 않는다. */
+      state.boost.infiniteOff = true;
       state.creator = state.creator || { streakOffset: 0 };
       state.creator.streakOffset = 0;
       state.longestStreak = computeLongestStreak(state.checkins);
@@ -6616,8 +6574,8 @@
     for (i = 0; i < OWNER_FIG_KEYS.length; i++) {
       key = OWNER_FIG_KEYS[i];
       current = figs ? figs[key] : 0;
-      if ($('owner-now-' + key)) {
-        $('owner-now-' + key).textContent = figs ? figText(key, current, OWNER_FIG_SUFFIX[key]) : '-';
+      if ($('owner-now-' + key.toLowerCase())) {
+        $('owner-now-' + key.toLowerCase()).textContent = figs ? figText(key, current, OWNER_FIG_SUFFIX[key]) : '-';
       }
       node = $('owner-fig-' + key);
       if (node && document.activeElement !== node) {
@@ -7020,6 +6978,7 @@
     if (session && db.users[session]) {
       currentUser = session;
       state = db.users[session].state = normalizeState(db.users[session].state, lastDay);
+      if (isOwnerId(session)) { ensureOwnerBoost(state); }
       state.lastOpen = lastDay;
       db.users[session].state = state;
       persistDb();
