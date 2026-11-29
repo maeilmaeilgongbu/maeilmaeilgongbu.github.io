@@ -483,6 +483,7 @@
   /* 데이터 백업·복원 (v1.9.4) */
   .backup-desc{margin:0 2px 10px;font-size:12px;color:var(--muted);line-height:1.55;font-weight:600}
   .backup-summary{margin:0 2px 12px;font-size:11.5px;font-weight:800;color:var(--primary-dark);font-variant-numeric:tabular-nums}
+  .owner-since{margin:11px 2px 0;font-size:12px;font-weight:800;color:var(--primary-dark);font-variant-numeric:tabular-nums}
   .backup-block{margin:0}
   .backup-block-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px}
   .backup-block-head b{font-size:13px;font-weight:900;color:var(--ink)}
@@ -498,7 +499,7 @@
   .backup-sep{height:1px;background:var(--line);margin:14px 0}
   .auth-backup-row{display:flex;justify-content:center;margin-top:2px}
 
-  /* 내 계정(건호) 수치 · 무한 설정 (v1.9.4) */
+  /* 내 계정(제작자) 수치 · 무한 설정 (v1.9.4) */
   .boost-current{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:0 2px 10px}
   .boost-current[hidden]{display:none}
   .boost-current > div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;background:var(--soft-bg-2);border-radius:11px;padding:7px 10px;min-width:0}
@@ -1014,7 +1015,7 @@
           <span id="profile-avatar-emoji">🍀</span>
           <span class="avatar-edit" aria-hidden="true">편집</span>
         </button>
-        <p class="profile-name" id="profile-name-display">건호</p>
+        <p class="profile-name" id="profile-name-display">제작자</p>
         <p class="profile-account" id="profile-account">@geonho · 연동: cnrqhr2881@gmail.com</p>
         <p class="profile-sub" id="profile-status-display">매일매일, 한 걸음씩</p>
 
@@ -1050,6 +1051,7 @@
           <div class="record"><b id="rec-quiz-passed">0세트</b><span>퀴즈 통과</span></div>
           <div class="record"><b id="rec-quiz-points">0P</b><span>퀴즈로 받은 P</span></div>
         </div>
+        <p class="owner-since" id="owner-since-note" hidden></p>
       </div>
 
       <div class="card">
@@ -1167,10 +1169,10 @@
           <div class="admin-sep"></div>
           <div class="admin-block">
             <div class="admin-row">
-              <span class="admin-label">건호 외 계정 한 번에 정리</span>
+              <span class="admin-label">제작자 외 계정 한 번에 정리</span>
               <span class="creator-chip" id="admin-purge-chip">0개</span>
             </div>
-            <button class="btn-danger" id="btn-admin-purge" type="button">건호 외 모든 계정 정리</button>
+            <button class="btn-danger" id="btn-admin-purge" type="button">제작자 외 모든 계정 정리</button>
           </div>
 
           <div class="admin-sep"></div>
@@ -1193,7 +1195,7 @@
           <div class="admin-sep"></div>
           <div class="admin-block" id="owner-boost-block">
             <div class="admin-row">
-              <span class="admin-label">내 계정(건호) 수치 · 무한 설정</span>
+              <span class="admin-label">내 계정(제작자) 수치 · 무한 설정</span>
               <span class="creator-chip" id="owner-inf-chip">꺼짐</span>
             </div>
 
@@ -1373,7 +1375,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.7</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.8</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1384,7 +1386,7 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>버전</dt><dd>1.9.7</dd></div>
+          <div><dt>버전</dt><dd>1.9.8</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1470,7 +1472,7 @@
     </div>
     <div class="field">
       <label for="find-id-query">이름 · 이메일 · 전화번호 <span class="opt">(하나만 입력해도 찾아요)</span></label>
-      <input type="text" id="find-id-query" maxlength="60" autocomplete="off" autocapitalize="none" placeholder="예: 건호 / cnrqhr2881@gmail.com / 010-3918-5091">
+      <input type="text" id="find-id-query" maxlength="60" autocomplete="off" autocapitalize="none" placeholder="예: 제작자 / cnrqhr2881@gmail.com / 010-3918-5091">
     </div>
     <button class="btn-primary" id="btn-find-id-search" type="button">아이디 찾기</button>
     <p class="auth-err" id="find-id-error" hidden></p>
@@ -1573,7 +1575,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '1.9.7';
+  var APP_VERSION = '1.9.8';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -1598,7 +1600,7 @@
   var CLOUD_PULL_MIN_GAP_MS = 4000;
   var CLOUD_POLL_MS = 60000;
   var CLOUD_OFF_KEY = 'maeilmaeil.cloud';
-  /* 내 계정(건호) 수치·무한 설정 (v1.9.4) */
+  /* 내 계정(제작자) 수치·무한 설정 (v1.9.4) */
   var OWNER_FIG_KEYS = ['total', 'streak', 'longest', 'points', 'cheers', 'quizPassed', 'quizPoints'];
   var OWNER_FIG_LABELS = {
     total: '총 출석', streak: '연속 출석', longest: '최장 연속', points: '포인트',
@@ -1612,6 +1614,12 @@
      로그인 화면의 기본 아이디인 이메일 cnrqhr2881@gmail.com 과 전화번호 010-3918-5091 을 기본 연동해
      geonho / cnrqhr2881@gmail.com / 01039185091 / 010-3918-5091 어느 것으로든 같은 계정으로 들어간다. */
   var OWNER_ACCOUNT = 'geonho';
+  /* v1.9.8: 주인 계정의 기본 표시 이름. 1.9.7 까지는 '건호'였고, 저장돼 있던 옛 이름은 한 번만 '제작자'로 바꾼다. */
+  var OWNER_NAME = '제작자';
+  var OWNER_NAME_LEGACY = '건호';
+  /* v1.9.8: 주인 계정의 출석은 1948-08-15(대한민국 정부 수립일)부터 오늘까지 이어진 것으로 본다.
+     날짜마다 checkins 키를 만들지 않고 날짜 범위로 판단해 저장 크기와 렌더링을 가볍게 둔다. */
+  var OWNER_SINCE_KEY = '1948-08-15';
   var DEFAULT_USER_ID = 'cnrqhr2881@gmail.com';
   var DEFAULT_USER_PW = '0000';
   var DEFAULT_PHONE = '010-3918-5091';
@@ -1801,21 +1809,65 @@
     return longestRun(sortedDates(checkins, ''));
   }
 
+  /* ---------------- 1948년부터 이어진 주인 계정의 출석 (v1.9.8) ---------------- */
+  /* 주인 계정은 1948-08-15 부터 오늘까지 하루도 빠지지 않고 출석한 것으로 본다.
+     checkins 객체에 2만 8천 개의 키를 넣는 대신 날짜 범위로 판단한다. */
+  function ownerDaysUntil(today) {
+    var from = parseISO(OWNER_SINCE_KEY), to = parseISO(today || todayISO());
+    var n = Math.round((to.getTime() - from.getTime()) / 86400000) + 1;
+    return n > 0 ? n : 0;
+  }
+
+  function ownerAttendedOn(dateKey, today) {
+    var t = today || todayISO();
+    return isDateKey(dateKey) && dateKey >= OWNER_SINCE_KEY && dateKey <= t;
+  }
+
+  /* 그 달에 주인 계정이 출석한 날 수(1948-08-15 이전과 오늘 이후는 세지 않는다). */
+  function ownerMonthDays(y, m, today) {
+    var from = y + '-' + pad2(m + 1) + '-01';
+    var to = isoOf(new Date(y, m + 1, 0, 12, 0, 0, 0));
+    if (from < OWNER_SINCE_KEY) { from = OWNER_SINCE_KEY; }
+    if (to > today) { to = today; }
+    if (to < from) { return 0; }
+    return Math.round((parseISO(to).getTime() - parseISO(from).getTime()) / 86400000) + 1;
+  }
+
+  /* 화면에 쓰는 출석일·최장 연속(주인 계정은 1948년부터의 기간과 저장된 값 중 큰 쪽). */
+  function stateCheckinTotal(st, today, owner) {
+    var n = keyCount((st && st.checkins) || {}), days;
+    if (owner) {
+      days = ownerDaysUntil(today);
+      if (days > n) { n = days; }
+    }
+    return n;
+  }
+
+  function stateLongest(st, today, owner) {
+    var n = Math.max(0, Math.floor(num(st && st.longestStreak, 0))), days;
+    if (owner) {
+      days = ownerDaysUntil(today);
+      if (days > n) { n = days; }
+    }
+    return n;
+  }
+
   /* 관리 도구로 보정한 연속 출석 (offset) 포함 값. 관리 도구에서는 상한 없이 받는다. */
   /* 한 계정의 연속 출석 일수(관리자가 맞춘 보정값 포함). 내 계정과 친구 계정 모두 이 계산을 쓴다. */
-  function stateStreak(st, today) {
+  function stateStreak(st, today, owner) {
     var off = Math.floor(num(st && st.creator && st.creator.streakOffset, 0));
     if (!isFinite(off)) { off = 0; }
-    var n = computeStreak((st && st.checkins) || {}, today) + off;
+    /* 주인 계정은 1948-08-15 부터 오늘까지 하루도 빠지지 않은 것으로 본다. */
+    var n = (owner ? ownerDaysUntil(today) : computeStreak((st && st.checkins) || {}, today)) + off;
     return n > 0 ? n : 0;
   }
 
   function currentStreak(today) {
-    return stateStreak(state, today);
+    return stateStreak(state, today, !!(currentUser && isOwnerId(currentUser)));
   }
 
-  /* ---------------- 내 계정(건호) 화면 수치 헬퍼 (v1.9.4) ---------------- */
-  /* 건호 계정에서만 수치 보정·무한 모드가 화면에 반영된다. 다른 계정 화면은 그대로다. */
+  /* ---------------- 내 계정(제작자) 화면 수치 헬퍼 (v1.9.4) ---------------- */
+  /* 제작자 계정에서만 수치 보정·무한 모드가 화면에 반영된다. 다른 계정 화면은 그대로다. */
   function myBoost() {
     if (!state || !currentUser || !isOwnerId(currentUser)) { return null; }
     return (state.boost && typeof state.boost === 'object') ? state.boost : null;
@@ -1850,10 +1902,11 @@
   /* 화면·관리 도구가 쓰는 실제 수치(내 계정). 보정 전 원래 값이다. */
   function myFigures() {
     var qt = quizTotals();
+    var today = todayISO(), owner = !!(currentUser && isOwnerId(currentUser));
     return {
-      total: keyCount(state.checkins),
-      streak: currentStreak(todayISO()),
-      longest: Math.max(0, Math.floor(num(state.longestStreak, 0))),
+      total: stateCheckinTotal(state, today, owner),
+      streak: currentStreak(today),
+      longest: stateLongest(state, today, owner),
       points: Math.max(0, Math.floor(num(state.points, 0))),
       cheers: Math.max(0, Math.floor(num(state.cheersSent, 0))),
       quizPassed: qt.passed,
@@ -2282,7 +2335,7 @@
   function defaultState(today) {
     return {
       v: 1,
-      me: { name: '건호', avatar: '🍀', status: '매일매일, 한 걸음씩' },
+      me: { name: OWNER_NAME, avatar: '🍀', status: '매일매일, 한 걸음씩' },
       checkins: {},
       points: 0,
       longestStreak: 0,
@@ -2338,8 +2391,8 @@
     };
   }
 
-  /* ---------------- 내 계정(건호) 수치·무한 설정 (v1.9.4) ---------------- */
-  /* 건호 계정 상태(state)에만 쓰는 보정값이다.
+  /* ---------------- 내 계정(제작자) 수치·무한 설정 (v1.9.4) ---------------- */
+  /* 제작자 계정 상태(state)에만 쓰는 보정값이다.
      fig: 화면에 보여 줄 직접 입력 수치(0 이상 정수, 상한 없이 안전한 정수 범위까지)
      infinite: 전체 무한(∞) 모드 / infiniteOff: 관리자가 직접 끈 표시 / badges: 배지 전체 달성 */
   function defaultBoost() {
@@ -2351,7 +2404,7 @@
     };
   }
 
-  /* 건호 계정의 기본값: 처음 앱을 열 때부터 전체 무한(∞) 모드와 배지 전체 달성이 켜져 있다.
+  /* 제작자 계정의 기본값: 처음 앱을 열 때부터 전체 무한(∞) 모드와 배지 전체 달성이 켜져 있다.
      관리자 패널에서 무한을 직접 끄면 infiniteOff 로 남겨 두어 다음에 열어도 다시 켜지 않는다. */
   function ownerBoostDefault() {
     var b = defaultBoost();
@@ -2360,7 +2413,7 @@
     return b;
   }
 
-  /* 저장된 건호 계정에 기본 무한을 적용한다.
+  /* 저장된 제작자 계정에 기본 무한을 적용한다.
      이미 저장돼 있던 계정도 무한을 직접 끈 적(infiniteOff)이 없으면 ∞ 로 맞춘다. */
   function ensureOwnerBoost(st) {
     if (!st || typeof st !== 'object') { return st; }
@@ -2648,8 +2701,9 @@
     if (!db || !db.users) { return ''; }
     var v = which === 'email' ? normalizeEmail(value) : normalizePhone(value);
     if (!v) { return ''; }
-    if (which === 'email' && v === DEFAULT_USER_ID) { return OWNER_ACCOUNT; }
-    if (which === 'phone' && v === DEFAULT_PHONE_KEY) { return OWNER_ACCOUNT; }
+    /* v1.9.8: 주인 계정 본인이 저장할 때는 자기에게 연동된 기본 이메일·전화번호를 그대로 둘 수 있다(예전에는 이름·상태 저장이 막혔다). */
+    if (which === 'email' && v === DEFAULT_USER_ID && exceptId !== OWNER_ACCOUNT) { return OWNER_ACCOUNT; }
+    if (which === 'phone' && v === DEFAULT_PHONE_KEY && exceptId !== OWNER_ACCOUNT) { return OWNER_ACCOUNT; }
     var k, u;
     for (k in db.users) {
       if (!hasOwn(db.users, k) || k === exceptId) { continue; }
@@ -2969,11 +3023,16 @@
     return out.slice(0, MAX_FRIENDS);
   }
 
+  /* 기본 이름(제작자, 옛 이름 건호)은 사용자가 직접 정한 이름이 아니므로 병합 때 우선하지 않는다. */
+  function isDefaultOwnerName(name) {
+    return name === OWNER_NAME || name === OWNER_NAME_LEGACY;
+  }
+
   function profileScore(st) {
     var name = (st && st.me) ? st.me.name : '';
     var status = (st && st.me) ? st.me.status : '';
     var score = 0;
-    if (name && name !== '건호') { score += 2; }
+    if (name && !isDefaultOwnerName(name)) { score += 2; }
     if (status && status !== '매일매일, 한 걸음씩') { score += 1; }
     return score;
   }
@@ -3133,6 +3192,13 @@
       out.users[OWNER_ACCOUNT].phone = out.users[OWNER_ACCOUNT].phone || DEFAULT_PHONE_KEY;
       ensureOwnerBoost(out.users[OWNER_ACCOUNT].state);
     }
+    /* v1.9.8: 1.9.7 까지 기본 이름이던 '건호'를 '제작자'로 한 번만 바꾼다.
+       한 번 바꾼 뒤에는(v198NameCreator) 사용자가 직접 정한 이름을 덮어쓰지 않는다. */
+    if (out.users[OWNER_ACCOUNT] && !(raw && typeof raw === 'object' && raw.v198NameCreator === true) &&
+        out.users[OWNER_ACCOUNT].state.me.name === OWNER_NAME_LEGACY) {
+      out.users[OWNER_ACCOUNT].state.me.name = OWNER_NAME;
+    }
+    out.v198NameCreator = true;
     /* 한 번 관리자 계정을 마련한 뒤에는 회원 탈퇴로 지워도 함부로 되살리지 않는다. */
     out.ownerSeeded = true;
     /* 앱 전체 설정은 계정과 무관하게 최상위에 보관한다. */
@@ -3303,7 +3369,7 @@
 
   function cloudQueue(id, kind) {
     if (!db || !id) { return; }
-    /* 한 번도 올린적 없는 기기의 빈 건호 계정은 올리지 않는다(다른 기기의 진짜 기록을 가리지 않게). */
+    /* 한 번도 올린적 없는 기기의 빈 제작자 계정은 올리지 않는다(다른 기기의 진짜 기록을 가리지 않게). */
     if (id === OWNER_ACCOUNT && kind !== 'delete' && num((db.pushedAt || {})[id], 0) === 0 &&
         !ownerRecordHasContent(db.users && db.users[id])) {
       return;
@@ -3438,6 +3504,7 @@
   function cloudApplyRows(rows) {
     if (!(rows instanceof Array) || !db) { return false; }
     var changed = false, seen = {}, i, k, row, id, cloudAt, local, localAt, incoming, mergedRec, gone = [];
+    var ownerNameFixed = false, localName;
     db.syncAt = (db.syncAt && typeof db.syncAt === 'object') ? db.syncAt : {};
     db.pushedAt = (db.pushedAt && typeof db.pushedAt === 'object') ? db.pushedAt : {};
     for (i = 0; i < rows.length; i++) {
@@ -3463,8 +3530,15 @@
       if (!validUserId(id)) { continue; }
       incoming = cloudUserFromData(id, row.data);
       if (!incoming) { continue; }
-      cloudState.known[id] = cloudStable(incoming);
       local = db.users ? db.users[id] : null;
+      /* v1.9.8: 서버에 남아 있는 옛 이름('건호')은 '제작자'로 바꾼다.
+         이 기기에서 사용자가 직접 정한 이름이 있으면 그 이름을 지키고 서버에 올린다. */
+      if (id === OWNER_ACCOUNT && incoming.state.me.name === OWNER_NAME_LEGACY) {
+        localName = (local && local.state && local.state.me) ? local.state.me.name : '';
+        incoming.state.me.name = (localName && localName !== OWNER_NAME_LEGACY) ? localName : OWNER_NAME;
+        ownerNameFixed = true;
+      }
+      cloudState.known[id] = cloudStable(incoming);
       if (!local) {
         db.users[id] = incoming;
         db.syncAt[id] = cloudAt;
@@ -3476,11 +3550,11 @@
       if (cloudAt >= localAt) {
         var localHas = ownerRecordHasContent(local), cloudHas = ownerRecordHasContent(incoming);
         if (id === OWNER_ACCOUNT && localHas && !cloudHas) {
-          /* 서버에 빈 건호 계정만 있으면 이 기기의 기록을 지우지 않고 이 기기 것을 올린다. */
+          /* 서버에 빈 제작자 계정만 있으면 이 기기의 기록을 지우지 않고 이 기기 것을 올린다. */
           db.syncAt[id] = cloudAt;
           cloudQueue(id, 'push');
         } else if (id === OWNER_ACCOUNT && num(db.pushedAt[id], 0) === 0) {
-          /* 이 기기의 건호 기록이 아직 서버에 올라간 적이 없으면 서버 값으로 덮지 않고 둘을 합친다. */
+          /* 이 기기의 제작자 기록이 아직 서버에 올라간 적이 없으면 서버 값으로 덮지 않고 둘을 합친다. */
           mergedRec = mergeUserRecord(local, incoming, todayISO());
           if (cloudStable(mergedRec) !== cloudStable(db.users[id])) { db.users[id] = mergedRec; changed = true; }
           db.syncAt[id] = cloudAt;
@@ -3493,6 +3567,10 @@
       } else if (localAt > cloudAt) {
         cloudQueue(id, 'push');
       }
+    }
+    if (ownerNameFixed) {
+      changed = true;
+      cloudQueue(OWNER_ACCOUNT, 'push');
     }
     /* 서버에 없는 계정: 올린 적이 있으면 서버에서 지워진 것이라 이 기기에서도 지우고,
        아직 올린 적이 없으면(오프라인 가입 등) 올릴 대기열에 넣는다. 건호 계정은 언제나 올린다. */
@@ -3581,7 +3659,7 @@
     return cloudFlushQueue();
   }
 
-  /* 건호 계정을 처음 서버에 올릴지 판단한다. 아무 기록도 없는 기본 상태는 올리지 않는다. */
+  /* 제작자 계정을 처음 서버에 올릴지 판단한다. 아무 기록도 없는 기본 상태는 올리지 않는다. */
   function ownerRecordHasContent(u) {
     var st = u && u.state;
     if (!st) { return false; }
@@ -3616,7 +3694,7 @@
     } catch (e) {}
   }
 
-  /* v1.9.7 첫 실행 정리: 이 기기에 남아 있던 건호 외 테스트 계정을 한 번만 지운다.
+  /* v1.9.7 첫 실행 정리: 이 기기에 남아 있던 제작자 외 테스트 계정을 한 번만 지운다.
      지운 계정은 공용 서버에서도 지우도록 대기열에 넣는다(모두 이 기기에 있던 계정이다). */
   function runV197Cleanup() {
     if (!db || db.v197Cleaned === true) { return false; }
@@ -3988,7 +4066,7 @@
       if (byPhone && (byPhone !== OWNER_ACCOUNT || p.key === 'google')) { existing = byPhone; }
     }
     if (!existing && p.key === 'google') {
-      /* 기본 관리자 이메일(cnrqhr2881@gmail.com)이나 건호 전화번호로 간편 로그인하면 geonho 계정으로 들어간다. */
+      /* 기본 관리자 이메일(cnrqhr2881@gmail.com)이나 제작자 전화번호로 간편 로그인하면 geonho 계정으로 들어간다. */
       var ownerHit = (resolveAccountId(handle) === OWNER_ACCOUNT || mail === DEFAULT_USER_ID || phoneKey === DEFAULT_PHONE_KEY);
       if (ownerHit) {
         if (!db.users[OWNER_ACCOUNT]) {
@@ -4087,7 +4165,7 @@
   /* ---------------- 출석 ---------------- */
   function onCheckin() {
     var today = todayISO();
-    if (state.checkins[today]) {
+    if (state.checkins[today] || (currentUser && isOwnerId(currentUser) && ownerAttendedOn(today, today))) {
       showToast('오늘은 이미 출석했어요 ✅');
       return;
     }
@@ -4110,14 +4188,21 @@
 
   function renderCheckin() {
     var today = todayISO();
+    var owner = !!(currentUser && isOwnerId(currentUser));
     var streak = currentStreak(today);
-    var total = keyCount(state.checkins);
-    var done = !!state.checkins[today];
+    var total = stateCheckinTotal(state, today, owner);
+    var done = !!state.checkins[today] || (owner && ownerAttendedOn(today, today));
     var btn = $('btn-checkin');
 
     $('today-date').textContent = formatKoreanDate(today);
 
-    if (streak > 0 || infOn()) {
+    if (owner) {
+      /* v1.9.8: 1948-08-15(대한민국 정부 수립일)부터 오늘까지 이어진 출석 기간을 그대로 보여 준다. */
+      $('streak-line').innerHTML = '';
+      $('streak-line').appendChild(document.createTextNode('1948.08.15부터 오늘까지 '));
+      $('streak-line').appendChild(el('b', null, formatNumber(ownerDaysUntil(today)) + '일'));
+      $('streak-line').appendChild(document.createTextNode(' 연속 출석 중이에요'));
+    } else if (streak > 0 || infOn()) {
       $('streak-line').innerHTML = '';
       $('streak-line').appendChild(document.createTextNode('지금 '));
       var b = el('b', null, figText('streak', streak, '일'));
@@ -4135,8 +4220,9 @@
     btn.setAttribute('aria-label', done ? '오늘 출석을 마쳤어요' : '오늘 출석 체크하기');
 
     if (done) {
-      $('checkin-hint').textContent = state.checkins[today].points > 0
-        ? '오늘 +' + state.checkins[today].points + 'P 적립 · 내일 또 만나요 🌙'
+      var todayRec = state.checkins[today];
+      $('checkin-hint').textContent = todayRec && todayRec.points > 0
+        ? '오늘 +' + todayRec.points + 'P 적립 · 내일 또 만나요 🌙'
         : '오늘 출석 완료 · 내일 또 만나요 🌙';
     } else if (infOn()) {
       $('checkin-hint').textContent = '오늘 도장을 찍으면 ∞일 연속이 돼요';
@@ -4162,17 +4248,21 @@
     var grid = $('cal-grid');
     clear(grid);
     var cells = buildMonthCells(y, m);
-    var i, c, cls, cell;
+    var owner = !!(currentUser && isOwnerId(currentUser));
+    /* v1.9.8: 주인 계정은 1948-08-15 부터 오늘까지 모든 날짜가 출석 완료로 보인다. */
+    function checkedOn(iso) { return !!state.checkins[iso] || (owner && ownerAttendedOn(iso, today)); }
+    var i, c, cls, cell, on;
     for (i = 0; i < cells.length; i++) {
       c = cells[i];
       cls = 'cal-cell';
       if (!c.inMonth) { cls += ' out'; }
       if (c.dow === 0) { cls += ' sun'; }
       if (c.dow === 6) { cls += ' sat'; }
-      if (state.checkins[c.iso]) { cls += ' checked'; }
+      on = checkedOn(c.iso);
+      if (on) { cls += ' checked'; }
       if (c.iso === today) { cls += ' today'; }
       cell = el('div', cls, c.day);
-      if (state.checkins[c.iso]) {
+      if (on) {
         cell.appendChild(el('span', 'cal-check', '✓'));
         cell.setAttribute('title', c.iso + ' 출석 완료');
       }
@@ -4183,8 +4273,16 @@
     var ym = y + '-' + pad2(m + 1);
     var count = countInMonth(state.checkins, ym);
     var best = longestRun(sortedDates(state.checkins, ym));
-    var summary;
-    if (count > 0) {
+    var summary, ownerDays = owner ? ownerMonthDays(y, m, today) : 0;
+    if (owner) {
+      if (ownerDays > 0) {
+        summary = ym === OWNER_SINCE_KEY.slice(0, 7)
+          ? '1948.08.15부터 ' + (m + 1) + '월 ' + ownerDays + '일 출석'
+          : (m + 1) + '월 ' + ownerDays + '일 모두 출석했어요';
+      } else {
+        summary = (m + 1) + '월 기록은 아직 없어요';
+      }
+    } else if (count > 0) {
       summary = (m + 1) + '월 ' + count + '일 출석 · 최고 ' + best + '일 연속';
     } else {
       summary = (m + 1) + '월 기록은 아직 없어요';
@@ -4214,8 +4312,8 @@
       avatar: (typeof me.avatar === 'string' && me.avatar) ? me.avatar : '🙂',
       status: typeof me.status === 'string' ? me.status : '',
       points: Math.max(0, Math.floor(num(st.points, 0))),
-      streak: stateStreak(st, today),
-      checkedToday: !!st.checkins[today],
+      streak: stateStreak(st, today, u.id === OWNER_ACCOUNT),
+      checkedToday: !!st.checkins[today] || (u.id === OWNER_ACCOUNT && ownerAttendedOn(today, today)),
       suspended: isSuspendedUser(u),
       /* 그 계정이 무한(∞) 모드를 켰으면 친구 목록·순위에도 ∞로 보여 준다. */
       inf: !!(st.boost && typeof st.boost === 'object' && st.boost.infinite === true)
@@ -5827,8 +5925,10 @@
       if ($('input-email')) { $('input-email').value = (me && me.email) ? me.email : ''; }
       if ($('input-phone')) { $('input-phone').value = (me && me.phone) ? formatPhone(me.phone) : ''; }
     }
-    $('rec-total').textContent = figText('total', keyCount(state.checkins), '일');
-    $('rec-longest').textContent = figText('longest', state.longestStreak, '일');
+    var ownerView = !!(currentUser && isOwnerId(currentUser));
+    var todayKey = todayISO();
+    $('rec-total').textContent = figText('total', stateCheckinTotal(state, todayKey, ownerView), '일');
+    $('rec-longest').textContent = figText('longest', stateLongest(state, todayKey, ownerView), '일');
     $('rec-points').textContent = figText('points', state.points, 'P');
     $('rec-cheers').textContent = figText('cheers', state.cheersSent, '회');
     var totals = studyTotals();
@@ -5836,6 +5936,13 @@
     var qt = quizTotals();
     if ($('rec-quiz-passed')) { $('rec-quiz-passed').textContent = figText('quizPassed', qt.passed, '세트'); }
     if ($('rec-quiz-points')) { $('rec-quiz-points').textContent = figText('quizPoints', qt.points, 'P'); }
+    /* v1.9.8: 주인 계정은 1948-08-15 부터 이어진 출석 기간을 기록 위에 한 줄로 보여 준다. */
+    if ($('owner-since-note')) {
+      $('owner-since-note').hidden = !ownerView;
+      $('owner-since-note').textContent = ownerView
+        ? '출석 기간 1948.08.15 ~ 오늘 · ' + formatNumber(ownerDaysUntil(todayKey)) + '일'
+        : '';
+    }
     /* 관리자 본인 계정에서는 회원 탈퇴 버튼을 숨기고, 일반 계정에서는 그대로 보여 준다. */
     if ($('withdraw-zone')) { $('withdraw-zone').hidden = isOwnerAccount(); }
     renderAdminValues();
@@ -5888,8 +5995,9 @@
     if (!host) { return; }
     clear(host);
     var all = badgeAllOn();
-    var total = ownerFig('total', keyCount(state.checkins));
-    var best = Math.max(ownerFig('longest', state.longestStreak), ownerFig('streak', currentStreak(todayISO())));
+    var today = todayISO(), ownerView = !!(currentUser && isOwnerId(currentUser));
+    var total = ownerFig('total', stateCheckinTotal(state, today, ownerView));
+    var best = Math.max(ownerFig('longest', stateLongest(state, today, ownerView)), ownerFig('streak', currentStreak(today)));
     var study = studyTotals();
     var qt = quizTotals();
     var passed = ownerFig('quizPassed', qt.passed);
@@ -6521,7 +6629,7 @@
       });
   }
 
-  /* 관리자: 건호 계정만 남기고 다른 계정을 한 번에 정리한다(이 기기와 공용 서버 모두). */
+  /* 관리자: 제작자 계정만 남기고 다른 계정을 한 번에 정리한다(이 기기와 공용 서버 모두). */
   function adminPurgeTargets() {
     var ids = [], k;
     if (!db || !db.users) { return ids; }
@@ -6548,8 +6656,8 @@
       renderAdminPurgeCount();
       return;
     }
-    askConfirm('건호 외 계정을 모두 정리할까요?',
-      '건호 계정을 뺀 ' + ids.length + '개 계정과 그 기록을 이 기기와 공용 서버에서 모두 지워요. 되돌릴 수는 없어요.',
+    askConfirm('제작자 외 계정을 모두 정리할까요?',
+      '제작자 계정을 뺀 ' + ids.length + '개 계정과 그 기록을 이 기기와 공용 서버에서 모두 지워요. 되돌릴 수는 없어요.',
       function () {
         if (!requireOwner()) { return; }
         var j, id, done = 0;
@@ -6981,11 +7089,11 @@
     return true;
   }
 
-  /* ---------------- 내 계정(건호) 수치·무한 설정 실행 (v1.9.4) ---------------- */
+  /* ---------------- 내 계정(제작자) 수치·무한 설정 실행 (v1.9.4) ---------------- */
   function ownerBoostReady() {
     if (!requireOwner()) { return false; }
     if (!state || !isOwnerId(currentUser)) {
-      showToast('내 계정 수치 도구는 건호 계정에서만 쓸 수 있어요');
+      showToast('내 계정 수치 도구는 제작자 계정에서만 쓸 수 있어요');
       return false;
     }
     return true;
@@ -7007,7 +7115,8 @@
       state.longestDate = v > 0 ? today : '';
     } else if (key === 'streak') {
       state.creator = state.creator || { streakOffset: 0 };
-      state.creator.streakOffset = v - computeStreak(state.checkins, today);
+      /* v1.9.8: 주인 계정의 기본 연속 출석은 1948-08-15 부터의 기간이므로 그 값을 기준으로 맞춘다. */
+      state.creator.streakOffset = v - ownerDaysUntil(today);
       if (v > state.longestStreak) {
         state.longestStreak = v;
         state.longestDate = v > 0 ? today : '';
@@ -7423,7 +7532,7 @@
     bind('btn-backup-restore-text', 'click', onBackupRestoreText);
     bind('backup-file-input', 'change', onBackupFilePick);
 
-    /* 내 계정(건호) 수치·무한 설정 (v1.9.4) */
+    /* 내 계정(제작자) 수치·무한 설정 (v1.9.4) */
     (function () {
       var i, key;
       for (i = 0; i < OWNER_FIG_KEYS.length; i++) {
@@ -7513,7 +7622,7 @@
   /* ---------------- 시작 ---------------- */
   function boot() {
     db = loadDb();
-    /* v1.9.7 첫 실행: 이 기기에 남아 있던 건호 외 테스트 계정을 한 번만 정리한다. */
+    /* v1.9.7 첫 실행: 이 기기에 남아 있던 제작자 외 테스트 계정을 한 번만 정리한다. */
     runV197Cleanup();
     pruneFriends();
     calView = currentMonth();
@@ -7530,7 +7639,7 @@
       persistDb();
       session = '';
     }
-    /* v1.9.7: 세션이 없고 직접 로그아웃한 적도 없으면 건호 계정으로 바로 들어간다. */
+    /* v1.9.7: 세션이 없고 직접 로그아웃한 적도 없으면 제작자 계정으로 바로 들어간다. */
     if (!session && db.manualLogout !== true && db.users[OWNER_ACCOUNT] && !isSuspendedUser(db.users[OWNER_ACCOUNT])) {
       session = OWNER_ACCOUNT;
       db.session = session;
@@ -7633,6 +7742,11 @@
         manualLogout: function () { return !!(db && db.manualLogout); },
         computeStreak: computeStreak,
         currentStreak: currentStreak,
+        ownerSinceKey: OWNER_SINCE_KEY,
+        ownerDaysUntil: ownerDaysUntil,
+        ownerAttendedOn: ownerAttendedOn,
+        stateCheckinTotal: stateCheckinTotal,
+        calTo: function (y, m) { calView = { y: y, m: m }; renderCalendar(); },
         computeLongestStreak: computeLongestStreak,
         pointsForStreak: pointsForStreak,
         buildMonthCells: buildMonthCells,
