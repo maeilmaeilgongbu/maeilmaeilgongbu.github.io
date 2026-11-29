@@ -1166,6 +1166,15 @@
 
           <div class="admin-sep"></div>
           <div class="admin-block">
+            <div class="admin-row">
+              <span class="admin-label">건호 외 계정 한 번에 정리</span>
+              <span class="creator-chip" id="admin-purge-chip">0개</span>
+            </div>
+            <button class="btn-danger" id="btn-admin-purge" type="button">건호 외 모든 계정 정리</button>
+          </div>
+
+          <div class="admin-sep"></div>
+          <div class="admin-block">
             <div class="admin-suspend-row">
               <span class="admin-label">계정 정지 · 정지 해제</span>
               <span class="suspend-badge" id="admin-suspend-badge" hidden>⛔ 정지됨</span>
@@ -1364,17 +1373,18 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.6</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.7</span></div>
         </div>
         <dl class="ai-list">
-          <div><dt>저장 방식</dt><dd>이 기기 브라우저(localStorage)에만 저장 · 인터넷 없이 동작</dd></div>
+          <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
+          <div><dt>공용 서버</dt><dd id="cloud-status" data-cloud="idle">확인 중</dd></div>
           <div><dt>앱 설정</dt><dd>내 계정 관리에서 앱 이름·테마·탭 구성·보상 규칙을 바꿀 수 있어요 (앱 전체 적용)</dd></div>
           <div><dt>퀴즈</dt><dd>수학·9개 외국어·음악, 과목마다 3단계 · 5문제 세트 · 정답 포인트와 통과 보상</dd></div>
-          <div><dt>친구</dt><dd>이 기기에 가입된 계정을 아이디·이름·이메일·전화번호로 찾아 친구로 추가하고, 그 계정의 실제 포인트·연속 출석을 함께 봐요</dd></div>
+          <div><dt>친구</dt><dd>공용 서버에 가입된 계정을 아이디·이름·이메일·전화번호로 찾아 친구로 추가하고, 그 계정의 실제 포인트·연속 출석을 함께 봐요</dd></div>
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>버전</dt><dd>1.9.6</dd></div>
+          <div><dt>버전</dt><dd>1.9.7</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1563,7 +1573,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '1.9.6';
+  var APP_VERSION = '1.9.7';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -1576,6 +1586,18 @@
   var BACKUP_KIND = 'maeilmaeil-backup';
   var BACKUP_FORMAT = 1;
   var BACKUP_MAX_BYTES = 8 * 1024 * 1024;
+  /* 공용 서버(Supabase) 연동 (v1.9.7)
+     외부 SDK 없이 fetch 로 REST API(/rest/v1/maeil_users)만 부른다.
+     row 하나가 계정 하나이고, id '__app_config__' 는 앱 전체 설정을 담는다. */
+  var CLOUD_URL = 'https://jasnpadmdfnrprstxxor.supabase.co';
+  var CLOUD_KEY = 'sb_publishable_lSYATEQzyCbswfHkH8-8sA_bLhIebJY';
+  var CLOUD_TABLE = 'maeil_users';
+  var CLOUD_CONFIG_ID = '__app_config__';
+  var CLOUD_TIMEOUT_MS = 7000;
+  var CLOUD_PUSH_DELAY_MS = 350;
+  var CLOUD_PULL_MIN_GAP_MS = 4000;
+  var CLOUD_POLL_MS = 60000;
+  var CLOUD_OFF_KEY = 'maeilmaeil.cloud';
   /* 내 계정(건호) 수치·무한 설정 (v1.9.4) */
   var OWNER_FIG_KEYS = ['total', 'streak', 'longest', 'points', 'cheers', 'quizPassed', 'quizPoints'];
   var OWNER_FIG_LABELS = {
@@ -2146,6 +2168,7 @@
     db.appConfig = normalizeAppConfig(db.appConfig);
     persistDb();
     applyAppConfig();
+    noteLocalChange(CLOUD_CONFIG_ID);
   }
 
   function onCfgIdentityApply() {
@@ -2903,6 +2926,7 @@
     u.pw = pw;
     if (u.extraPws) { delete u.extraPws; }
     persistDb();
+    cloudQueue(u.id, 'push');
     var id = u.id;
     resetFindPwForm(true);
     setAuthMode('login');
@@ -3084,6 +3108,7 @@
           suspendedAt: u.suspendedAt,
           suspendReason: u.suspendReason
         });
+        rec.createdAt = num(u.createdAt, rec.createdAt);
         /* 같은 키로 모이는 계정(연동 이메일 ↔ geonho)은 기록을 잃지 않게 합친다. */
         out.users[id] = out.users[id] ? mergeUserRecord(out.users[id], rec, today) : rec;
       }
@@ -3112,6 +3137,29 @@
     out.ownerSeeded = true;
     /* 앱 전체 설정은 계정과 무관하게 최상위에 보관한다. */
     out.appConfig = normalizeAppConfig(raw && typeof raw === 'object' ? raw.appConfig : null);
+    /* v1.9.7: 자동 로그인 해제 표시·첫 실행 정리 표시·공용 서버 동기화 상태(모두 이 기기에만 남는다) */
+    out.manualLogout = !!(raw && typeof raw === 'object' && raw.manualLogout === true);
+    out.v197Cleaned = !!(raw && typeof raw === 'object' && raw.v197Cleaned === true);
+    out.syncAt = {};
+    out.pushedAt = {};
+    out.syncDeletes = [];
+    if (raw && typeof raw === 'object' && raw.syncAt && typeof raw.syncAt === 'object') {
+      for (k in raw.syncAt) {
+        if (!hasOwn(raw.syncAt, k)) { continue; }
+        out.syncAt[k] = num(raw.syncAt[k], 0);
+      }
+    }
+    if (raw && typeof raw === 'object' && raw.pushedAt && typeof raw.pushedAt === 'object') {
+      for (k in raw.pushedAt) {
+        if (!hasOwn(raw.pushedAt, k)) { continue; }
+        out.pushedAt[k] = num(raw.pushedAt[k], 0);
+      }
+    }
+    if (raw && typeof raw === 'object' && raw.syncDeletes instanceof Array) {
+      for (k = 0; k < raw.syncDeletes.length && out.syncDeletes.length < 200; k++) {
+        if (typeof raw.syncDeletes[k] === 'string' && raw.syncDeletes[k]) { out.syncDeletes.push(raw.syncDeletes[k]); }
+      }
+    }
     return out;
   }
 
@@ -3144,7 +3192,448 @@
       db.users[currentUser].state = state;
     }
     persistDb();
+    noteLocalChange(currentUser);
   }
+
+  /* ---------------- 공용 서버(Supabase) 동기화 (v1.9.7) ---------------- */
+  /* 외부 SDK 없이 fetch 로 REST API 만 부른다. 인터넷이 없거나 막힌 환경(오프라인·정적 검사·테스트)에서는
+     조용히 이 기기(localStorage) 저장으로만 동작하고, 어떤 경우에도 예외를 밖으로 던지지 않는다.
+     - row id = 계정 아이디, data = 정규화된 user 객체
+     - row id = '__app_config__', data = 앱 전체 설정(appConfig)
+     - 계정 하나를 고칠 때마다 그 계정 row 만 upsert 하고, 지울 때는 그 row 만 delete 한다. */
+  var cloudState = {
+    armed: false,      /* 첫 화면이 다 그려진 뒤 true. 그 전에는 로컬 변경을 기록하지 않는다 */
+    pulled: false,     /* 첫 전체 동기화 시도가 끝났는지 */
+    inflight: null,    /* 진행 중인 pull */
+    lastPullAt: 0,
+    queueTimer: null,
+    queue: {},         /* id -> 'push' | 'delete' */
+    known: {}          /* id -> 마지막으로 서버와 맞춘 data 문자열 */
+  };
+
+  function cloudOff() {
+    try {
+      if (window.__maeilCloudOff === true) { return true; }
+      if (window.localStorage && window.localStorage.getItem(CLOUD_OFF_KEY) === 'off') { return true; }
+    } catch (e) {}
+    if (typeof window.fetch !== 'function') { return true; }
+    if (typeof window.Promise !== 'function') { return true; }
+    return false;
+  }
+
+  function cloudStatusText() {
+    var node = $('cloud-status');
+    return node ? String(node.textContent || '') : '';
+  }
+
+  function cloudSetStatus(kind) {
+    var node = $('cloud-status');
+    if (!node) { return; }
+    var text;
+    if (kind === 'off') { text = '오프라인 · 이 기기에 저장 중'; }
+    else if (kind === 'sync') { text = '동기화 중…'; }
+    else if (kind === 'ok') { text = '연결됨 · 다른 기기와 함께 저장'; }
+    else { text = '확인 중'; }
+    node.textContent = text;
+    node.setAttribute('data-cloud', kind || 'idle');
+  }
+
+  function cloudHeaders(prefer) {
+    var h = { 'apikey': CLOUD_KEY, 'Authorization': 'Bearer ' + CLOUD_KEY, 'Content-Type': 'application/json' };
+    if (prefer) { h['Prefer'] = prefer; }
+    return h;
+  }
+
+  /* REST API 호출 하나. 항상 { ok, status, rows } 로 끝나고, 실패해도 예외를 던지지 않는다. */
+  function cloudRequest(method, query, body, prefer) {
+    return new Promise(function (resolve) {
+      if (cloudOff()) { resolve({ ok: false, off: true }); return; }
+      var controller = null, timer = null;
+      var opts = { method: method, headers: cloudHeaders(prefer), cache: 'no-store' };
+      if (body !== undefined) { opts.body = JSON.stringify(body); }
+      try {
+        if (window.AbortController) {
+          controller = new window.AbortController();
+          opts.signal = controller.signal;
+          timer = window.setTimeout(function () {
+            try { controller.abort(); } catch (e) {}
+          }, CLOUD_TIMEOUT_MS);
+        }
+        window.fetch(CLOUD_URL + '/rest/v1/' + CLOUD_TABLE + (query || ''), opts).then(function (res) {
+          if (timer) { window.clearTimeout(timer); }
+          if (!res || !res.ok) { resolve({ ok: false, status: res ? res.status : 0 }); return; }
+          if (method !== 'GET') { resolve({ ok: true, status: res.status, rows: [] }); return; }
+          res.json().then(function (rows) {
+            resolve({ ok: true, status: res.status, rows: rows instanceof Array ? rows : [] });
+          }, function () { resolve({ ok: true, status: res.status, rows: [] }); });
+        }, function () {
+          if (timer) { window.clearTimeout(timer); }
+          resolve({ ok: false, offline: true });
+        });
+      } catch (e) {
+        if (timer) { window.clearTimeout(timer); }
+        resolve({ ok: false, error: String(e) });
+      }
+    });
+  }
+
+  /* 키 순서에 상관없이 같은 값이면 같은 문자열이 되게 만든다(서버 jsonb 는 키 순서를 바꿔 돌려준다). */
+  function cloudStable(v) {
+    var i, k, keys, out;
+    if (v === undefined) { return 'null'; }
+    if (v === null || typeof v !== 'object') { return JSON.stringify(v); }
+    if (v instanceof Array) {
+      out = [];
+      for (i = 0; i < v.length; i++) { out.push(cloudStable(v[i])); }
+      return '[' + out.join(',') + ']';
+    }
+    keys = [];
+    for (k in v) { if (hasOwn(v, k) && v[k] !== undefined) { keys.push(k); } }
+    keys.sort();
+    out = [];
+    for (i = 0; i < keys.length; i++) { out.push(JSON.stringify(keys[i]) + ':' + cloudStable(v[keys[i]])); }
+    return '{' + out.join(',') + '}';
+  }
+
+  function cloudMarkPushed(id, at) {
+    if (!db) { return; }
+    db.pushedAt = (db.pushedAt && typeof db.pushedAt === 'object') ? db.pushedAt : {};
+    db.pushedAt[id] = at || Date.now();
+  }
+
+  function cloudQueue(id, kind) {
+    if (!db || !id) { return; }
+    /* 한 번도 올린적 없는 기기의 빈 건호 계정은 올리지 않는다(다른 기기의 진짜 기록을 가리지 않게). */
+    if (id === OWNER_ACCOUNT && kind !== 'delete' && num((db.pushedAt || {})[id], 0) === 0 &&
+        !ownerRecordHasContent(db.users && db.users[id])) {
+      return;
+    }
+    cloudState.queue[id] = kind || 'push';
+    if (cloudOff() || !cloudState.armed) { return; }
+    if (cloudState.queueTimer) { return; }
+    cloudState.queueTimer = window.setTimeout(function () {
+      cloudState.queueTimer = null;
+      cloudFlushQueue();
+    }, CLOUD_PUSH_DELAY_MS);
+  }
+
+  /* 내 계정·앱 설정이 실제로 바뀌었을 때: 이 기기 변경 시각을 남기고 서버에 올릴 대기열에 넣는다. */
+  function noteLocalChange(id) {
+    if (!db || !id || !cloudState.armed || cloudOff()) { return; }
+    db.syncAt = (db.syncAt && typeof db.syncAt === 'object') ? db.syncAt : {};
+    db.syncAt[id] = Date.now();
+    persistDb();
+    cloudQueue(id, 'push');
+  }
+
+  /* 서버에서 지워야 할 계정을 이 기기에도 남겨 두었다가, 다음 동기화 때 DELETE 한다. */
+  function cloudAddDelete(id) {
+    if (!db || !id || id === OWNER_ACCOUNT) { return; }
+    var list = (db.syncDeletes instanceof Array) ? db.syncDeletes.slice() : [], i;
+    for (i = 0; i < list.length; i++) { if (list[i] === id) { return; } }
+    list.push(id);
+    db.syncDeletes = list.slice(0, 200);
+    delete cloudState.known[id];
+    if (db.pushedAt && db.pushedAt[id]) { delete db.pushedAt[id]; }
+    if (db.syncAt && db.syncAt[id]) { delete db.syncAt[id]; }
+    persistDb();
+    cloudQueue(id, 'delete');
+  }
+
+  function cloudUpsertRow(id, data, text) {
+    var row = [{ id: id, data: data, created_at: new Date().toISOString() }];
+    return cloudRequest('POST', '?on_conflict=id', row, 'resolution=merge-duplicates,return=minimal').then(function (res) {
+      if (res.ok) {
+        cloudState.known[id] = text;
+        cloudMarkPushed(id, Date.now());
+        persistDb();
+        cloudSetStatus('ok');
+      } else {
+        cloudSetStatus('off');
+      }
+      return res.ok;
+    });
+  }
+
+  function cloudPushConfig() {
+    if (!db || cloudOff()) { return Promise.resolve(false); }
+    var cfg = normalizeAppConfig(db.appConfig);
+    var text = cloudStable(cfg);
+    if (cloudState.known[CLOUD_CONFIG_ID] === text) { return Promise.resolve(true); }
+    return cloudUpsertRow(CLOUD_CONFIG_ID, cfg, text);
+  }
+
+  function cloudDeleteRow(id) {
+    return cloudRequest('DELETE', '?id=eq.' + encodeURIComponent(id), undefined, 'return=minimal').then(function (res) {
+      if (!res.ok) { cloudSetStatus('off'); return false; }
+      delete cloudState.known[id];
+      if (db) {
+        var keep = [], i, list = db.syncDeletes instanceof Array ? db.syncDeletes : [];
+        for (i = 0; i < list.length; i++) { if (list[i] !== id) { keep.push(list[i]); } }
+        db.syncDeletes = keep;
+        if (db.pushedAt && db.pushedAt[id]) { delete db.pushedAt[id]; }
+        /* 지우기로 한 계정이 아직 이 기기 목록에 남아 있으면 함께 지운다(로그인 중인 계정은 건드리지 않는다). */
+        if (db.users && db.users[id] && id !== currentUser) {
+          delete db.users[id];
+          pruneFriends();
+        }
+        persistDb();
+      }
+      cloudSetStatus('ok');
+      return true;
+    });
+  }
+
+  /* 대기열에 쌓인 계정 변경을 서버에 반영한다. 이미 서버와 같은 내용이면 보내지 않는다. */
+  function cloudFlushQueue() {
+    if (cloudOff() || !db) { return Promise.resolve(false); }
+    var ids = [], jobs = [], i, k;
+    for (k in cloudState.queue) { if (hasOwn(cloudState.queue, k)) { ids.push(k); } }
+    for (i = 0; i < ids.length; i++) {
+      (function (id) {
+        var kind = cloudState.queue[id];
+        delete cloudState.queue[id];
+        if (kind === 'delete') { jobs.push(cloudDeleteRow(id)); return; }
+        if (id === CLOUD_CONFIG_ID) { jobs.push(cloudPushConfig()); return; }
+        var u = db.users && db.users[id];
+        if (!u) { jobs.push(cloudDeleteRow(id)); return; }
+        var text = cloudStable(u);
+        if (cloudState.known[id] === text) { return; }
+        jobs.push(cloudUpsertRow(id, u, text));
+      })(ids[i]);
+    }
+    if (!jobs.length) { return Promise.resolve(true); }
+    return Promise.all(jobs).then(function () { return true; }, function () { return false; });
+  }
+
+  /* 서버 row(data)를 이 앱의 정규화된 계정 객체로 바꾼다. */
+  function cloudUserFromData(id, data) {
+    if (!data || typeof data !== 'object') { return null; }
+    var today = todayISO();
+    var hasProvider = typeof data.provider === 'string' && data.provider !== '';
+    var pw = hasProvider
+      ? String(data.pw === undefined || data.pw === null ? '' : data.pw)
+      : (validPw(data.pw) ? String(data.pw) : DEFAULT_USER_PW);
+    var rec = makeUser(id, pw, normalizeState(data.state, today), {
+      provider: hasProvider ? data.provider : '',
+      handle: data.handle,
+      email: data.email,
+      phone: data.phone,
+      extraPws: data.extraPws,
+      suspended: data.suspended,
+      suspendedAt: data.suspendedAt,
+      suspendReason: data.suspendReason
+    });
+    rec.createdAt = num(data.createdAt, rec.createdAt);
+    if (id === OWNER_ACCOUNT) {
+      rec.email = rec.email || DEFAULT_USER_ID;
+      rec.phone = rec.phone || DEFAULT_PHONE_KEY;
+      rec.state = ensureOwnerBoost(normalizeState(rec.state, today));
+    }
+    return rec;
+  }
+
+  /* 서버 목록과 이 기기 db 를 맞춘다. 서버 쪽이 더 최근이면 서버 값을 쓰고,
+     이 기기 변경이 아직 안 올라갔으면 올릴 대기열에 넣는다. */
+  function cloudApplyRows(rows) {
+    if (!(rows instanceof Array) || !db) { return false; }
+    var changed = false, seen = {}, i, k, row, id, cloudAt, local, localAt, incoming, mergedRec, gone = [];
+    db.syncAt = (db.syncAt && typeof db.syncAt === 'object') ? db.syncAt : {};
+    db.pushedAt = (db.pushedAt && typeof db.pushedAt === 'object') ? db.pushedAt : {};
+    for (i = 0; i < rows.length; i++) {
+      row = rows[i];
+      if (!row || typeof row.id !== 'string') { continue; }
+      id = row.id;
+      seen[id] = true;
+      if (cloudState.queue[id]) { continue; }   /* 아직 못 올린 이 기기 변경은 덮지 않는다 */
+      cloudAt = Date.parse(row.created_at || '') || 0;
+      if (id === CLOUD_CONFIG_ID) {
+        var cfg = normalizeAppConfig(row.data);
+        cloudState.known[id] = cloudStable(cfg);
+        localAt = num(db.syncAt[id], 0);
+        if (cloudAt >= localAt) {
+          if (cloudStable(cfg) !== cloudStable(db.appConfig)) { db.appConfig = cfg; changed = true; }
+          db.syncAt[id] = cloudAt;
+          db.pushedAt[id] = cloudAt;
+        } else {
+          cloudQueue(id, 'push');
+        }
+        continue;
+      }
+      if (!validUserId(id)) { continue; }
+      incoming = cloudUserFromData(id, row.data);
+      if (!incoming) { continue; }
+      cloudState.known[id] = cloudStable(incoming);
+      local = db.users ? db.users[id] : null;
+      if (!local) {
+        db.users[id] = incoming;
+        db.syncAt[id] = cloudAt;
+        db.pushedAt[id] = cloudAt;
+        changed = true;
+        continue;
+      }
+      localAt = num(db.syncAt[id], 0);
+      if (cloudAt >= localAt) {
+        var localHas = ownerRecordHasContent(local), cloudHas = ownerRecordHasContent(incoming);
+        if (id === OWNER_ACCOUNT && localHas && !cloudHas) {
+          /* 서버에 빈 건호 계정만 있으면 이 기기의 기록을 지우지 않고 이 기기 것을 올린다. */
+          db.syncAt[id] = cloudAt;
+          cloudQueue(id, 'push');
+        } else if (id === OWNER_ACCOUNT && num(db.pushedAt[id], 0) === 0) {
+          /* 이 기기의 건호 기록이 아직 서버에 올라간 적이 없으면 서버 값으로 덮지 않고 둘을 합친다. */
+          mergedRec = mergeUserRecord(local, incoming, todayISO());
+          if (cloudStable(mergedRec) !== cloudStable(db.users[id])) { db.users[id] = mergedRec; changed = true; }
+          db.syncAt[id] = cloudAt;
+          cloudQueue(id, 'push');
+        } else {
+          if (cloudStable(local) !== cloudStable(incoming)) { db.users[id] = incoming; changed = true; }
+          db.syncAt[id] = cloudAt;
+          db.pushedAt[id] = cloudAt;
+        }
+      } else if (localAt > cloudAt) {
+        cloudQueue(id, 'push');
+      }
+    }
+    /* 서버에 없는 계정: 올린 적이 있으면 서버에서 지워진 것이라 이 기기에서도 지우고,
+       아직 올린 적이 없으면(오프라인 가입 등) 올릴 대기열에 넣는다. 건호 계정은 언제나 올린다. */
+    for (k in db.users) {
+      if (!hasOwn(db.users, k) || seen[k] || cloudState.queue[k]) { continue; }
+      if (k === OWNER_ACCOUNT) { if (ownerRecordHasContent(db.users[k])) { cloudQueue(k, 'push'); } continue; }
+      if (num(db.pushedAt[k], 0) > 0) { gone.push(k); }
+      else { cloudQueue(k, 'push'); }
+    }
+    /* 앱 설정 row 가 없으면 이 기기 설정으로 만든다. */
+    if (!seen[CLOUD_CONFIG_ID] && !cloudState.queue[CLOUD_CONFIG_ID]) { cloudQueue(CLOUD_CONFIG_ID, 'push'); }
+    for (i = 0; i < gone.length; i++) { delete db.users[gone[i]]; changed = true; }
+    if (gone.length) { pruneFriends(); }
+    return changed;
+  }
+
+  /* 동기화 뒤 화면을 다시 그린다. 프로필 입력 중인 값과 퀴즈 진행은 건드리지 않는다. */
+  function cloudRenderAfterPull() {
+    applyAppConfig();
+    if (!db) { return; }
+    if (!currentUser) { applyAdminUI(); return; }
+    if (!db.users[currentUser]) {
+      currentUser = '';
+      state = null;
+      db.session = '';
+      persistDb();
+      applyAdminUI();
+      showAuth('login');
+      cloudSetStatus('ok');
+      return;
+    }
+    var u = db.users[currentUser];
+    if (isSuspendedUser(u)) { guardSuspendedSession(); return; }
+    state = u.state = normalizeState(u.state, todayISO());
+    if (isOwnerId(currentUser)) { ensureOwnerBoost(state); }
+    if (quizSession) {
+      renderCheckin();
+      renderFriends();
+      if (friendView === 'rank') { renderRank(); }
+    } else {
+      renderAll();
+    }
+    applyAdminUI();
+    if ($('sheet-friend') && !$('sheet-friend').hidden) { renderFriendSearch(); }
+  }
+
+  /* 서버의 전체 목록을 받아 이 기기 db 와 맞춘다. 여러 번 불려도 한 번에 하나만 돈다. */
+  function cloudPullNow() {
+    if (cloudOff() || !db) { return Promise.resolve(false); }
+    if (cloudState.inflight) { return cloudState.inflight; }
+    cloudSetStatus('sync');
+    cloudState.inflight = cloudRequest('GET', '?select=id,data,created_at').then(function (res) {
+      cloudState.inflight = null;
+      cloudState.pulled = true;
+      cloudState.lastPullAt = Date.now();
+      if (!res.ok) { cloudSetStatus('off'); return false; }
+      var changed = cloudApplyRows(res.rows);
+      if (changed) {
+        persistDb();
+        cloudRenderAfterPull();
+      }
+      cloudSetStatus('ok');
+      return true;
+    });
+    return cloudState.inflight;
+  }
+
+  /* 화면을 옮길 때(친구·프로필 탭 등) 최신 목록을 조용히 다시 받아 온다. */
+  function cloudRefreshSoon() {
+    if (cloudOff() || !cloudState.pulled) { return; }
+    var now = Date.now();
+    if (now - cloudState.lastPullAt < CLOUD_PULL_MIN_GAP_MS) { return; }
+    cloudState.lastPullAt = now;
+    cloudPullNow();
+  }
+
+  /* 이 기기의 모든 계정·앱 설정을 서버로 올린다(백업 복원 뒤 등). */
+  function cloudPushAll() {
+    if (!db || cloudOff()) { return Promise.resolve(false); }
+    var k;
+    for (k in db.users) {
+      if (!hasOwn(db.users, k)) { continue; }
+      cloudQueue(k, 'push');
+    }
+    cloudQueue(CLOUD_CONFIG_ID, 'push');
+    return cloudFlushQueue();
+  }
+
+  /* 건호 계정을 처음 서버에 올릴지 판단한다. 아무 기록도 없는 기본 상태는 올리지 않는다. */
+  function ownerRecordHasContent(u) {
+    var st = u && u.state;
+    if (!st) { return false; }
+    if (st.checkins && keyCount(st.checkins) > 0) { return true; }
+    if (num(st.points, 0) > 0 || num(st.longestStreak, 0) > 0 || num(st.cheersSent, 0) > 0) { return true; }
+    if (st.friends && st.friends.length > 0) { return true; }
+    if (st.quiz && st.quiz.days && keyCount(st.quiz.days) > 0) { return true; }
+    return false;
+  }
+
+  /* 앱을 열 때: 서버 목록을 먼저 받고, 대기 중이던 변경을 올린 뒤 주기적으로 다시 맞춘다. */
+  function cloudBoot() {
+    cloudState.armed = true;
+    cloudSetStatus(cloudOff() ? 'off' : 'idle');
+    if (cloudOff()) { cloudState.pulled = true; return; }
+    cloudPullNow().then(function (ok) {
+      cloudSetStatus(ok ? 'ok' : 'off');
+      if (ok) {
+        /* 지난번에 오프라인이어서 못 지운 계정이 있으면 다시 지운다. */
+        var i, dels = (db && db.syncDeletes instanceof Array) ? db.syncDeletes.slice() : [];
+        for (i = 0; i < dels.length; i++) { cloudQueue(dels[i], 'delete'); }
+        cloudFlushQueue();
+      }
+    }, function () { cloudSetStatus('off'); });
+    try {
+      if (window.setInterval) {
+        window.setInterval(function () {
+          if (document.hidden) { return; }
+          cloudPullNow();
+        }, CLOUD_POLL_MS);
+      }
+    } catch (e) {}
+  }
+
+  /* v1.9.7 첫 실행 정리: 이 기기에 남아 있던 건호 외 테스트 계정을 한 번만 지운다.
+     지운 계정은 공용 서버에서도 지우도록 대기열에 넣는다(모두 이 기기에 있던 계정이다). */
+  function runV197Cleanup() {
+    if (!db || db.v197Cleaned === true) { return false; }
+    db.v197Cleaned = true;
+    var removed = [], k, i;
+    for (k in db.users) {
+      if (!hasOwn(db.users, k) || resolveAccountId(k) === OWNER_ACCOUNT) { continue; }
+      removed.push(k);
+    }
+    for (i = 0; i < removed.length; i++) { delete db.users[removed[i]]; }
+    pruneFriends();
+    if (db.session && !db.users[db.session]) { db.session = ''; }
+    persistDb();
+    for (i = 0; i < removed.length; i++) { cloudAddDelete(removed[i]); }
+    return removed.length > 0;
+  }
+
 
   /* 친구 목록에서 이 기기에 없는 계정(지워졌거나 잘못된 항목)을 정리한다. */
   function pruneFriends() {
@@ -3366,6 +3855,7 @@
     if (isSuspendedUser(user)) { return false; }
     currentUser = id;
     db.session = id;
+    db.manualLogout = false;
     state = user.state = normalizeState(user.state, todayISO());
     if (isOwnerId(id)) { ensureOwnerBoost(state); }
     quizSession = null;
@@ -3384,10 +3874,12 @@
     startTimerLoop();
     timerTargetHit = timerReached();
     saveState();
+    cloudQueue(id, 'push');
   }
 
   function doLogout() {
     if (currentUser) { saveState(); }
+    db.manualLogout = true;
     db.session = '';
     currentUser = '';
     state = null;
@@ -3838,7 +4330,7 @@
     if (!list.length) {
       var empty = el('div', 'empty');
       empty.appendChild(el('span', 'e-emoji', '🐣'));
-      empty.appendChild(el('span', null, '아직 친구가 없어요. 오른쪽 위 ‘＋ 친구 추가’로 이 기기에 가입된 계정을 찾아보세요.'));
+      empty.appendChild(el('span', null, '아직 친구가 없어요. 오른쪽 위 ‘＋ 친구 추가’로 공용 서버에 가입된 계정을 찾아보세요.'));
       host.appendChild(empty);
       return;
     }
@@ -5487,6 +5979,7 @@
     askConfirm('회원 탈퇴할까요?', '이 기기에 저장된 "' + id + '" 계정과 기록(출석·포인트·친구·공부·퀴즈)이 모두 지워지고, 같은 아이디로 다시 로그인할 수 없어요. 되돌릴 수 없어요.', function () {
       if (!db.users[id]) { return; }
       delete db.users[id];
+      cloudAddDelete(id);
       pruneFriends();
       if (db.session === id) { db.session = ''; }
       /* 마지막 계정까지 지운 경우에만 기본 계정을 새로 만들어 로그인 화면이 막히지 않게 한다. */
@@ -5568,6 +6061,7 @@
     } else {
       u.state = ts;
       persistDb();
+      cloudQueue(u.id, 'push');
     }
     return true;
   }
@@ -5759,6 +6253,7 @@
     u.email = email;
     u.phone = phone;
     persistDb();
+    cloudQueue(u.id, 'push');
     renderAdminContact();
     renderAdminTargetSummary();
     showToast(u.id + ' 계정의 이메일·전화번호를 저장했어요');
@@ -5814,6 +6309,7 @@
     }
     if (!owner) { clearAdminInputs(); clearAdminTargetUI(); }
     else { renderAdminTargetOptions(); renderAdminValues(); }
+    renderAdminPurgeCount();
     refreshCfgUI();
     applyOwnerBoostUI();
   }
@@ -5822,7 +6318,7 @@
   function adminTargetBlocked() {
     var id = adminTargetId();
     if (!id) {
-      showToast('조정할 다른 계정이 없어요. 다른 사람이 이 기기에서 가입하면 목록에 나타나요');
+      showToast('조정할 다른 계정이 없어요. 다른 기기에서 가입해도 목록에 나타나요');
       return true;
     }
     if (id === OWNER_ACCOUNT || isOwnerId(id) || (!!currentUser && id === currentUser)) {
@@ -5944,6 +6440,7 @@
     if (input) { input.value = ''; }
     if ($('toggle-admin-account-pw')) { setPwVisible($('toggle-admin-account-pw'), false); }
     persistDb();
+    cloudQueue(u.id, 'push');
     showToast(adminTargetIsSelf() ? '내 계정 비밀번호를 바꿨어요 🔑' : u.id + ' 계정 비밀번호를 바꿨어요 🔑');
   }
 
@@ -5967,6 +6464,7 @@
     if (why) { u.suspendReason = why; } else { delete u.suspendReason; }
     if ($('admin-suspend-reason')) { $('admin-suspend-reason').value = ''; }
     persistDb();
+    cloudQueue(u.id, 'push');
     renderAdminTargetOptions();
     if ($('admin-target')) { $('admin-target').value = u.id; }
     renderAdminValues();
@@ -5987,6 +6485,7 @@
     delete u.suspendedAt;
     delete u.suspendReason;
     persistDb();
+    cloudQueue(u.id, 'push');
     renderAdminTargetOptions();
     if ($('admin-target')) { $('admin-target').value = u.id; }
     renderAdminValues();
@@ -6011,6 +6510,7 @@
         if (!db.users[u.id]) { return; }
         if (db.session === u.id) { db.session = ''; }
         delete db.users[u.id];
+        cloudAddDelete(u.id);
         pruneFriends();
         persistDb();
         renderAdminTargetOptions();
@@ -6018,6 +6518,55 @@
         renderFriends();
         renderRank();
         showToast(name + ' 계정을 삭제했어요');
+      });
+  }
+
+  /* 관리자: 건호 계정만 남기고 다른 계정을 한 번에 정리한다(이 기기와 공용 서버 모두). */
+  function adminPurgeTargets() {
+    var ids = [], k;
+    if (!db || !db.users) { return ids; }
+    for (k in db.users) {
+      if (!hasOwn(db.users, k) || resolveAccountId(k) === OWNER_ACCOUNT || k === currentUser) { continue; }
+      ids.push(k);
+    }
+    ids.sort();
+    return ids;
+  }
+
+  function renderAdminPurgeCount() {
+    if (!$('admin-purge-chip')) { return; }
+    var n = adminPurgeTargets().length;
+    $('admin-purge-chip').textContent = n + '개';
+    $('admin-purge-chip').classList.toggle('on', n > 0);
+  }
+
+  function onAdminPurge() {
+    if (!requireOwner()) { return; }
+    var ids = adminPurgeTargets(), i;
+    if (!ids.length) {
+      showToast('정리할 다른 계정이 없어요');
+      renderAdminPurgeCount();
+      return;
+    }
+    askConfirm('건호 외 계정을 모두 정리할까요?',
+      '건호 계정을 뺀 ' + ids.length + '개 계정과 그 기록을 이 기기와 공용 서버에서 모두 지워요. 되돌릴 수는 없어요.',
+      function () {
+        if (!requireOwner()) { return; }
+        var j, id, done = 0;
+        for (j = 0; j < ids.length; j++) {
+          id = ids[j];
+          if (!db.users[id] || resolveAccountId(id) === OWNER_ACCOUNT || id === currentUser) { continue; }
+          delete db.users[id];
+          cloudAddDelete(id);
+          done += 1;
+        }
+        pruneFriends();
+        persistDb();
+        applyAdminUI();
+        renderFriends();
+        renderRank();
+        renderProfile();
+        showToast(done + '개 계정을 정리했어요');
       });
   }
 
@@ -6357,6 +6906,7 @@
     if ($('backup-file-state')) { $('backup-file-state').hidden = true; }
     showBackupError('');
     reloadAfterBackupRestore();
+    cloudPushAll();
     var st = parsed.stats;
     showToast(!currentUser
       ? '데이터를 복원했어요 · 백업에 든 계정으로 로그인해 주세요'
@@ -6631,6 +7181,7 @@
     try {
       if (window.scrollTo) { window.scrollTo(0, 0); }
     } catch (e) {}
+    cloudRefreshSoon();
   }
 
   /* ---------------- 비밀번호 보기/가리기 ---------------- */
@@ -6841,6 +7392,7 @@
     bind('btn-admin-suspend', 'click', onAdminSuspend);
     bind('btn-admin-unsuspend', 'click', onAdminUnsuspend);
     bind('btn-admin-delete-target', 'click', onAdminDeleteTarget);
+    bind('btn-admin-purge', 'click', onAdminPurge);
 
     /* 관리 > 앱 자체 조정 */
     bind('btn-cfg-name-apply', 'click', onCfgIdentityApply);
@@ -6912,6 +7464,7 @@
           renderFriends();
           if (friendView === 'rank') { renderRank(); }
         }
+        cloudRefreshSoon();
       });
     }
   }
@@ -6960,6 +7513,8 @@
   /* ---------------- 시작 ---------------- */
   function boot() {
     db = loadDb();
+    /* v1.9.7 첫 실행: 이 기기에 남아 있던 건호 외 테스트 계정을 한 번만 정리한다. */
+    runV197Cleanup();
     pruneFriends();
     calView = currentMonth();
     lastDay = todayISO();
@@ -6974,6 +7529,11 @@
       db.session = '';
       persistDb();
       session = '';
+    }
+    /* v1.9.7: 세션이 없고 직접 로그아웃한 적도 없으면 건호 계정으로 바로 들어간다. */
+    if (!session && db.manualLogout !== true && db.users[OWNER_ACCOUNT] && !isSuspendedUser(db.users[OWNER_ACCOUNT])) {
+      session = OWNER_ACCOUNT;
+      db.session = session;
     }
     if (session && db.users[session]) {
       currentUser = session;
@@ -7045,6 +7605,32 @@
         activeTab: activeTabName,
         themeInfo: themeInfo,
         setNow: function (iso) { nowOverride = iso ? parseISO(iso) : null; },
+        cloudOff: cloudOff,
+        cloudStatus: cloudStatusText,
+        cloud: {
+          endpoint: CLOUD_URL,
+          enabled: function () { return !cloudOff(); },
+          pulled: function () { return cloudState.pulled; },
+          armed: function () { return cloudState.armed; },
+          status: cloudStatusText,
+          pull: cloudPullNow,
+          flush: cloudFlushQueue,
+          pushAll: cloudPushAll,
+          known: function () {
+            var out = [], k;
+            for (k in cloudState.known) { if (hasOwn(cloudState.known, k)) { out.push(k); } }
+            return out;
+          },
+          queued: function () {
+            var out = [], k;
+            for (k in cloudState.queue) { if (hasOwn(cloudState.queue, k)) { out.push(k + ':' + cloudState.queue[k]); } }
+            return out;
+          },
+          lastPullAt: function () { return cloudState.lastPullAt; }
+        },
+        purgeAll: onAdminPurge,
+        cleanupDone: function () { return !!(db && db.v197Cleaned); },
+        manualLogout: function () { return !!(db && db.manualLogout); },
         computeStreak: computeStreak,
         currentStreak: currentStreak,
         computeLongestStreak: computeLongestStreak,
@@ -7132,6 +7718,7 @@
       try {
         if (window.setInterval) { window.setInterval(refreshDayTick, 60000); }
       } catch (e) {}
+      cloudBoot();
       return;
     }
 
@@ -7149,6 +7736,7 @@
     try {
       if (window.setInterval) { window.setInterval(refreshDayTick, 60000); }
     } catch (e) {}
+    cloudBoot();
   }
 
   if (document.readyState === 'loading') {
