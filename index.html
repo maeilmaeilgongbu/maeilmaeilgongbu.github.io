@@ -520,6 +520,9 @@
   }
   .creator-chip{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--soft-bg);color:var(--ghost-ink);white-space:nowrap}
   .creator-chip.on{background:var(--mint-soft);color:var(--mint-ink)}
+  /* v1.9.9: 제작자 계정의 무한 모드는 끌 수 없게 고정 */
+  .creator-chip.locked{background:var(--soft-bg);color:var(--ghost-ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .lock-chip{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--soft-bg);color:var(--muted);font-size:11px;font-weight:800;vertical-align:middle;white-space:nowrap}
   .admin-card[hidden]{display:none}
   .admin-note{margin:9px 2px 0;font-size:11px;color:#9A9FB0;line-height:1.5}
   .admin-block{margin:0}
@@ -694,6 +697,10 @@
   .switch-input:checked + .switch-ui{background:var(--primary);box-shadow:none}
   .switch-input:focus-visible + .switch-ui{box-shadow:var(--ring)}
   .switch-input:checked + .switch-ui::after{transform:translateX(18px)}
+  /* v1.9.9: 고정된 스위치는 눌러도 바뀌지 않는다 */
+  .switch-row.locked{cursor:default}
+  .switch-row.locked .admin-label{color:var(--muted)}
+  .switch-input:disabled + .switch-ui{opacity:.72;cursor:not-allowed}
   .cfg-grid{display:grid;grid-template-columns:1fr;gap:8px;margin:0 2px 10px}
   .cfg-grid .field{margin:0}
   .admin-block .btn-primary{margin-top:2px}
@@ -892,7 +899,7 @@
       <p class="today-line"><span id="today-date">—</span><span id="today-badge">오늘</span></p>
 
       <div class="hero">
-        <p class="streak-line" id="streak-line"></p>
+        <p class="streak-line" id="streak-line" hidden></p>
         <button class="stamp-btn" id="btn-checkin" type="button" aria-label="오늘 출석 체크하기">
           <span class="stamp-face" aria-hidden="true"><b>출석</b><span>CHECK</span></span>
           <span class="stamp-mark" aria-hidden="true"><b>출석</b><span>완료</span></span>
@@ -1196,12 +1203,12 @@
           <div class="admin-block" id="owner-boost-block">
             <div class="admin-row">
               <span class="admin-label">내 계정(제작자) 수치 · 무한 설정</span>
-              <span class="creator-chip" id="owner-inf-chip">꺼짐</span>
+              <span class="creator-chip locked" id="owner-inf-chip">∞ 고정</span>
             </div>
 
-            <label class="switch-row" for="owner-inf-toggle">
-              <span class="admin-label">전체 무한(∞) 모드</span>
-              <input type="checkbox" id="owner-inf-toggle" class="switch-input">
+            <label class="switch-row locked" for="owner-inf-toggle">
+              <span class="admin-label">전체 무한(∞) 모드<span class="lock-chip" id="owner-inf-lock">🔒 항상 켜짐(고정)</span></span>
+              <input type="checkbox" id="owner-inf-toggle" class="switch-input" checked disabled aria-disabled="true" aria-describedby="owner-inf-lock">
               <span class="switch-ui" aria-hidden="true"></span>
             </label>
 
@@ -1375,7 +1382,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.8</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v1.9.9</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1386,7 +1393,7 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>버전</dt><dd>1.9.8</dd></div>
+          <div><dt>버전</dt><dd>1.9.9</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1575,7 +1582,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '1.9.8';
+  var APP_VERSION = '1.9.9';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -2394,7 +2401,8 @@
   /* ---------------- 내 계정(제작자) 수치·무한 설정 (v1.9.4) ---------------- */
   /* 제작자 계정 상태(state)에만 쓰는 보정값이다.
      fig: 화면에 보여 줄 직접 입력 수치(0 이상 정수, 상한 없이 안전한 정수 범위까지)
-     infinite: 전체 무한(∞) 모드 / infiniteOff: 관리자가 직접 끈 표시 / badges: 배지 전체 달성 */
+     infinite: 전체 무한(∞) 모드 / infiniteOff: v1.9.8 까지 쓰던 '직접 끈 표시'(지금은 늘 false) /
+     badges: 배지 전체 달성 */
   function defaultBoost() {
     return {
       infinite: false,
@@ -2404,8 +2412,7 @@
     };
   }
 
-  /* 제작자 계정의 기본값: 처음 앱을 열 때부터 전체 무한(∞) 모드와 배지 전체 달성이 켜져 있다.
-     관리자 패널에서 무한을 직접 끄면 infiniteOff 로 남겨 두어 다음에 열어도 다시 켜지 않는다. */
+  /* 제작자 계정의 기본값: 처음 앱을 열 때부터 전체 무한(∞) 모드와 배지 전체 달성이 켜져 있다. */
   function ownerBoostDefault() {
     var b = defaultBoost();
     b.infinite = true;
@@ -2413,8 +2420,10 @@
     return b;
   }
 
-  /* 저장된 제작자 계정에 기본 무한을 적용한다.
-     이미 저장돼 있던 계정도 무한을 직접 끈 적(infiniteOff)이 없으면 ∞ 로 맞춘다. */
+  /* 저장된 제작자 계정에 '고정 무한(∞)'을 적용한다. (v1.9.9)
+     v1.9.8 까지는 한 번 직접 끄면(infiniteOff) 다시 켜지지 않았지만, v1.9.9 부터는
+     제작자 계정의 무한 모드를 끌 수 없게 고정이라 어떤 값이 들어와도 항상 true 로 보정한다.
+     (예전에 infinite:false 로 저장된 기기·백업·서버 데이터도 이 함수를 거치면 true 가 된다) */
   function ensureOwnerBoost(st) {
     if (!st || typeof st !== 'object') { return st; }
     if (!st.boost || typeof st.boost !== 'object') {
@@ -2422,12 +2431,24 @@
       return st;
     }
     var b = normalizeBoost(st.boost);
-    if (!b.infinite && !b.infiniteOff) {
-      b.infinite = true;
-      b.badges = true;
-    }
+    /* v1.9.8 처럼 켜질 때는 배지 전체 표시도 함께 맞춘다(이미 켜져 있으면 그대로 둔다). */
+    if (!b.infinite) { b.badges = true; }
+    b.infinite = true;
+    b.infiniteOff = false;
     st.boost = b;
     return st;
+  }
+
+  /* 이 기기 db 의 제작자 계정에도 고정 무한(∞)을 적용한다(저장·병합 직전마다 호출). */
+  function lockOwnerBoostInDb() {
+    if (!db || !db.users) { return false; }
+    var rec = db.users[OWNER_ACCOUNT];
+    if (rec) {
+      if (!rec.state || typeof rec.state !== 'object') { rec.state = defaultState(todayISO()); }
+      ensureOwnerBoost(rec.state);
+    }
+    if (state && currentUser && isOwnerId(currentUser)) { ensureOwnerBoost(state); }
+    return !!rec;
   }
 
   function normalizeFigNumber(v) {
@@ -3135,6 +3156,8 @@
     if (base.id === OWNER_ACCOUNT) {
       rec.email = rec.email || DEFAULT_USER_ID;
       rec.phone = rec.phone || DEFAULT_PHONE_KEY;
+      /* v1.9.9: 병합으로 들어온 값이 무엇이든 무한 모드는 켜짐으로 고정한다. */
+      ensureOwnerBoost(rec.state);
     }
     return rec;
   }
@@ -3246,6 +3269,8 @@
 
   function persistDb() {
     if (!db) { return; }
+    /* v1.9.9: 제작자 계정의 무한 모드는 고정이라 저장 직전에 늘 켜짐(true)으로 보정한다. */
+    lockOwnerBoostInDb();
     try {
       window.localStorage.setItem(STORE_KEY, JSON.stringify(db));
     } catch (e) {
@@ -4196,20 +4221,11 @@
 
     $('today-date').textContent = formatKoreanDate(today);
 
-    if (owner) {
-      /* v1.9.8: 1948-08-15(대한민국 정부 수립일)부터 오늘까지 이어진 출석 기간을 그대로 보여 준다. */
-      $('streak-line').innerHTML = '';
-      $('streak-line').appendChild(document.createTextNode('1948.08.15부터 오늘까지 '));
-      $('streak-line').appendChild(el('b', null, formatNumber(ownerDaysUntil(today)) + '일'));
-      $('streak-line').appendChild(document.createTextNode(' 연속 출석 중이에요'));
-    } else if (streak > 0 || infOn()) {
-      $('streak-line').innerHTML = '';
-      $('streak-line').appendChild(document.createTextNode('지금 '));
-      var b = el('b', null, figText('streak', streak, '일'));
-      $('streak-line').appendChild(b);
-      $('streak-line').appendChild(document.createTextNode(' 연속 출석 중이에요'));
-    } else {
-      $('streak-line').textContent = '아직 기록이 없어요. 오늘부터 시작해 볼까요?';
+    /* v1.9.9: 도장 위에 뜨던 출석 기간·연속 설명 줄은 쓰지 않는다(문구 제거).
+       1948-08-15 부터의 출석 계산·달력 체크는 아래 수치와 달력에서 그대로 쓴다. */
+    if ($('streak-line')) {
+      $('streak-line').hidden = true;
+      $('streak-line').textContent = '';
     }
 
     $('stat-streak').textContent = infOn() ? '\u221E' : formatNumber(ownerFig('streak', streak));
@@ -7176,11 +7192,19 @@
   function onOwnerInfinite(on) {
     if (!ownerBoostReady()) { applyOwnerBoostUI(); return false; }
     state.boost = normalizeBoost(state.boost);
-    state.boost.infinite = on === true;
-    /* 직접 끄면 직접 끈 표시를 남긴다. 다음에 열어도 기본 ∞ 로 되돌아가지 않는다. */
-    state.boost.infiniteOff = on !== true;
-    state.boost.badges = on === true;
-    commitOwnerBoost(on === true ? '전체 무한(∞) 모드를 켰어요' : '무한 모드를 끄고 실제 수치로 돌아왔어요');
+    /* v1.9.9: 제작자 계정의 무한 모드는 고정이라 끄기 요청은 받지 않는다. */
+    if (on !== true) {
+      state.boost.infinite = true;
+      state.boost.infiniteOff = false;
+      state.boost.badges = true;
+      applyOwnerBoostUI();
+      showToast('전체 무한(∞) 모드는 항상 켜져 있어요 🔒');
+      return false;
+    }
+    state.boost.infinite = true;
+    state.boost.infiniteOff = false;
+    state.boost.badges = true;
+    commitOwnerBoost('전체 무한(∞) 모드는 항상 켜져 있어요 🔒');
     return true;
   }
 
@@ -7207,14 +7231,14 @@
 
   function onOwnerBoostReset() {
     if (!ownerBoostReady()) { return false; }
-    askConfirm('내 계정 수치 설정을 모두 해제할까요?', '무한 모드를 끄고, 직접 맞춘 총 출석·연속 출석·최장 연속·퀴즈 수치·배지 표시를 실제 기록으로 되돌려요. 이미 올린 포인트와 보낸 응원 수는 0으로 만들지 않고 그대로 둬요.', function () {
+    askConfirm('내 계정 수치 설정을 모두 해제할까요?', '직접 맞춘 총 출석·연속 출석·최장 연속·퀴즈 수치·배지 표시를 실제 기록으로 되돌려요. 전체 무한(∞) 모드는 고정이라 그대로 켜져 있어요. 이미 올린 포인트와 보낸 응원 수는 0으로 만들지 않고 그대로 둬요.', function () {
       state.boost = defaultBoost();
-      /* 모두 해제도 직접 끈 것으로 기억해 두어 새로고침해도 기본 ∞ 로 돌아가지 않는다. */
-      state.boost.infiniteOff = true;
+      /* v1.9.9: 수치만 지우고 무한 모드는 끄지 않는다(고정). */
+      ensureOwnerBoost(state);
       state.creator = state.creator || { streakOffset: 0 };
       state.creator.streakOffset = 0;
       state.longestStreak = computeLongestStreak(state.checkins);
-      commitOwnerBoost('내 계정 수치 설정을 모두 해제했어요');
+      commitOwnerBoost('내 계정 수치 설정을 모두 해제했어요 · 무한 모드는 그대로예요');
     });
     return true;
   }
@@ -7223,10 +7247,15 @@
     var ready = !!(state && currentUser && isOwnerId(currentUser));
     var b = ready ? normalizeBoost(state.boost) : defaultBoost();
     var on = !!(b.infinite);
-    if ($('owner-inf-toggle')) { $('owner-inf-toggle').checked = on; }
+    if ($('owner-inf-toggle')) {
+      $('owner-inf-toggle').checked = on;
+      /* v1.9.9: 제작자 계정의 무한 모드는 끌 수 없게 토글을 잠근다. */
+      $('owner-inf-toggle').disabled = true;
+      $('owner-inf-toggle').setAttribute('aria-disabled', 'true');
+    }
     if ($('owner-inf-chip')) {
-      $('owner-inf-chip').textContent = on ? '∞ 무한' : '꺼짐';
-      $('owner-inf-chip').className = 'creator-chip' + (on ? ' on' : '');
+      $('owner-inf-chip').textContent = on ? '∞ 고정' : '꺼짐';
+      $('owner-inf-chip').className = 'creator-chip' + (on ? ' on locked' : '');
     }
     var figs = ready ? myFigures() : null;
     var i, key, node, current;
