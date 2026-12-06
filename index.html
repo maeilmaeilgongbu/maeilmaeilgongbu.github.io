@@ -8074,6 +8074,16 @@
     bind('rest-back', 'click', restClose);
     bind('rest-restart', 'click', restRestart);
     bind('rest-go-study', 'click', function () { switchTab('study'); });
+    bind('rest-grid', 'click', function (ev) {
+      var node = ev.target;
+      while (node && node !== this) {
+        if (node.getAttribute && node.getAttribute('data-game')) {
+          restOpen(node.getAttribute('data-game'));
+          return;
+        }
+        node = node.parentNode;
+      }
+    });
 
     bind('btn-checkin', 'click', onCheckin);
 
