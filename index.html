@@ -851,7 +851,7 @@
   #owner-boost-block,
   #owner-boost-block + .admin-sep{display:none !important}
 
-  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 잠금·체스판 수정) ===== */
+  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 잠금·체스판 수정, v2.1.2 체스 무승부) ===== */
   /* 하단 메뉴 5개(출석 · 공부 · 휴식 게임 · 친구 · 프로필) */
   .tabbar-inner.five .tab{padding:6px 0 4px;gap:1px;font-size:10px;min-width:0}
   .tabbar-inner.five .tab svg{width:21px;height:21px}
@@ -908,6 +908,11 @@
   html[data-dark="1"] .chess-sq.dark{background:#3E3226}
   html[data-dark="1"] .chess-piece.w{color:#FFF7EA;text-shadow:0 0 1px #241708,0 1px 0 #241708,0 -1px 0 #241708,1px 0 0 #241708,-1px 0 0 #241708}
   html[data-dark="1"] .chess-piece.b{color:#171009;text-shadow:0 1px 1px rgba(255,255,255,.18)}
+  .chess-ctrl{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0}
+  .chess-draw{border:0;background:var(--primary-soft);color:var(--primary-dark);font-size:13px;font-weight:900;padding:10px 18px;border-radius:12px;cursor:pointer;min-height:40px;white-space:nowrap}
+  .chess-draw:active{transform:scale(.97)}
+  .chess-draw[disabled]{opacity:.45;cursor:default;transform:none}
+  html[data-dark="1"] .chess-draw{background:rgba(245,165,36,.18);color:#FFD79A}
 
   /* 바둑 */
   .go-status{font-size:12.5px;font-weight:900;color:var(--ink);margin:0 2px 9px;min-height:19px;line-height:1.4}
@@ -1591,7 +1596,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.1.1</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.1.2</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1603,8 +1608,8 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스(AI 대국)·9×9 바둑(AI/번갈아)·집짓기·짝맞추기를 즐겨요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
-          <div><dt>버전</dt><dd>2.1.1</dd></div>
+          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스(AI 대국)·9×9 바둑(AI/번갈아)·집짓기·짝맞추기를 즐겨요. 체스는 중간에 🤝 무승부를 누르거나 기물이 부족해지면 비길 수 있어요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
+          <div><dt>버전</dt><dd>2.1.2</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1819,7 +1824,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '2.1.1';
+  var APP_VERSION = '2.1.2';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -8659,7 +8664,93 @@
       b[56 + c] = back[c].toUpperCase();
     }
     for (i = 16; i < 48; i++) { b[i] = null; }
-    return { b: b, turn: 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '' };
+    var st = { b: b, turn: 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '', rep: {} };
+    st.rep[chessPosKey(st)] = 1;
+    return st;
+  }
+
+  /* 보드 + 차례를 문자열로 만들어 같은 국면이 몇 번 나왔는지 센다(3회 동형 반복). */
+  function chessPosKey(st) {
+    var i, out = '';
+    for (i = 0; i < 64; i++) { out += st.b[i] || '.'; }
+    return out + '|' + st.turn;
+  }
+
+  function chessNotePosition(st) {
+    var k = chessPosKey(st);
+    if (!st.rep) { st.rep = {}; }
+    st.rep[k] = (st.rep[k] || 0) + 1;
+    return st.rep[k];
+  }
+
+  /* 체크메이트가 불가능한 기물 구성: K vs K, K+비숍/나이트 vs K, K+B vs K+B(같은 색 칸) */
+  function chessInsufficientMaterial(st) {
+    var i, p, t, col, w = [], b = [];
+    for (i = 0; i < 64; i++) {
+      p = st.b[i];
+      if (!p) { continue; }
+      t = p.toUpperCase();
+      if (t === 'P' || t === 'R' || t === 'Q') { return false; }
+      if (t === 'N' || t === 'B') {
+        col = chessColor(p);
+        if (col === 'w') { w.push({ t: t, sq: i }); } else { b.push({ t: t, sq: i }); }
+      }
+    }
+    if (w.length + b.length === 0) { return true; }
+    if (w.length === 1 && b.length === 0) { return true; }
+    if (b.length === 1 && w.length === 0) { return true; }
+    if (w.length === 1 && b.length === 1 && w[0].t === 'B' && b[0].t === 'B') {
+      return (Math.floor(w[0].sq / 8) + w[0].sq % 8) % 2 === (Math.floor(b[0].sq / 8) + b[0].sq % 8) % 2;
+    }
+    return false;
+  }
+
+  function chessEndGame(st, result, isWin) {
+    st.over = true;
+    st.result = result;
+    var best = restBestLoad();
+    if (isWin) { best.chess.win += 1; }
+    best.chess.play += 1;
+    restBestSave();
+  }
+
+  /* 착수 뒤 자동 무승부(기물 부족·3회 반복)를 확인한다. */
+  function chessCheckDraw() {
+    var st = chessState;
+    if (!st || st.over) { return false; }
+    if (chessInsufficientMaterial(st)) { chessEndGame(st, '무승부! 기물 부족', false); return true; }
+    if (chessNotePosition(st) >= 3) { chessEndGame(st, '무승부! 3회 반복', false); return true; }
+    return false;
+  }
+
+  /* 🤝 무승부 버튼: 누르면 바로 합의 무승부로 대국을 끝낸다. */
+  function chessDeclareDraw() {
+    var st = chessState;
+    if (!st || st.over) { return false; }
+    chessClearTimers();
+    chessBusy = false;
+    chessSel = -1;
+    chessLegal = [];
+    chessEndGame(st, '무승부! 합의 무승부', false);
+    chessRender();
+    return true;
+  }
+
+  /* 테스트·디버그용: 지정한 기물 배치로 대국을 시작한다(map = {칸번호: 기물}). */
+  function chessSetupPosition(map, turn) {
+    var b = [], i, k;
+    for (i = 0; i < 64; i++) { b[i] = null; }
+    if (map) {
+      for (k in map) { if (hasOwn(map, k)) { b[Number(k)] = map[k] || null; } }
+    }
+    chessClearTimers();
+    chessState = { b: b, turn: turn === 'b' ? 'b' : 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '', rep: {} };
+    chessState.rep[chessPosKey(chessState)] = 1;
+    chessSel = -1;
+    chessLegal = [];
+    chessBusy = false;
+    chessRender();
+    return chessState;
   }
 
   function chessClone(st) {
@@ -8949,6 +9040,11 @@
       board.appendChild(sq);
     }
     setNodeText('chess-status', chessStatusText());
+    var dbtn = $('chess-draw');
+    if (dbtn) {
+      dbtn.disabled = !!st.over;
+      dbtn.setAttribute('aria-disabled', st.over ? 'true' : 'false');
+    }
   }
 
   function chessSelect(i) {
@@ -8964,23 +9060,19 @@
 
   function chessCheckEnd() {
     var st = chessState;
-    if (!st) { return true; }
+    if (!st || st.over) { return true; }
     var moves = chessAllMoves(st);
     if (moves.length) { return false; }
-    st.over = true;
     var inCheck = chessAttacked(st, chessKingSquare(st, st.turn), chessOther(st.turn));
     if (inCheck) {
       if (st.turn === 'b') {
-        st.result = '체크메이트! 네가 이겼어 🎉';
-        restBestLoad().chess.win += 1;
+        chessEndGame(st, '체크메이트! 네가 이겼어 🎉', true);
       } else {
-        st.result = '체크메이트… AI가 이겼어. 다시 도전!';
+        chessEndGame(st, '체크메이트… AI가 이겼어. 다시 도전!', false);
       }
     } else {
-      st.result = '무승부! 스테일메이트';
+      chessEndGame(st, '무승부! 스테일메이트', false);
     }
-    restBestLoad().chess.play += 1;
-    restBestSave();
     return true;
   }
 
@@ -8998,6 +9090,7 @@
     else if (cap) { showToast(chessNameOf(cap) + '을(를) 잡았어요!'); }
     chessRender();
     if (chessCheckEnd()) { chessRender(); return true; }
+    if (chessCheckDraw()) { chessRender(); return true; }
     chessBusy = true;
     chessRender();
     var t = window.setTimeout(function () { chessAiTurn(); }, 220);
@@ -9018,7 +9111,7 @@
     chessApply(st, mv);
     chessBusy = false;
     chessRender();
-    if (chessCheckEnd()) { chessRender(); }
+    if (chessCheckEnd() || chessCheckDraw()) { chessRender(); }
   }
 
   function chessOnBoardClick(ev) {
@@ -9054,9 +9147,11 @@
     stage.innerHTML =
       '<div class="chess-status" id="chess-status">내 차례 · 흰색</div>' +
       '<div class="chess-board" id="chess-board" role="grid" aria-label="체스판"></div>' +
-      '<p class="rest-hint">♟️ 흰색이 나, 검은색이 AI예요. 기물을 누르고 갈 곳을 누르세요. 폰이 끝줄에 닿으면 퀸으로 승격해요.</p>';
+      '<div class="chess-ctrl"><button class="chess-draw" id="chess-draw" type="button" aria-label="무승부 선언">🤝 무승부</button></div>' +
+      '<p class="rest-hint">♟️ 흰색이 나, 검은색이 AI예요. 기물을 누르고 갈 곳을 누르세요. 폰이 끝줄에 닿으면 퀸으로 승격해요. 중간에 🤝 무승부를 누르면 비길 수 있어요.</p>';
     var board = $('chess-board');
     board.addEventListener('click', chessOnBoardClick);
+    $('chess-draw').addEventListener('click', chessDeclareDraw);
     chessRender();
     restStopFn = function () { chessClearTimers(); };
   }
@@ -9693,6 +9788,11 @@
             goGroup: goGroup
           },
           chessState: function () { return chessState; },
+          chessDraw: chessDeclareDraw,
+          chessCheckDraw: chessCheckDraw,
+          chessEndGame: chessEndGame,
+          chessInsufficientMaterial: chessInsufficientMaterial,
+          chessSetupPosition: chessSetupPosition,
           goState: function () { return goState; },
           houseState: function () { return houseState; },
           memoryState: function () { return memState; }
