@@ -1538,11 +1538,17 @@
             <div class="cfg-grid">
               <div class="field"><label for="cfg-tab-checkin-label">출석 탭 이름</label><input type="text" id="cfg-tab-checkin-label" maxlength="8" autocomplete="off" placeholder="기본: 출석 체크"></div>
               <div class="field"><label for="cfg-tab-study-label">공부 탭 이름</label><input type="text" id="cfg-tab-study-label" maxlength="8" autocomplete="off" placeholder="기본: 공부"></div>
+              <div class="field"><label for="cfg-tab-games-label">휴식 게임 탭 이름</label><input type="text" id="cfg-tab-games-label" maxlength="8" autocomplete="off" placeholder="기본: 휴식 게임"></div>
               <div class="field"><label for="cfg-tab-friends-label">친구 탭 이름</label><input type="text" id="cfg-tab-friends-label" maxlength="8" autocomplete="off" placeholder="기본: 친구"></div>
             </div>
             <label class="switch-row" for="cfg-tab-study-on">
               <span class="admin-label">공부 탭 보이기</span>
               <input type="checkbox" id="cfg-tab-study-on" class="switch-input">
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+            <label class="switch-row" for="cfg-tab-games-on">
+              <span class="admin-label">휴식 게임 탭 보이기</span>
+              <input type="checkbox" id="cfg-tab-games-on" class="switch-input">
               <span class="switch-ui" aria-hidden="true"></span>
             </label>
             <label class="switch-row" for="cfg-tab-friends-on">
@@ -2449,8 +2455,10 @@
     if ($('cfg-dark')) { $('cfg-dark').checked = c.dark === true; }
     if ($('cfg-tab-checkin-label')) { $('cfg-tab-checkin-label').value = c.tabs.checkin.label; }
     if ($('cfg-tab-study-label')) { $('cfg-tab-study-label').value = c.tabs.study.label; }
+    if ($('cfg-tab-games-label')) { $('cfg-tab-games-label').value = c.tabs.games.label; }
     if ($('cfg-tab-friends-label')) { $('cfg-tab-friends-label').value = c.tabs.friends.label; }
     if ($('cfg-tab-study-on')) { $('cfg-tab-study-on').checked = c.tabs.study.on !== false; }
+    if ($('cfg-tab-games-on')) { $('cfg-tab-games-on').checked = c.tabs.games.on !== false; }
     if ($('cfg-tab-friends-on')) { $('cfg-tab-friends-on').checked = c.tabs.friends.on !== false; }
     if ($('cfg-pts-checkin')) { $('cfg-pts-checkin').value = String(c.points.checkin); }
     if ($('cfg-pts-minute')) { $('cfg-pts-minute').value = String(c.points.perMinute); }
@@ -2533,7 +2541,7 @@
   function onCfgTabsApply() {
     if (!requireOwner()) { refreshCfgUI(); return; }
     var c = appCfg();
-    var ids = { checkin: 'cfg-tab-checkin-label', study: 'cfg-tab-study-label', friends: 'cfg-tab-friends-label' };
+    var ids = { checkin: 'cfg-tab-checkin-label', study: 'cfg-tab-study-label', games: 'cfg-tab-games-label', friends: 'cfg-tab-friends-label' };
     var k, raw;
     for (k in ids) {
       if (!hasOwn(ids, k)) { continue; }
@@ -2541,6 +2549,7 @@
       c.tabs[k].label = normalizeTabLabel(raw, k);
     }
     c.tabs.study.on = !!($('cfg-tab-study-on') && $('cfg-tab-study-on').checked);
+    c.tabs.games.on = !!($('cfg-tab-games-on') && $('cfg-tab-games-on').checked);
     c.tabs.friends.on = !!($('cfg-tab-friends-on') && $('cfg-tab-friends-on').checked);
     saveAppConfig();
     renderAppConfigUI();
