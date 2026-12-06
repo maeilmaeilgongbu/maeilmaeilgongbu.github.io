@@ -1129,6 +1129,14 @@
         <button class="btn-primary" id="btn-shop-profile" type="button">상점 열기</button>
       </div>
 
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title"><span aria-hidden="true">🏅</span>달성 배지</h2>
+          <span class="creator-chip" id="badge-count">0/11</span>
+        </div>
+        <div class="badge-grid" id="badge-grid"></div>
+      </div>
+
       <!-- 데이터 백업·복원 (v1.9.4): 로그인 상태와 상관없이 이 기기 데이터를 옮길 수 있다 -->
       <div class="card backup-card" id="backup-card">
         <div class="card-head">
@@ -1260,6 +1268,99 @@
           </div>
 
           <div class="admin-sep"></div>
+          <div class="admin-block" id="owner-boost-block">
+            <div class="admin-row">
+              <span class="admin-label">내 계정(제작자) 수치 · 무한 설정</span>
+              <span class="creator-chip locked" id="owner-inf-chip">∞ 고정</span>
+            </div>
+
+            <label class="switch-row locked" for="owner-inf-toggle">
+              <span class="admin-label">전체 무한(∞) 모드<span class="lock-chip" id="owner-inf-lock">🔒 항상 켜짐(고정)</span></span>
+              <input type="checkbox" id="owner-inf-toggle" class="switch-input" checked disabled aria-disabled="true" aria-describedby="owner-inf-lock">
+              <span class="switch-ui" aria-hidden="true"></span>
+            </label>
+
+            <div class="boost-current" id="owner-boost-current">
+              <div><span>총 출석</span><b id="owner-now-total">0일</b></div>
+              <div><span>연속 출석</span><b id="owner-now-streak">0일</b></div>
+              <div><span>최장 연속</span><b id="owner-now-longest">0일</b></div>
+              <div><span>포인트</span><b id="owner-now-points">0P</b></div>
+              <div><span>보낸 응원</span><b id="owner-now-cheers">0회</b></div>
+              <div><span>퀴즈 통과</span><b id="owner-now-quizpassed">0세트</b></div>
+              <div><span>퀴즈로 받은 P</span><b id="owner-now-quizpoints">0P</b></div>
+              <div><span>달성 배지</span><b id="owner-now-badges">0/11</b></div>
+            </div>
+
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-total">총 출석 (일)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-total" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 1000">
+                  <button class="btn-ghost" id="btn-owner-fig-total" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-streak">연속 출석 (일)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-streak" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 365">
+                  <button class="btn-ghost" id="btn-owner-fig-streak" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-longest">최장 연속 (일)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-longest" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 500">
+                  <button class="btn-ghost" id="btn-owner-fig-longest" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-points">포인트 (P)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-points" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 999999999">
+                  <button class="btn-ghost" id="btn-owner-fig-points" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-cheers">보낸 응원 (회)</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-cheers" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 1000">
+                  <button class="btn-ghost" id="btn-owner-fig-cheers" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-quizPassed">퀴즈 통과 세트</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-quizPassed" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 100">
+                  <button class="btn-ghost" id="btn-owner-fig-quizPassed" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-row">
+              <div class="field"><label for="owner-fig-quizPoints">퀴즈로 받은 P</label>
+                <div class="admin-line">
+                  <input type="number" id="owner-fig-quizPoints" inputmode="numeric" min="0" autocomplete="off" placeholder="예: 50000">
+                  <button class="btn-ghost" id="btn-owner-fig-quizPoints" type="button">적용</button>
+                </div>
+              </div>
+            </div>
+            <div class="boost-actions">
+              <button class="btn-small" id="btn-owner-fig-all" type="button">입력한 수치 모두 적용</button>
+            </div>
+            <div class="admin-sep"></div>
+            <div class="admin-row"><span class="admin-label">달성 배지</span></div>
+            <div class="boost-actions">
+              <button class="btn-small" id="btn-owner-badges-all" type="button">배지 전체 달성</button>
+              <button class="btn-ghost" id="btn-owner-badges-clear" type="button">실제 기록 기준</button>
+            </div>
+            <div class="admin-sep"></div>
+            <button class="btn-danger" id="btn-owner-boost-reset" type="button">내 계정 수치 설정 모두 해제</button>
+          </div>
+
+          <div class="admin-sep"></div>
           <div class="admin-block">
             <div class="admin-row"><span class="admin-label">앱 이름 &amp; 상단 문구</span><span class="chip" id="cfg-app-chip">앱 전체 적용</span></div>
             <div class="cfg-grid">
@@ -1349,7 +1450,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.0.1</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.0.0</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1361,7 +1462,7 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>버전</dt><dd>2.0.1</dd></div>
+          <div><dt>버전</dt><dd>2.0.0</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1572,7 +1673,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '2.0.1';
+  var APP_VERSION = '2.0.0';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
