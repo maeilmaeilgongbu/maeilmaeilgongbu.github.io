@@ -851,7 +851,7 @@
   #owner-boost-block,
   #owner-boost-block + .admin-sep{display:none !important}
 
-  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06) ===== */
+  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 잠금·체스판 수정) ===== */
   /* 하단 메뉴 5개(출석 · 공부 · 휴식 게임 · 친구 · 프로필) */
   .tabbar-inner.five .tab{padding:6px 0 4px;gap:1px;font-size:10px;min-width:0}
   .tabbar-inner.five .tab svg{width:21px;height:21px}
@@ -894,8 +894,8 @@
 
   /* 체스 */
   .chess-status{font-size:12.5px;font-weight:900;color:var(--ink);margin:0 2px 9px;min-height:19px}
-  .chess-board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);user-select:none;-webkit-user-select:none;touch-action:manipulation}
-  .chess-sq{position:relative;border:0;padding:0;margin:0;display:grid;place-items:center;background:#F1DDC5;cursor:pointer;min-width:0;min-height:0;border-radius:0}
+  .chess-board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .chess-sq{position:relative;border:0;padding:0;margin:0;display:grid;place-items:center;background:#F1DDC5;cursor:pointer;width:100%;height:100%;aspect-ratio:1;min-width:0;min-height:0;line-height:1;border-radius:0}
   .chess-sq.dark{background:#C08C5F}
   .chess-sq.last{box-shadow:inset 0 0 0 3px rgba(245,165,36,.55)}
   .chess-sq.sel{box-shadow:inset 0 0 0 3px var(--primary)}
@@ -916,7 +916,7 @@
   .go-svg line{stroke:#6E4B2A;stroke-width:.7}
   .go-svg .go-star{fill:#5B3C20}
   .go-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr)}
-  .go-pt{border:0;padding:0;margin:0;background:transparent;display:grid;place-items:center;cursor:pointer;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
+  .go-pt{border:0;padding:0;margin:0;background:transparent;display:grid;place-items:center;cursor:pointer;width:100%;height:100%;min-width:0;min-height:0;line-height:1;-webkit-tap-highlight-color:transparent}
   .go-pt i{display:block;width:86%;height:86%;border-radius:50%}
   .go-pt i.b{background:radial-gradient(circle at 33% 27%,#6A6A6A,#0C0C0C 72%);box-shadow:0 1px 2px rgba(0,0,0,.35)}
   .go-pt i.w{background:radial-gradient(circle at 33% 27%,#FFFFFF,#DEDEDE 76%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.22)}
@@ -1591,7 +1591,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.1.0</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.1.1</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1604,7 +1604,7 @@
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
           <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스(AI 대국)·9×9 바둑(AI/번갈아)·집짓기·짝맞추기를 즐겨요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
-          <div><dt>버전</dt><dd>2.1.0</dd></div>
+          <div><dt>버전</dt><dd>2.1.1</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1819,7 +1819,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '2.1.0';
+  var APP_VERSION = '2.1.1';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -8400,9 +8400,9 @@
 
   /* ---------------- 시작 ---------------- */
   /* ============================================================
-     휴식 게임 (v2.1.0 · 2026-12-06)
+     휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 수정)
      - 하단 메뉴 가운데 '휴식 게임' 탭
-     - 공부 5개 이상이면 잠금 해제 (제작자 ∞ 계정은 자동 해제)
+     - 공부 5개 이상이면 잠금 해제 (제작자 ∞ 계정은 항상 열림)
      - 체스·바둑·집짓기·짝맞추기 미니게임 (모두 앱 안에서 바로 플레이)
      ============================================================ */
   var REST_NEED = 5;
@@ -8489,7 +8489,9 @@
     return { quiz: quiz, focus: focus, total: quiz + focus, need: REST_NEED };
   }
 
+  /* v2.1.1: 제작자(geonho)·무한(∞) 계정은 늘 열려 있고, 그 외 계정은 공부 5개 이상이면 열린다. */
   function restUnlocked() {
+    if (infOn()) { return true; }
     if (currentUser && isOwnerId(currentUser)) { return true; }
     return restProgress().total >= REST_NEED;
   }
@@ -8547,9 +8549,11 @@
     var unlocked = restUnlocked();
     var p = restProgress();
     var done = Math.min(p.total, REST_NEED);
-    var ownerMode = !!(currentUser && isOwnerId(currentUser));
+    var ownerMode = !!(currentUser && isOwnerId(currentUser)) || infOn();
 
-    setNodeText('rest-chip', unlocked ? (ownerMode ? '🔓 열림 · ∞' : '🔓 열림') : '🔒 잠금');
+    setNodeText('rest-chip', (ownerMode && unlocked)
+      ? '🔓 열림 · ∞'
+      : ((unlocked ? '🔓 열림' : '🔒 잠금') + ' · ' + formatNumber(done) + '/' + REST_NEED));
     if ($('rest-lock')) { $('rest-lock').hidden = unlocked; }
     if ($('rest-menu')) { $('rest-menu').hidden = !unlocked || !!restGameKey; }
     if ($('rest-play')) { $('rest-play').hidden = !restGameKey; }
@@ -8560,9 +8564,11 @@
     setNodeText('rest-lock-detail', '퀴즈 ' + formatNumber(p.quiz) + '문제 · 집중 공부 ' + formatNumber(p.focus) + '회');
     if ($('rest-note')) {
       if (ownerMode) {
-        $('rest-note').textContent = '∞ 계정이라 지금 바로 놀 수 있어요 · 공부 5개 이상 달성 시 해제 (무한 모드 자동 해제)';
+        $('rest-note').textContent = '∞ 계정이라 지금 바로 놀 수 있어요 · 다른 계정은 공부 5개 이상이면 열려요';
       } else {
-        $('rest-note').textContent = '공부 ' + formatNumber(p.total) + '개 달성! 잠금이 풀려 있어요 · 공부 5개 이상이면 계속 열려요';
+        $('rest-note').textContent = unlocked
+          ? ('공부 ' + formatNumber(p.total) + '개 달성! 잠금이 풀려 있어요 · 공부 5개 이상이면 계속 열려요')
+          : ('');
       }
     }
     renderRestGrid();
