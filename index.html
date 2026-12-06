@@ -850,6 +850,105 @@
      무한(∞) 모드·배지 전체 달성·수치·상태와 기능은 그대로 두고 보이지만 않게 한다. */
   #owner-boost-block,
   #owner-boost-block + .admin-sep{display:none !important}
+
+  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06) ===== */
+  /* 하단 메뉴 5개(출석 · 공부 · 휴식 게임 · 친구 · 프로필) */
+  .tabbar-inner.five .tab{padding:6px 0 4px;gap:1px;font-size:10px;min-width:0}
+  .tabbar-inner.five .tab svg{width:21px;height:21px}
+  .tabbar-inner.five .tab span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabbar-inner.five .tab.active::before{width:18px}
+
+  .rest-lead{margin:0 3px 12px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.55}
+  .rest-note{margin:12px 3px 0;font-size:11px;font-weight:700;color:var(--muted);line-height:1.55}
+  .rest-hint{margin:10px 3px 0;font-size:11px;font-weight:600;color:var(--muted);line-height:1.55}
+  .rest-lock-title{margin:0 0 4px;font-size:16px;font-weight:900;letter-spacing:-.01em}
+  .rest-bar{height:10px;border-radius:99px;background:var(--soft-bg);overflow:hidden;margin:10px 0 8px}
+  .rest-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--primary-light),var(--primary));transition:width .35s ease}
+  .rest-lock-count{margin:0 0 2px;font-size:13px;font-weight:900;color:var(--primary-dark);font-variant-numeric:tabular-nums}
+  .rest-lock-detail{margin:0 0 12px;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .rest-lock .btn-primary{padding:13px;font-size:14.5px}
+
+  .rest-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+  .rest-card{
+    position:relative;overflow:hidden;text-align:left;cursor:pointer;
+    display:flex;flex-direction:column;gap:1px;min-height:124px;
+    border:1.5px solid var(--line);background:var(--card);border-radius:20px;
+    padding:14px 13px 12px;box-shadow:var(--shadow);
+  }
+  .rest-card:active{transform:scale(.98)}
+  .rest-card::after{content:"";position:absolute;right:-28px;top:-28px;width:74px;height:74px;border-radius:50%;background:var(--primary-veil);pointer-events:none}
+  .rest-card .rc-emoji{font-size:29px;line-height:1.2;position:relative;z-index:1}
+  .rest-card .rc-name{font-size:14.5px;font-weight:900;letter-spacing:-.01em;margin-top:3px;position:relative;z-index:1}
+  .rest-card .rc-desc{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.35;position:relative;z-index:1}
+  .rest-card .rc-best{margin-top:auto;padding-top:7px;font-size:10.5px;font-weight:900;color:var(--primary-dark);position:relative;z-index:1}
+
+  .rest-play-head{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+  .rest-play-head b{flex:1 1 auto;min-width:0;text-align:center;font-size:15px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rest-back,.rest-restart{border:0;background:var(--soft-bg);color:var(--ghost-ink);font-size:11.5px;font-weight:900;padding:8px 10px;border-radius:11px;cursor:pointer;min-height:36px;white-space:nowrap}
+  .rest-restart{background:var(--primary-soft);color:var(--primary-dark)}
+  .rest-back:active,.rest-restart:active{transform:scale(.97)}
+  .rest-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .rest-actions .btn-ghost{padding:11px 8px;font-size:12.5px;min-height:44px}
+  .rest-actions .btn-ghost[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary-dark);box-shadow:inset 0 0 0 1.5px var(--primary-line)}
+  .rest-wide{width:100%;margin-top:8px;padding:12px;font-size:13.5px}
+
+  /* 체스 */
+  .chess-status{font-size:12.5px;font-weight:900;color:var(--ink);margin:0 2px 9px;min-height:19px}
+  .chess-board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .chess-sq{position:relative;border:0;padding:0;margin:0;display:grid;place-items:center;background:#F1DDC5;cursor:pointer;min-width:0;min-height:0;border-radius:0}
+  .chess-sq.dark{background:#C08C5F}
+  .chess-sq.last{box-shadow:inset 0 0 0 3px rgba(245,165,36,.55)}
+  .chess-sq.sel{box-shadow:inset 0 0 0 3px var(--primary)}
+  .chess-sq.move::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(28,20,12,.30)}
+  .chess-sq.move.cap::after{width:86%;height:86%;background:transparent;border:4px solid rgba(28,20,12,.28);box-sizing:border-box}
+  .chess-piece{position:relative;z-index:1;font-size:min(8.6vw,33px);line-height:1;pointer-events:none;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","DejaVu Sans",system-ui,sans-serif;font-variant-emoji:text}
+  .chess-piece.w{color:#FFFDF7;text-shadow:0 0 1px #5B3D22,0 1px 0 #5B3D22,0 -1px 0 #5B3D22,1px 0 0 #5B3D22,-1px 0 0 #5B3D22,0 1px 2px rgba(0,0,0,.35)}
+  .chess-piece.b{color:#2A1D12;text-shadow:0 1px 1px rgba(255,255,255,.22)}
+  html[data-dark="1"] .chess-sq{background:#5A4A3B}
+  html[data-dark="1"] .chess-sq.dark{background:#3E3226}
+  html[data-dark="1"] .chess-piece.w{color:#FFF7EA;text-shadow:0 0 1px #241708,0 1px 0 #241708,0 -1px 0 #241708,1px 0 0 #241708,-1px 0 0 #241708}
+  html[data-dark="1"] .chess-piece.b{color:#171009;text-shadow:0 1px 1px rgba(255,255,255,.18)}
+
+  /* 바둑 */
+  .go-status{font-size:12.5px;font-weight:900;color:var(--ink);margin:0 2px 9px;min-height:19px;line-height:1.4}
+  .go-board{position:relative;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#E7C79A;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .go-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .go-svg line{stroke:#6E4B2A;stroke-width:.7}
+  .go-svg .go-star{fill:#5B3C20}
+  .go-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr)}
+  .go-pt{border:0;padding:0;margin:0;background:transparent;display:grid;place-items:center;cursor:pointer;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
+  .go-pt i{display:block;width:86%;height:86%;border-radius:50%}
+  .go-pt i.b{background:radial-gradient(circle at 33% 27%,#6A6A6A,#0C0C0C 72%);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+  .go-pt i.w{background:radial-gradient(circle at 33% 27%,#FFFFFF,#DEDEDE 76%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.22)}
+  .go-pt.last i{box-shadow:0 0 0 3px var(--primary),0 1px 2px rgba(0,0,0,.3)}
+  html[data-dark="1"] .go-board{background:#4A3A28}
+  html[data-dark="1"] .go-svg line{stroke:#A9835A}
+  html[data-dark="1"] .go-svg .go-star{fill:#C7A175}
+
+  /* 집짓기 */
+  .house-stage{position:relative;width:100%;height:330px;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,#BFE3FF 0%,#E6F5FF 56%,#D8EFC9 57%,#C6E5B4 100%)}
+  .house-sun{position:absolute;right:14px;top:10px;font-size:24px;line-height:1;opacity:.9}
+  .house-tower{position:absolute;left:0;right:0;bottom:14px;height:100%;will-change:transform;transition:transform .12s linear}
+  .house-ground{position:absolute;left:0;right:0;bottom:0;height:15px;background:#8FCF7F}
+  .house-block{position:absolute;height:24px;border-radius:5px;background:linear-gradient(180deg,#FFC98F,#F2A44F);border:1.5px solid rgba(120,60,15,.32);box-sizing:border-box}
+  .house-block.alt{background:linear-gradient(180deg,#FFD9AE,#F5B36A)}
+  .house-move{position:absolute;height:24px;border-radius:5px;background:rgba(255,107,74,.82);border:2px dashed rgba(255,255,255,.95);box-sizing:border-box;pointer-events:none}
+  .house-roof{position:absolute;height:30px;background:linear-gradient(180deg,#E8593F,#B73724);clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .house-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 0;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .house-bar b{font-size:19px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .house-bar span{text-align:right;line-height:1.4}
+  .house-drop-btn{margin-top:10px;padding:15px;font-size:16px}
+
+  /* 짝맞추기 */
+  .mem-head{display:flex;align-items:center;gap:7px;margin:0 2px 10px;flex-wrap:wrap}
+  .mem-head .chip{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;font-size:11px}
+  .mem-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .mem-card{aspect-ratio:.86;border:1.5px solid var(--line);border-radius:15px;background:var(--soft-bg);cursor:pointer;display:grid;place-items:center;padding:0;min-width:0}
+  .mem-card:active{transform:scale(.97)}
+  .mem-card .mc-face{font-size:28px;line-height:1;color:#A2A6B6;font-weight:900}
+  .mem-card.open{background:var(--card);border-color:var(--primary-line)}
+  .mem-card.matched{background:var(--mint-soft);border-color:var(--mint-line)}
+  .mem-card.matched .mc-face{filter:none}
 </style>
 </head>
 <body>
@@ -1059,6 +1158,38 @@
           <div class="record"><b id="study-sum-total">0분</b><span>누적 공부 시간</span></div>
           <div class="record"><b id="study-sum-days">0일</b><span>공부한 날</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= 휴식 게임 ================= -->
+    <section class="screen" id="screen-games" role="tabpanel" aria-labelledby="tab-games">
+      <div class="section-head">
+        <h2>🎮 휴식 게임</h2>
+        <span class="chip" id="rest-chip">🔒 잠금</span>
+      </div>
+
+      <div class="card rest-lock" id="rest-lock">
+        <p class="rest-lock-title">🔒 공부 5개를 하면 열려요</p>
+        <div class="rest-bar" aria-hidden="true"><i id="rest-lock-bar-i"></i></div>
+        <p class="rest-lock-count" id="rest-lock-count">현재 0 / 5개 공부</p>
+        <p class="rest-lock-detail" id="rest-lock-detail">퀴즈 0문제 · 집중 공부 0회</p>
+        <button class="btn-primary" id="rest-go-study" type="button">공부하러 가기</button>
+        <p class="rest-hint">퀴즈 한 세트(5문제)를 풀면 바로 열려요. 집중 공부를 저장해도 1개씩 쌓여요.</p>
+      </div>
+
+      <div id="rest-menu">
+        <p class="rest-lead">공부하고 잠깐 쉬어 가요. 고른 게임은 앱 안에서 바로 시작해요.</p>
+        <div class="rest-grid" id="rest-grid"></div>
+        <p class="rest-note" id="rest-note"></p>
+      </div>
+
+      <div class="rest-play" id="rest-play" hidden>
+        <div class="rest-play-head">
+          <button class="rest-back" id="rest-back" type="button">← 게임 목록</button>
+          <b id="rest-title">게임</b>
+          <button class="rest-restart" id="rest-restart" type="button">새로 시작</button>
+        </div>
+        <div id="rest-stage"></div>
       </div>
     </section>
 
@@ -1454,7 +1585,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.0.0</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.1.0</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1466,7 +1597,8 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>버전</dt><dd>2.0.0</dd></div>
+          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스(AI 대국)·9×9 바둑(AI/번갈아)·집짓기·짝맞추기를 즐겨요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
+          <div><dt>버전</dt><dd>2.1.0</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1482,6 +1614,10 @@
       <button class="tab" id="tab-study" type="button" role="tab" aria-selected="false" aria-controls="screen-study">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.4c3.1-1.1 5.5-1 8 .5 2.5-1.5 4.9-1.6 8-.5v13c-3.1-1.1-5.5-1-8 .5-2.5-1.5-4.9-1.6-8-.5z"/><path d="M12 5.9v13"/></svg>
         <span id="tab-study-label">공부</span>
+      </button>
+      <button class="tab" id="tab-games" type="button" role="tab" aria-selected="false" aria-controls="screen-games">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.4h10a3.9 3.9 0 0 1 3.8 4.8l-.6 2.9a2.7 2.7 0 0 1-4.5 1.5l-1.4-1.2h-2.6l-1.4 1.2a2.7 2.7 0 0 1-4.5-1.5l-.6-2.9A3.9 3.9 0 0 1 7 9.4Z"/><path d="M9.2 12.6v2.2M8.1 13.7h2.2M14.6 12.9h.01M16.2 14.4h.01"/></svg>
+        <span id="tab-games-label">휴식 게임</span>
       </button>
       <button class="tab" id="tab-friends" type="button" role="tab" aria-selected="false" aria-controls="screen-friends">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.2" r="3.4"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><circle cx="17.2" cy="9.4" r="2.6"/><path d="M16.4 14.6c2.9.2 4.8 2.2 4.8 5.4"/></svg>
@@ -1677,7 +1813,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '2.0.0';
+  var APP_VERSION = '2.1.0';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -1740,8 +1876,8 @@
     { key: 'charcoal', label: '차콜', bg: '#F5F6FA' }
   ];
   var DARK_BG = '#12131A';
-  var TAB_KEYS = ['checkin', 'study', 'friends', 'profile'];
-  var TAB_LABELS = { checkin: '출석 체크', study: '공부', friends: '친구', profile: '프로필' };
+  var TAB_KEYS = ['checkin', 'study', 'games', 'friends', 'profile'];
+  var TAB_LABELS = { checkin: '출석 체크', study: '공부', games: '휴식 게임', friends: '친구', profile: '프로필' };
   var LOCKED_TABS = { checkin: true, profile: true };
   var APP_NAME_DEFAULT = '매일매일';
   var TAGLINE_DEFAULT = '하루 한 번, 쌓이는 습관';
@@ -2090,6 +2226,7 @@
       tabs: {
         checkin: { label: TAB_LABELS.checkin, on: true },
         study: { label: TAB_LABELS.study, on: true },
+        games: { label: TAB_LABELS.games, on: true },
         friends: { label: TAB_LABELS.friends, on: true },
         profile: { label: TAB_LABELS.profile, on: true }
       },
@@ -2285,6 +2422,10 @@
     setNodeText('friends-title', tabLabel('friends'));
     if ($('tabbar-inner')) {
       $('tabbar-inner').style.gridTemplateColumns = 'repeat(' + Math.max(visible, 1) + ',1fr)';
+      if ($('tabbar-inner').classList) {
+        if (visible >= 5) { $('tabbar-inner').classList.add('five'); }
+        else { $('tabbar-inner').classList.remove('five'); }
+      }
     }
 
     /* 꺼 둔 탭 화면이 열려 있으면 출석 탭으로 돌린다 */
@@ -7847,13 +7988,15 @@
     renderProfile();
     renderBadges();
     renderShop();
+    renderRest();
   }
 
-  var TABS = ['checkin', 'study', 'friends', 'profile'];
+  var TABS = ['checkin', 'study', 'games', 'friends', 'profile'];
 
   function switchTab(tab) {
     if (!state) { return; }
     if (TABS.indexOf(tab) < 0 || !tabEnabled(tab)) { tab = 'checkin'; }
+    if (tab !== 'games' && restGameKey) { restClose(); }
     var i, name, screen, button;
     for (i = 0; i < TABS.length; i++) {
       name = TABS[i];
@@ -7874,6 +8017,8 @@
       renderCalendar();
     } else if (tab === 'study') {
       renderStudy();
+    } else if (tab === 'games') {
+      renderRest();
     } else if (tab === 'friends') {
       renderFriends();
       setFriendView(friendView);
@@ -7922,8 +8067,13 @@
   function bindEvents() {
     bind('tab-checkin', 'click', function () { switchTab('checkin'); });
     bind('tab-study', 'click', function () { switchTab('study'); });
+    bind('tab-games', 'click', function () { switchTab('games'); });
     bind('tab-friends', 'click', function () { switchTab('friends'); });
     bind('tab-profile', 'click', function () { switchTab('profile'); });
+
+    bind('rest-back', 'click', restClose);
+    bind('rest-restart', 'click', restRestart);
+    bind('rest-go-study', 'click', function () { switchTab('study'); });
 
     bind('btn-checkin', 'click', onCheckin);
 
@@ -8230,6 +8380,1232 @@
   }
 
   /* ---------------- 시작 ---------------- */
+  /* ============================================================
+     휴식 게임 (v2.1.0 · 2026-12-06)
+     - 하단 메뉴 가운데 '휴식 게임' 탭
+     - 공부 5개 이상이면 잠금 해제 (제작자 ∞ 계정은 자동 해제)
+     - 체스·바둑·집짓기·짝맞추기 미니게임 (모두 앱 안에서 바로 플레이)
+     ============================================================ */
+  var REST_NEED = 5;
+  var REST_BEST_KEY = 'maeilmaeil.restGames.v1';
+  var REST_GAMES = [
+    { key: 'chess', emoji: '♟️', name: '체스', desc: 'AI와 한 판, 체크메이트 도전' },
+    { key: 'go', emoji: '⚫', name: '바둑', desc: '9×9 미니 바둑, 돌을 따먹어요' },
+    { key: 'house', emoji: '🏠', name: '집짓기', desc: '타이밍 맞춰 층층이 쌓기' },
+    { key: 'memory', emoji: '🃏', name: '짝맞추기', desc: '카드를 뒤집어 짝을 찾아요' }
+  ];
+  var restGameKey = '';
+  var restStopFn = null;
+  var restBestCache = null;
+
+  /* ---------- 최고 기록 (이 기기에 저장) ---------- */
+  function restBestNew() {
+    return {
+      chess: { play: 0, win: 0 },
+      go: { play: 0, win: 0 },
+      house: { floor: 0, score: 0 },
+      memory: { moves: 0, time: 0 }
+    };
+  }
+
+  function restBestLoad() {
+    if (restBestCache) { return restBestCache; }
+    var d = restBestNew(), raw = '';
+    try { raw = window.localStorage.getItem(REST_BEST_KEY) || ''; } catch (e) { raw = ''; }
+    if (raw) {
+      try {
+        var p = JSON.parse(raw);
+        if (p && typeof p === 'object') {
+          if (p.chess && typeof p.chess === 'object') {
+            d.chess.play = positiveInt(p.chess.play, 0);
+            d.chess.win = positiveInt(p.chess.win, 0);
+          }
+          if (p.go && typeof p.go === 'object') {
+            d.go.play = positiveInt(p.go.play, 0);
+            d.go.win = positiveInt(p.go.win, 0);
+          }
+          if (p.house && typeof p.house === 'object') {
+            d.house.floor = positiveInt(p.house.floor, 0);
+            d.house.score = positiveInt(p.house.score, 0);
+          }
+          if (p.memory && typeof p.memory === 'object') {
+            d.memory.moves = positiveInt(p.memory.moves, 0);
+            d.memory.time = positiveInt(p.memory.time, 0);
+          }
+        }
+      } catch (e2) {}
+    }
+    restBestCache = d;
+    return d;
+  }
+
+  function restBestSave() {
+    if (!restBestCache) { return; }
+    try {
+      window.localStorage.setItem(REST_BEST_KEY, JSON.stringify(restBestCache));
+    } catch (e) {}
+  }
+
+  /* ---------- 잠금 해제 진행도 ----------
+     공부 5개 = 퀴즈에서 푼 문제 수(완료한 세트 × 5문제) + 집중 공부를 저장한 날 수 */
+  function restProgress() {
+    var quiz = 0, focus = 0, k, key, rec, map;
+    var days = (state && state.quiz && state.quiz.days) ? state.quiz.days : {};
+    for (k in days) {
+      if (!hasOwn(days, k)) { continue; }
+      map = days[k];
+      if (!map || typeof map !== 'object') { continue; }
+      for (key in map) {
+        if (!hasOwn(map, key)) { continue; }
+        rec = map[key];
+        if (!rec || typeof rec !== 'object') { continue; }
+        quiz += positiveInt(rec.sets, 0) * QUIZ_SET_SIZE;
+      }
+    }
+    var sd = (state && state.studyDays) ? state.studyDays : {};
+    for (k in sd) {
+      if (!hasOwn(sd, k)) { continue; }
+      if (positiveInt(sd[k] && sd[k].seconds, 0) >= 60) { focus += 1; }
+    }
+    return { quiz: quiz, focus: focus, total: quiz + focus, need: REST_NEED };
+  }
+
+  function restUnlocked() {
+    if (currentUser && isOwnerId(currentUser)) { return true; }
+    return restProgress().total >= REST_NEED;
+  }
+
+  /* ---------- 휴식 게임 화면 ---------- */
+  function renderRestGrid() {
+    var grid = $('rest-grid');
+    if (!grid) { return; }
+    var best = restBestLoad(), i, g, card, em, nm, ds, bs, txt;
+    grid.innerHTML = '';
+    for (i = 0; i < REST_GAMES.length; i++) {
+      g = REST_GAMES[i];
+      card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'rest-card';
+      card.setAttribute('data-game', g.key);
+
+      em = document.createElement('span');
+      em.className = 'rc-emoji';
+      em.setAttribute('aria-hidden', 'true');
+      em.textContent = g.emoji;
+      card.appendChild(em);
+
+      nm = document.createElement('span');
+      nm.className = 'rc-name';
+      nm.textContent = g.name;
+      card.appendChild(nm);
+
+      ds = document.createElement('span');
+      ds.className = 'rc-desc';
+      ds.textContent = g.desc;
+      card.appendChild(ds);
+
+      txt = '';
+      if (g.key === 'chess') {
+        txt = best.chess.win > 0 ? ('최고 ' + formatNumber(best.chess.win) + '승') : '첫 승리에 도전!';
+      } else if (g.key === 'go') {
+        txt = best.go.win > 0 ? ('최고 ' + formatNumber(best.go.win) + '승') : '첫 승리에 도전!';
+      } else if (g.key === 'house') {
+        txt = best.house.floor > 0 ? ('최고 ' + formatNumber(best.house.floor) + '층') : '10층 집을 지어 봐요';
+      } else {
+        txt = best.memory.moves > 0 ? ('최소 ' + formatNumber(best.memory.moves) + '수') : '12장 짝맞추기';
+      }
+      bs = document.createElement('span');
+      bs.className = 'rc-best';
+      bs.textContent = txt;
+      card.appendChild(bs);
+
+      grid.appendChild(card);
+    }
+  }
+
+  function renderRest() {
+    if (!state) { return; }
+    var unlocked = restUnlocked();
+    var p = restProgress();
+    var done = Math.min(p.total, REST_NEED);
+    var ownerMode = !!(currentUser && isOwnerId(currentUser));
+
+    setNodeText('rest-chip', unlocked ? (ownerMode ? '🔓 열림 · ∞' : '🔓 열림') : '🔒 잠금');
+    if ($('rest-lock')) { $('rest-lock').hidden = unlocked; }
+    if ($('rest-menu')) { $('rest-menu').hidden = !unlocked || !!restGameKey; }
+    if ($('rest-play')) { $('rest-play').hidden = !restGameKey; }
+    setNodeText('rest-lock-count', '현재 ' + formatNumber(done) + ' / ' + REST_NEED + '개 공부');
+    if ($('rest-lock-bar-i')) {
+      $('rest-lock-bar-i').style.width = Math.round((done / REST_NEED) * 100) + '%';
+    }
+    setNodeText('rest-lock-detail', '퀴즈 ' + formatNumber(p.quiz) + '문제 · 집중 공부 ' + formatNumber(p.focus) + '회');
+    if ($('rest-note')) {
+      if (ownerMode) {
+        $('rest-note').textContent = '∞ 계정이라 지금 바로 놀 수 있어요 · 공부 5개 이상 달성 시 해제 (무한 모드 자동 해제)';
+      } else {
+        $('rest-note').textContent = '공부 ' + formatNumber(p.total) + '개 달성! 잠금이 풀려 있어요 · 공부 5개 이상이면 계속 열려요';
+      }
+    }
+    renderRestGrid();
+  }
+
+  function restFind(key) {
+    for (var i = 0; i < REST_GAMES.length; i++) {
+      if (REST_GAMES[i].key === key) { return REST_GAMES[i]; }
+    }
+    return null;
+  }
+
+  function restStopCurrent() {
+    if (restStopFn) {
+      try { restStopFn(); } catch (e) {}
+      restStopFn = null;
+    }
+  }
+
+  function restOpen(key) {
+    var meta = restFind(key);
+    if (!meta) { return false; }
+    if (!restUnlocked()) {
+      showToast('공부 5개를 하면 휴식 게임이 열려요');
+      return false;
+    }
+    restStopCurrent();
+    restGameKey = key;
+    if ($('rest-menu')) { $('rest-menu').hidden = true; }
+    if ($('rest-lock')) { $('rest-lock').hidden = true; }
+    if ($('rest-play')) { $('rest-play').hidden = false; }
+    setNodeText('rest-title', meta.emoji + ' ' + meta.name);
+    var stage = $('rest-stage');
+    if (stage) { stage.innerHTML = ''; }
+    if (key === 'chess') { chessStart(stage); }
+    else if (key === 'go') { goStart(stage); }
+    else if (key === 'house') { houseStart(stage); }
+    else if (key === 'memory') { memoryStart(stage); }
+    try { if (window.scrollTo) { window.scrollTo(0, 0); } } catch (e) {}
+    return true;
+  }
+
+  function restClose() {
+    restStopCurrent();
+    restGameKey = '';
+    var stage = $('rest-stage');
+    if (stage) { stage.innerHTML = ''; }
+    if ($('rest-play')) { $('rest-play').hidden = true; }
+    renderRest();
+    try { if (window.scrollTo) { window.scrollTo(0, 0); } } catch (e) {}
+  }
+
+  function restRestart() {
+    if (restGameKey) { restOpen(restGameKey); }
+  }
+
+  /* ============================================================
+     체스 (AI 대국 · 합법수 · 잡기 · 승격 · 체크/체크메이트)
+     ============================================================ */
+  var chessState = null;
+  var chessSel = -1;
+  var chessLegal = [];
+  var chessBusy = false;
+  var chessTimers = [];
+  /* ︎(텍스트 표시)를 붙여 안드로이드에서도 컬러 이모지 대신 글자 기물로 보이게 한다. */
+  var CHESS_GLYPH = { P: '♟︎', N: '♞︎', B: '♝︎', R: '♜︎', Q: '♛︎', K: '♚︎' };
+  var CHESS_VAL = { P: 100, N: 320, B: 330, R: 500, Q: 900, K: 20000 };
+
+  function chessClearTimers() {
+    var i;
+    for (i = 0; i < chessTimers.length; i++) {
+      try { window.clearTimeout(chessTimers[i]); } catch (e) {}
+    }
+    chessTimers = [];
+  }
+
+  function chessIdx(r, c) { return r * 8 + c; }
+  function chessInside(r, c) { return r >= 0 && r < 8 && c >= 0 && c < 8; }
+  function chessColor(p) { return p ? (p === p.toUpperCase() ? 'w' : 'b') : ''; }
+  function chessOther(col) { return col === 'w' ? 'b' : 'w'; }
+
+  function chessNewState() {
+    var b = [], back = ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'], c, i;
+    for (c = 0; c < 8; c++) {
+      b[c] = back[c];
+      b[8 + c] = 'p';
+      b[48 + c] = 'P';
+      b[56 + c] = back[c].toUpperCase();
+    }
+    for (i = 16; i < 48; i++) { b[i] = null; }
+    return { b: b, turn: 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '' };
+  }
+
+  function chessClone(st) {
+    var m = {}, k;
+    for (k in st.moved) { if (hasOwn(st.moved, k)) { m[k] = true; } }
+    return { b: st.b.slice(0), turn: st.turn, moved: m, last: st.last, lastTo: st.lastTo, over: false, result: '' };
+  }
+
+  function chessKingSquare(st, col) {
+    var i, p;
+    for (i = 0; i < 64; i++) {
+      p = st.b[i];
+      if (p && p.toUpperCase() === 'K' && chessColor(p) === col) { return i; }
+    }
+    return -1;
+  }
+
+  function chessAttacked(st, sq, by) {
+    var b = st.b, r = Math.floor(sq / 8), c = sq % 8, i, nr, nc, t, d, dirs;
+    var pr = by === 'w' ? r + 1 : r - 1;
+    for (i = -1; i <= 1; i += 2) {
+      nr = pr; nc = c + i;
+      if (chessInside(nr, nc)) {
+        t = b[chessIdx(nr, nc)];
+        if (t && chessColor(t) === by && t.toUpperCase() === 'P') { return true; }
+      }
+    }
+    var kn = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+    for (i = 0; i < 8; i++) {
+      nr = r + kn[i][0]; nc = c + kn[i][1];
+      if (!chessInside(nr, nc)) { continue; }
+      t = b[chessIdx(nr, nc)];
+      if (t && chessColor(t) === by && t.toUpperCase() === 'N') { return true; }
+    }
+    for (nr = r - 1; nr <= r + 1; nr++) {
+      for (nc = c - 1; nc <= c + 1; nc++) {
+        if (nr === r && nc === c) { continue; }
+        if (!chessInside(nr, nc)) { continue; }
+        t = b[chessIdx(nr, nc)];
+        if (t && chessColor(t) === by && t.toUpperCase() === 'K') { return true; }
+      }
+    }
+    dirs = [[-1, -1], [-1, 1], [1, -1], [1, 1], [-1, 0], [1, 0], [0, -1], [0, 1]];
+    for (d = 0; d < dirs.length; d++) {
+      nr = r + dirs[d][0]; nc = c + dirs[d][1];
+      while (chessInside(nr, nc)) {
+        t = b[chessIdx(nr, nc)];
+        if (t) {
+          if (chessColor(t) === by) {
+            var ty = t.toUpperCase();
+            var straight = (dirs[d][0] === 0 || dirs[d][1] === 0);
+            if (ty === 'Q' || (straight && ty === 'R') || (!straight && ty === 'B')) { return true; }
+          }
+          break;
+        }
+        nr += dirs[d][0]; nc += dirs[d][1];
+      }
+    }
+    return false;
+  }
+
+  function chessPseudoMoves(st, from) {
+    var b = st.b, p = b[from];
+    if (!p) { return []; }
+    var col = chessColor(p), r = Math.floor(from / 8), c = from % 8, out = [];
+    var i, nr, nc, t, dirs, type = p.toUpperCase();
+    var up = col === 'w' ? -1 : 1;
+
+    if (type === 'P') {
+      nr = r + up;
+      if (chessInside(nr, c) && !b[chessIdx(nr, c)]) {
+        out.push({ from: from, to: chessIdx(nr, c), promo: (nr === 0 || nr === 7) ? 'Q' : '' });
+        var startRow = col === 'w' ? 6 : 1;
+        if (r === startRow && !b[chessIdx(r + 2 * up, c)]) {
+          out.push({ from: from, to: chessIdx(r + 2 * up, c), promo: '' });
+        }
+      }
+      var capDirs = [[up, -1], [up, 1]];
+      for (i = 0; i < 2; i++) {
+        nr = r + capDirs[i][0]; nc = c + capDirs[i][1];
+        if (!chessInside(nr, nc)) { continue; }
+        t = b[chessIdx(nr, nc)];
+        if (t && chessColor(t) !== col) {
+          out.push({ from: from, to: chessIdx(nr, nc), promo: (nr === 0 || nr === 7) ? 'Q' : '' });
+        }
+      }
+    } else if (type === 'N') {
+      var kn = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]];
+      for (i = 0; i < 8; i++) {
+        nr = r + kn[i][0]; nc = c + kn[i][1];
+        if (!chessInside(nr, nc)) { continue; }
+        t = b[chessIdx(nr, nc)];
+        if (!t || chessColor(t) !== col) { out.push({ from: from, to: chessIdx(nr, nc) }); }
+      }
+    } else if (type === 'K') {
+      for (nr = r - 1; nr <= r + 1; nr++) {
+        for (nc = c - 1; nc <= c + 1; nc++) {
+          if (nr === r && nc === c) { continue; }
+          if (!chessInside(nr, nc)) { continue; }
+          t = b[chessIdx(nr, nc)];
+          if (!t || chessColor(t) !== col) { out.push({ from: from, to: chessIdx(nr, nc) }); }
+        }
+      }
+      var homeRow = col === 'w' ? 7 : 0;
+      if (r === homeRow && c === 4 && !st.moved[from]) {
+        var opp = chessOther(col);
+        var rookK = chessIdx(homeRow, 7);
+        if (b[rookK] && b[rookK].toUpperCase() === 'R' && chessColor(b[rookK]) === col && !st.moved[rookK]
+            && !b[chessIdx(homeRow, 5)] && !b[chessIdx(homeRow, 6)]
+            && !chessAttacked(st, from, opp)
+            && !chessAttacked(st, chessIdx(homeRow, 5), opp)
+            && !chessAttacked(st, chessIdx(homeRow, 6), opp)) {
+          out.push({ from: from, to: chessIdx(homeRow, 6), castle: 'K' });
+        }
+        var rookQ = chessIdx(homeRow, 0);
+        if (b[rookQ] && b[rookQ].toUpperCase() === 'R' && chessColor(b[rookQ]) === col && !st.moved[rookQ]
+            && !b[chessIdx(homeRow, 1)] && !b[chessIdx(homeRow, 2)] && !b[chessIdx(homeRow, 3)]
+            && !chessAttacked(st, from, opp)
+            && !chessAttacked(st, chessIdx(homeRow, 3), opp)
+            && !chessAttacked(st, chessIdx(homeRow, 2), opp)) {
+          out.push({ from: from, to: chessIdx(homeRow, 2), castle: 'Q' });
+        }
+      }
+    } else {
+      dirs = type === 'B' ? [[-1, -1], [-1, 1], [1, -1], [1, 1]]
+        : type === 'R' ? [[-1, 0], [1, 0], [0, -1], [0, 1]]
+        : [[-1, -1], [-1, 1], [1, -1], [1, 1], [-1, 0], [1, 0], [0, -1], [0, 1]];
+      for (i = 0; i < dirs.length; i++) {
+        nr = r + dirs[i][0]; nc = c + dirs[i][1];
+        while (chessInside(nr, nc)) {
+          t = b[chessIdx(nr, nc)];
+          if (t) {
+            if (chessColor(t) !== col) { out.push({ from: from, to: chessIdx(nr, nc) }); }
+            break;
+          }
+          out.push({ from: from, to: chessIdx(nr, nc) });
+          nr += dirs[i][0]; nc += dirs[i][1];
+        }
+      }
+    }
+    return out;
+  }
+
+  function chessApply(st, mv) {
+    var b = st.b, p = b[mv.from], row, rook;
+    b[mv.to] = mv.promo ? (chessColor(p) === 'w' ? mv.promo : mv.promo.toLowerCase()) : p;
+    b[mv.from] = null;
+    if (mv.castle === 'K') {
+      row = Math.floor(mv.to / 8);
+      rook = chessIdx(row, 7);
+      b[chessIdx(row, 5)] = b[rook];
+      b[rook] = null;
+      st.moved[chessIdx(row, 5)] = true;
+      st.moved[rook] = true;
+    } else if (mv.castle === 'Q') {
+      row = Math.floor(mv.to / 8);
+      rook = chessIdx(row, 0);
+      b[chessIdx(row, 3)] = b[rook];
+      b[rook] = null;
+      st.moved[chessIdx(row, 3)] = true;
+      st.moved[rook] = true;
+    }
+    st.moved[mv.from] = true;
+    st.moved[mv.to] = true;
+    st.last = mv.from;
+    st.lastTo = mv.to;
+    st.turn = chessOther(st.turn);
+    return st;
+  }
+
+  function chessLegalMoves(st, from) {
+    var pseudo = chessPseudoMoves(st, from), out = [], i, nst, k, col = chessColor(st.b[from]);
+    for (i = 0; i < pseudo.length; i++) {
+      nst = chessClone(st);
+      chessApply(nst, pseudo[i]);
+      k = chessKingSquare(nst, col);
+      if (k < 0 || !chessAttacked(nst, k, chessOther(col))) { out.push(pseudo[i]); }
+    }
+    return out;
+  }
+
+  function chessAllMoves(st) {
+    var out = [], i, p, mv, moves;
+    for (i = 0; i < 64; i++) {
+      p = st.b[i];
+      if (!p || chessColor(p) !== st.turn) { continue; }
+      moves = chessLegalMoves(st, i);
+      for (mv = 0; mv < moves.length; mv++) { out.push(moves[mv]); }
+    }
+    return out;
+  }
+
+  function chessEval(st) {
+    var sc = 0, i, p, col, v, r, c, t;
+    for (i = 0; i < 64; i++) {
+      p = st.b[i];
+      if (!p) { continue; }
+      col = chessColor(p);
+      t = p.toUpperCase();
+      v = CHESS_VAL[t];
+      r = Math.floor(i / 8);
+      c = i % 8;
+      if (t === 'P') { v += (col === 'w' ? (6 - r) : (r - 1)) * 8; }
+      if (t !== 'K') {
+        v += Math.round((3.5 - Math.abs(c - 3.5)) * 4 + (3.5 - Math.abs(r - 3.5)) * 3);
+      }
+      sc += col === 'w' ? v : -v;
+    }
+    return sc;
+  }
+
+  function chessOrderMoves(moves, st) {
+    moves.sort(function (a, b) {
+      var ca = st.b[a.to] ? CHESS_VAL[st.b[a.to].toUpperCase()] : 0;
+      var cb = st.b[b.to] ? CHESS_VAL[st.b[b.to].toUpperCase()] : 0;
+      return cb - ca;
+    });
+    return moves;
+  }
+
+  function chessNegamax(st, depth, alpha, beta) {
+    var moves = chessAllMoves(st), mover = st.turn, best = -9999999, i, sc, nst;
+    if (!moves.length) {
+      return chessAttacked(st, chessKingSquare(st, mover), chessOther(mover)) ? (-90000 - depth * 100) : 0;
+    }
+    if (depth <= 0) { return (mover === 'w' ? 1 : -1) * chessEval(st); }
+    chessOrderMoves(moves, st);
+    for (i = 0; i < moves.length; i++) {
+      nst = chessClone(st);
+      chessApply(nst, moves[i]);
+      sc = -chessNegamax(nst, depth - 1, -beta, -alpha);
+      if (sc > best) { best = sc; }
+      if (best > alpha) { alpha = best; }
+      if (alpha >= beta) { break; }
+    }
+    return best;
+  }
+
+  function chessAiPick(st) {
+    var moves = chessAllMoves(st), pick = null, best = -9999999, i, sc, nst;
+    if (!moves.length) { return null; }
+    chessOrderMoves(moves, st);
+    for (i = 0; i < moves.length; i++) {
+      nst = chessClone(st);
+      chessApply(nst, moves[i]);
+      sc = -chessNegamax(nst, 1, -9999999, 9999999) + Math.random() * 12;
+      if (sc > best) { best = sc; pick = moves[i]; }
+    }
+    return pick;
+  }
+
+  function chessStatusText() {
+    var st = chessState;
+    if (!st) { return ''; }
+    if (st.over) { return st.result; }
+    var t = st.turn === 'w' ? '내 차례 · 흰색' : 'AI 차례 · 검은색';
+    if (chessBusy) { t = '🤖 AI가 생각 중…'; }
+    var k = chessKingSquare(st, st.turn);
+    if (k >= 0 && chessAttacked(st, k, chessOther(st.turn))) { t = '체크! ' + t; }
+    return t;
+  }
+
+  function chessRender() {
+    var board = $('chess-board');
+    if (!board || !chessState) { return; }
+    var st = chessState, i, r, c, sq, p, sp, mv, j;
+    board.innerHTML = '';
+    for (i = 0; i < 64; i++) {
+      r = Math.floor(i / 8); c = i % 8;
+      sq = document.createElement('button');
+      sq.type = 'button';
+      sq.className = 'chess-sq' + (((r + c) % 2) ? ' dark' : '');
+      if (i === st.last || i === st.lastTo) { sq.className += ' last'; }
+      if (i === chessSel) { sq.className += ' sel'; }
+      for (j = 0; j < chessLegal.length; j++) {
+        if (chessLegal[j].to === i) { sq.className += st.b[i] ? ' move cap' : ' move'; break; }
+      }
+      sq.setAttribute('data-i', i);
+      sq.setAttribute('aria-label', '체스칸 ' + 'abcdefgh'.charAt(c) + (8 - r));
+      p = st.b[i];
+      if (p) {
+        sp = document.createElement('span');
+        sp.className = 'chess-piece ' + chessColor(p);
+        sp.textContent = CHESS_GLYPH[p.toUpperCase()];
+        sq.appendChild(sp);
+      }
+      board.appendChild(sq);
+    }
+    setNodeText('chess-status', chessStatusText());
+  }
+
+  function chessSelect(i) {
+    var st = chessState;
+    if (!st || st.over || chessBusy || st.turn !== 'w') { return false; }
+    var p = st.b[i];
+    if (!p || chessColor(p) !== 'w') { chessSel = -1; chessLegal = []; chessRender(); return false; }
+    chessSel = i;
+    chessLegal = chessLegalMoves(st, i);
+    chessRender();
+    return true;
+  }
+
+  function chessCheckEnd() {
+    var st = chessState;
+    if (!st) { return true; }
+    var moves = chessAllMoves(st);
+    if (moves.length) { return false; }
+    st.over = true;
+    var inCheck = chessAttacked(st, chessKingSquare(st, st.turn), chessOther(st.turn));
+    if (inCheck) {
+      if (st.turn === 'b') {
+        st.result = '체크메이트! 네가 이겼어 🎉';
+        restBestLoad().chess.win += 1;
+      } else {
+        st.result = '체크메이트… AI가 이겼어. 다시 도전!';
+      }
+    } else {
+      st.result = '무승부! 스테일메이트';
+    }
+    restBestLoad().chess.play += 1;
+    restBestSave();
+    return true;
+  }
+
+  function chessPlayerMove(from, to) {
+    var st = chessState, i, mv = null;
+    for (i = 0; i < chessLegal.length; i++) {
+      if (chessLegal[i].from === from && chessLegal[i].to === to) { mv = chessLegal[i]; break; }
+    }
+    if (!mv) { return false; }
+    var cap = st.b[to];
+    chessApply(st, mv);
+    chessSel = -1;
+    chessLegal = [];
+    if (mv.promo) { showToast('폰이 퀸으로 승격했어요! 👑'); }
+    else if (cap) { showToast(chessNameOf(cap) + '을(를) 잡았어요!'); }
+    chessRender();
+    if (chessCheckEnd()) { chessRender(); return true; }
+    chessBusy = true;
+    chessRender();
+    var t = window.setTimeout(function () { chessAiTurn(); }, 220);
+    chessTimers.push(t);
+    return true;
+  }
+
+  function chessNameOf(p) {
+    var t = p.toUpperCase();
+    return t === 'P' ? '폰' : t === 'N' ? '나이트' : t === 'B' ? '비숍' : t === 'R' ? '룩' : t === 'Q' ? '퀸' : '킹';
+  }
+
+  function chessAiTurn() {
+    var st = chessState;
+    if (!st || st.over || st.turn !== 'b') { chessBusy = false; return; }
+    var mv = chessAiPick(st);
+    if (!mv) { chessBusy = false; chessCheckEnd(); chessRender(); return; }
+    chessApply(st, mv);
+    chessBusy = false;
+    chessRender();
+    if (chessCheckEnd()) { chessRender(); }
+  }
+
+  function chessOnBoardClick(ev) {
+    var node = ev.target, i = -1;
+    while (node && node !== this) {
+      if (node.getAttribute && node.getAttribute('data-i') !== null) {
+        i = Number(node.getAttribute('data-i'));
+        break;
+      }
+      node = node.parentNode;
+    }
+    if (i < 0 || !chessState) { return; }
+    var st = chessState;
+    if (st.over || chessBusy || st.turn !== 'w') { return; }
+    if (chessSel >= 0 && chessLegal.length) {
+      var j, hit = false;
+      for (j = 0; j < chessLegal.length; j++) {
+        if (chessLegal[j].to === i) { hit = true; break; }
+      }
+      if (hit) { chessPlayerMove(chessSel, i); return; }
+    }
+    if (st.b[i] && chessColor(st.b[i]) === 'w') { chessSelect(i); return; }
+    chessSel = -1; chessLegal = []; chessRender();
+  }
+
+  function chessStart(stage) {
+    if (!stage) { return; }
+    chessClearTimers();
+    chessState = chessNewState();
+    chessSel = -1;
+    chessLegal = [];
+    chessBusy = false;
+    stage.innerHTML =
+      '<div class="chess-status" id="chess-status">내 차례 · 흰색</div>' +
+      '<div class="chess-board" id="chess-board" role="grid" aria-label="체스판"></div>' +
+      '<p class="rest-hint">♟️ 흰색이 나, 검은색이 AI예요. 기물을 누르고 갈 곳을 누르세요. 폰이 끝줄에 닿으면 퀸으로 승격해요.</p>';
+    var board = $('chess-board');
+    board.addEventListener('click', chessOnBoardClick);
+    chessRender();
+    restStopFn = function () { chessClearTimers(); };
+  }
+
+  /* ============================================================
+     바둑 (9×9 · 활로/따먹기 · 패스/계가 · AI 대국)
+     ============================================================ */
+  var goState = null;
+  var goBusy = false;
+  var goTimers = [];
+
+  function goClearTimers() {
+    var i;
+    for (i = 0; i < goTimers.length; i++) {
+      try { window.clearTimeout(goTimers[i]); } catch (e) {}
+    }
+    goTimers = [];
+  }
+
+  function goNeighbors(i) {
+    var r = Math.floor(i / 9), c = i % 9, out = [];
+    if (r > 0) { out.push(i - 9); }
+    if (r < 8) { out.push(i + 9); }
+    if (c > 0) { out.push(i - 1); }
+    if (c < 8) { out.push(i + 1); }
+    return out;
+  }
+
+  function goGroup(b, i) {
+    var color = b[i];
+    if (!color) { return { stones: [], libs: 0 }; }
+    var seen = {}, libSeen = {}, stack = [i], stones = [], libs = 0, s, nb, k, n;
+    while (stack.length) {
+      s = stack.pop();
+      if (seen[s]) { continue; }
+      seen[s] = 1;
+      stones.push(s);
+      nb = goNeighbors(s);
+      for (k = 0; k < nb.length; k++) {
+        n = nb[k];
+        if (!b[n]) {
+          if (!libSeen[n]) { libSeen[n] = 1; libs += 1; }
+        } else if (b[n] === color && !seen[n]) {
+          stack.push(n);
+        }
+      }
+    }
+    return { stones: stones, libs: libs };
+  }
+
+  function goTry(st, i, color) {
+    if (i < 0 || i >= 81 || st.b[i]) { return null; }
+    var b = st.b.slice(0), nb, k, grp, opp = color === 1 ? 2 : 1, captured = 0, s;
+    b[i] = color;
+    nb = goNeighbors(i);
+    for (k = 0; k < nb.length; k++) {
+      if (b[nb[k]] === opp) {
+        grp = goGroup(b, nb[k]);
+        if (grp.libs === 0) {
+          for (s = 0; s < grp.stones.length; s++) { b[grp.stones[s]] = 0; }
+          captured += grp.stones.length;
+        }
+      }
+    }
+    grp = goGroup(b, i);
+    if (grp.libs === 0) { return null; }
+    var key = b.join('');
+    var hist = st.posKeys || [];
+    if (hist.length >= 2 && key === hist[hist.length - 2]) { return null; }
+    return { b: b, captured: captured, key: key };
+  }
+
+  function goNewState() {
+    return { b: [], turn: 1, moves: 0, passes: 0, capB: 0, capW: 0, last: -1, over: false, result: '', ai: true, posKeys: [] };
+  }
+
+  function goScore(st) {
+    var b = st.b, i, seen = {}, terrB = 0, terrW = 0, stonesB = 0, stonesW = 0;
+    for (i = 0; i < 81; i++) {
+      if (b[i] === 1) { stonesB += 1; }
+      else if (b[i] === 2) { stonesW += 1; }
+    }
+    for (i = 0; i < 81; i++) {
+      if (b[i] || seen[i]) { continue; }
+      var stack = [i], region = [], border = {}, k, nb, n;
+      while (stack.length) {
+        var s = stack.pop();
+        if (seen[s]) { continue; }
+        seen[s] = 1;
+        region.push(s);
+        nb = goNeighbors(s);
+        for (k = 0; k < nb.length; k++) {
+          n = nb[k];
+          if (!b[n]) { if (!seen[n]) { stack.push(n); } }
+          else { border[b[n]] = true; }
+        }
+      }
+      if (border[1] && !border[2]) { terrB += region.length; }
+      else if (border[2] && !border[1]) { terrW += region.length; }
+    }
+    return {
+      black: stonesB + terrB,
+      white: stonesW + terrW + 6.5,
+      terrB: terrB,
+      terrW: terrW,
+      stonesB: stonesB,
+      stonesW: stonesW
+    };
+  }
+
+  function goAiPick(st) {
+    var color = st.turn, opp = color === 1 ? 2 : 1, cands = [], i, res, g, nb, k, n, own, oppN, score, dist;
+    for (i = 0; i < 81; i++) {
+      if (st.b[i]) { continue; }
+      res = goTry(st, i, color);
+      if (!res) { continue; }
+      score = res.captured * 14;
+      g = goGroup(res.b, i);
+      score += Math.min(g.libs, 4) * 1.6;
+      nb = goNeighbors(i);
+      own = 0; oppN = 0;
+      for (k = 0; k < nb.length; k++) {
+        n = nb[k];
+        if (st.b[n] === color) { own += 1; }
+        else if (st.b[n] === opp) { oppN += 1; }
+      }
+      if (oppN === 0 && own >= 3) { score -= 40; }
+      if (st.last >= 0) {
+        dist = Math.abs(Math.floor(i / 9) - Math.floor(st.last / 9)) + Math.abs((i % 9) - (st.last % 9));
+        if (dist <= 2) { score += 3.2 - dist * 0.8; }
+      }
+      score += (4 - Math.abs(Math.floor(i / 9) - 4)) * 0.15;
+      score += Math.random() * 2.6;
+      cands.push({ i: i, s: score });
+    }
+    if (!cands.length) { return -1; }
+    cands.sort(function (a, b) { return b.s - a.s; });
+    return cands[0].i;
+  }
+
+  function goStatusText() {
+    var st = goState;
+    if (!st) { return ''; }
+    if (st.over) { return st.result; }
+    if (goBusy) { return '🤖 AI가 두는 중…'; }
+    var t = st.turn === 1 ? '● 흑 차례 (나)' : '○ 백 차례' + (st.ai ? ' (AI)' : '');
+    return t + ' · 따낸 돌 흑 ' + st.capB + ' / 백 ' + st.capW;
+  }
+
+  function goRender() {
+    var board = $('go-grid');
+    if (!board || !goState) { return; }
+    var st = goState, i, pt, stone;
+    board.innerHTML = '';
+    for (i = 0; i < 81; i++) {
+      pt = document.createElement('button');
+      pt.type = 'button';
+      pt.className = 'go-pt';
+      pt.setAttribute('data-i', i);
+      pt.setAttribute('aria-label', '바둑 ' + (Math.floor(i / 9) + 1) + '줄 ' + (i % 9 + 1) + '칸');
+      if (i === st.last) { pt.className += ' last'; }
+      if (st.b[i]) {
+        stone = document.createElement('i');
+        stone.className = st.b[i] === 1 ? 'b' : 'w';
+        pt.appendChild(stone);
+      }
+      board.appendChild(pt);
+    }
+    var svg = $('go-lines');
+    if (svg) { svg.innerHTML = goGridSvg(); }
+    setNodeText('go-status', goStatusText());
+    setNodeText('go-mode', st.ai ? '🤖 AI와 두기' : '👥 번갈아 두기');
+    if ($('go-mode')) { $('go-mode').setAttribute('aria-pressed', st.ai ? 'true' : 'false'); }
+  }
+
+  function goGridSvg() {
+    var out = '', i, p;
+    for (i = 0; i < 9; i++) {
+      p = 5 + i * 10;
+      out += '<line x1="' + p + '" y1="5" x2="' + p + '" y2="85" />';
+      out += '<line x1="5" y1="' + p + '" x2="85" y2="' + p + '" />';
+    }
+    var stars = [[25, 25], [25, 65], [65, 25], [65, 65], [45, 45]];
+    for (i = 0; i < stars.length; i++) {
+      out += '<circle cx="' + stars[i][0] + '" cy="' + stars[i][1] + '" r="1.5" class="go-star" />';
+    }
+    return out;
+  }
+
+  function goPlay(i) {
+    var st = goState;
+    if (!st || st.over || goBusy) { return false; }
+    if (st.ai && st.turn !== 1) { return false; }
+    var res = goTry(st, i, st.turn);
+    if (!res) {
+      showToast(st.b[i] ? '이미 돌이 있어요' : '여기엔 둘 수 없어요 (활로 없음/패)');
+      return false;
+    }
+    var before = st.b.join('');
+    st.posKeys.push(before);
+    st.b = res.b;
+    st.last = i;
+    st.moves += 1;
+    st.passes = 0;
+    if (st.turn === 1) { st.capB += res.captured; } else { st.capW += res.captured; }
+    st.turn = st.turn === 1 ? 2 : 1;
+    if (res.captured) { showToast(res.captured + '개의 돌을 따냈어요!'); }
+    goRender();
+    if (st.ai && st.turn === 2 && !st.over) {
+      goBusy = true;
+      goRender();
+      var t = window.setTimeout(function () { goAiTurn(); }, 300);
+      goTimers.push(t);
+    }
+    return true;
+  }
+
+  function goAiTurn() {
+    var st = goState;
+    if (!st || st.over) { goBusy = false; return; }
+    var i = goAiPick(st);
+    goBusy = false;
+    if (i < 0) { goPass(true); return; }
+    var res = goTry(st, i, 2);
+    if (!res) { goPass(true); return; }
+    st.posKeys.push(st.b.join(''));
+    st.b = res.b;
+    st.last = i;
+    st.moves += 1;
+    st.passes = 0;
+    st.capW += res.captured;
+    st.turn = 1;
+    goRender();
+  }
+
+  function goPass(byAi) {
+    var st = goState;
+    if (!st || st.over || (goBusy && !byAi)) { return; }
+    st.passes += 1;
+    st.turn = st.turn === 1 ? 2 : 1;
+    st.last = -1;
+    goRender();
+    if (st.passes >= 2) { goFinish('두 번 연속 패스해서 계가했어요'); return; }
+    showToast('한 번 패스했어요');
+    if (st.ai && st.turn === 2 && !st.over) {
+      goBusy = true;
+      goRender();
+      var t = window.setTimeout(function () { goAiTurn(); }, 300);
+      goTimers.push(t);
+    }
+  }
+
+  function goFinish(reason) {
+    var st = goState;
+    if (!st || st.over) { return; }
+    var sc = goScore(st);
+    st.over = true;
+    var who = sc.black > sc.white ? '흑 승' : '백 승';
+    st.result = '계가 — 흑 ' + sc.black + '집 · 백 ' + Math.floor(sc.white) + '집 (덤 6.5집) → ' + who;
+    if (sc.black > sc.white) {
+      restBestLoad().go.win += 1;
+    }
+    restBestLoad().go.play += 1;
+    restBestSave();
+    goRender();
+    setNodeText('go-msg', reason + ' · ' + st.result);
+  }
+
+  function goToggleMode() {
+    var st = goState;
+    if (!st || st.over) { return; }
+    st.ai = !st.ai;
+    goRender();
+    showToast(st.ai ? 'AI와 둬요 (나는 흑)' : '흑·백 번갈아 둬요');
+    if (st.ai && st.turn === 2) {
+      goBusy = true;
+      goRender();
+      var t = window.setTimeout(function () { goAiTurn(); }, 300);
+      goTimers.push(t);
+    }
+  }
+
+  function goOnBoardClick(ev) {
+    var node = ev.target, i = -1;
+    while (node && node !== this) {
+      if (node.getAttribute && node.getAttribute('data-i') !== null) {
+        i = Number(node.getAttribute('data-i'));
+        break;
+      }
+      node = node.parentNode;
+    }
+    if (i >= 0) { goPlay(i); }
+  }
+
+  function goStart(stage) {
+    if (!stage) { return; }
+    goClearTimers();
+    goState = goNewState();
+    goBusy = false;
+    stage.innerHTML =
+      '<div class="go-status" id="go-status">● 흑 차례 (나)</div>' +
+      '<div class="go-board" id="go-board" role="grid" aria-label="바둑판">' +
+      '<svg class="go-svg" id="go-lines" viewBox="0 0 90 90" preserveAspectRatio="none" aria-hidden="true"></svg>' +
+      '<div class="go-grid" id="go-grid"></div>' +
+      '</div>' +
+      '<div class="rest-actions"><button class="btn-ghost" id="go-mode" type="button" aria-pressed="true">🤖 AI와 두기</button><button class="btn-ghost" id="go-pass" type="button">패스</button></div>' +
+      '<button class="btn-small rest-wide" id="go-score" type="button">계가하기</button>' +
+      '<p class="rest-hint" id="go-msg">나는 흑이에요. 돌을 눌러 두고, 상대 돌의 활로를 막아 따먹어요. 서로 패스하면 계가해요.</p>';
+    var board = $('go-board');
+    board.addEventListener('click', goOnBoardClick);
+    if ($('go-mode')) { $('go-mode').addEventListener('click', goToggleMode); }
+    if ($('go-pass')) { $('go-pass').addEventListener('click', function () { goPass(false); }); }
+    if ($('go-score')) {
+      $('go-score').addEventListener('click', function () {
+        var st = goState;
+        if (!st || st.over) { return; }
+        goFinish('계가하기를 눌렀어요');
+      });
+    }
+    restStopFn = function () { goClearTimers(); };
+    goRender();
+  }
+
+  /* ============================================================
+     집짓기 (타이밍 맞춰 층층이 쌓기 · 10층 지붕 완성)
+     ============================================================ */
+  var houseState = null;
+  var houseRaf = 0;
+  var houseLastTs = 0;
+  var houseStageEl = null;
+  var HOUSE_BLOCK = 24;
+  var HOUSE_TOP_LIMIT = 226;
+
+  function houseStopLoop() {
+    if (houseRaf) {
+      try { window.cancelAnimationFrame(houseRaf); } catch (e) {}
+      houseRaf = 0;
+    }
+  }
+
+  function houseRender() {
+    var tower = $('house-tower'), mov = $('house-move');
+    if (!tower || !houseState) { return; }
+    var s = houseState, i, bl, d;
+    tower.innerHTML = '';
+    for (i = 0; i < s.blocks.length; i++) {
+      bl = s.blocks[i];
+      d = document.createElement('div');
+      d.className = 'house-block' + (i % 2 ? ' alt' : '');
+      d.style.left = bl.x + '%';
+      d.style.width = bl.w + '%';
+      d.style.bottom = (i * HOUSE_BLOCK) + 'px';
+      tower.appendChild(d);
+    }
+    if (s.roof) {
+      d = document.createElement('div');
+      d.className = 'house-roof';
+      d.style.left = (s.blocks[s.blocks.length - 1].x - 4) + '%';
+      d.style.width = (s.blocks[s.blocks.length - 1].w + 8) + '%';
+      d.style.bottom = (s.blocks.length * HOUSE_BLOCK) + 'px';
+      tower.appendChild(d);
+    }
+    if (mov) {
+      mov.style.display = (s.over || s.roof) ? 'none' : 'block';
+      mov.style.left = s.x + '%';
+      mov.style.width = s.w + '%';
+      mov.style.bottom = ((s.blocks.length * HOUSE_BLOCK) + 4 + s.offset) + 'px';
+    }
+    tower.style.transform = 'translateY(' + s.offset + 'px)';
+    setNodeText('house-floor', s.floors + '층');
+    if ($('house-drop') && s.over) { $('house-drop').textContent = '다시 도전'; }
+  }
+
+  function houseTick(ts) {
+    if (!houseState || houseState.over) { houseRaf = 0; return; }
+    if (!houseLastTs) { houseLastTs = ts; }
+    var dt = Math.min(0.05, (ts - houseLastTs) / 1000);
+    houseLastTs = ts;
+    var s = houseState;
+    s.x += s.dir * s.speed * dt;
+    if (s.x <= 0) { s.x = 0; s.dir = 1; }
+    if (s.x + s.w >= 100) { s.x = 100 - s.w; s.dir = -1; }
+    var mov = $('house-move');
+    if (mov) {
+      mov.style.left = s.x + '%';
+      mov.style.bottom = ((s.blocks.length * HOUSE_BLOCK) + 4 + s.offset) + 'px';
+    }
+    houseRaf = window.requestAnimationFrame(houseTick);
+  }
+
+  function houseDrop() {
+    var s = houseState;
+    if (!s) { return; }
+    if (s.over) { houseStart(houseStageEl); return; }
+    var top = s.blocks[s.blocks.length - 1];
+    var left = Math.max(s.x, top.x);
+    var right = Math.min(s.x + s.w, top.x + top.w);
+    var overlap = right - left;
+    if (overlap < 2) {
+      houseEnd(false);
+      return;
+    }
+    var perfect = Math.abs(s.x - top.x) < 0.9 && Math.abs(s.w - top.w) < 0.9;
+    var w = perfect ? Math.min(70, top.w + 3) : overlap;
+    var x = perfect ? Math.max(0, top.x - 1.5) : left;
+    if (x + w > 100) { x = 100 - w; }
+    s.blocks.push({ x: x, w: w });
+    s.floors += 1;
+    if (perfect) {
+      s.perfect += 1;
+      showToast('완벽! 🎯');
+    }
+    s.w = w;
+    s.x = x;
+    s.speed = 26 + s.floors * 3.4;
+    s.offset = Math.max(0, s.blocks.length * HOUSE_BLOCK - HOUSE_TOP_LIMIT);
+    houseRender();
+    if (s.floors >= 10) { houseEnd(true); }
+  }
+
+  function houseEnd(win) {
+    var s = houseState;
+    if (!s || s.over) { return; }
+    s.over = true;
+    houseStopLoop();
+    var best = restBestLoad().house;
+    if (s.floors > best.floor) { best.floor = s.floors; }
+    var score = s.floors * 10 + s.perfect * 5;
+    if (score > best.score) { best.score = score; }
+    restBestSave();
+    if (win) {
+      s.roof = true;
+      houseRender();
+      setNodeText('house-msg', '10층 집 완성! 🏠 지붕까지 올렸어요 · 완벽 ' + s.perfect + '번 · 점수 ' + score);
+    } else {
+      setNodeText('house-msg', '아쉬워요! ' + s.floors + '층에서 무너졌어요 · 완벽 ' + s.perfect + '번 · 점수 ' + score);
+    }
+    if ($('house-drop')) { $('house-drop').textContent = '다시 도전'; }
+  }
+
+  function houseStart(stage) {
+    if (!stage) { return; }
+    houseStopLoop();
+    houseStageEl = stage;
+    houseState = {
+      blocks: [{ x: 15, w: 70 }], x: 15, w: 70, dir: 1, speed: 26,
+      over: false, floors: 0, perfect: 0, roof: false, offset: 0
+    };
+    houseLastTs = 0;
+    stage.innerHTML =
+      '<div class="house-stage" id="house-stage">' +
+      '<span class="house-sun" aria-hidden="true">☀️</span>' +
+      '<div class="house-tower" id="house-tower"></div>' +
+      '<div class="house-move" id="house-move"></div>' +
+      '<div class="house-ground" aria-hidden="true"></div>' +
+      '</div>' +
+      '<div class="house-bar"><b id="house-floor">0층</b><span id="house-msg">가운데를 맞춰 눌러 쌓아요 · 10층에 지붕!</span></div>' +
+      '<button class="btn-primary house-drop-btn" id="house-drop" type="button">쌓기</button>' +
+      '<p class="rest-hint">움직이는 블록이 아래층과 겹치게 눌러 쌓아요. 정확히 맞추면 완벽! 폭이 줄면 어려워져요.</p>';
+    if ($('house-stage')) { $('house-stage').addEventListener('click', houseDrop); }
+    if ($('house-drop')) { $('house-drop').addEventListener('click', houseDrop); }
+    houseRender();
+    if (window.requestAnimationFrame) { houseRaf = window.requestAnimationFrame(houseTick); }
+    restStopFn = function () { houseStopLoop(); };
+  }
+
+  /* ============================================================
+     짝맞추기 (기억력 카드 놀이 · 6쌍 12장)
+     ============================================================ */
+  var memState = null;
+  var memTick = 0;
+
+  function memoryStopLoop() {
+    if (memTick) {
+      try { window.clearInterval(memTick); } catch (e) {}
+      memTick = 0;
+    }
+    if (memState && memState.flipTimer) {
+      try { window.clearTimeout(memState.flipTimer); } catch (e) {}
+      memState.flipTimer = 0;
+    }
+  }
+
+  function memoryRender() {
+    var board = $('mem-board');
+    if (!board || !memState) { return; }
+    var s = memState, i, card, face, open, matched;
+    board.innerHTML = '';
+    for (i = 0; i < s.deck.length; i++) {
+      card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'mem-card';
+      card.setAttribute('data-i', i);
+      matched = !!s.matched[i];
+      open = s.open.indexOf(i) >= 0 || matched;
+      if (open) { card.className += ' open'; }
+      if (matched) { card.className += ' matched'; }
+      face = document.createElement('span');
+      face.className = 'mc-face';
+      face.textContent = open ? s.deck[i] : '?';
+      card.appendChild(face);
+      board.appendChild(card);
+    }
+    setNodeText('mem-moves', s.moves + '수');
+    setNodeText('mem-pairs', s.pairs + ' / 6쌍');
+  }
+
+  function memoryFlip(i) {
+    var s = memState;
+    if (!s || s.done || s.lock) { return; }
+    if (s.matched[i] || s.open.indexOf(i) >= 0) { return; }
+    s.open.push(i);
+    memoryRender();
+    if (s.open.length < 2) { return; }
+    s.moves += 1;
+    var a = s.open[0], b = s.open[1];
+    if (s.deck[a] === s.deck[b]) {
+      s.matched[a] = true;
+      s.matched[b] = true;
+      s.pairs += 1;
+      s.open = [];
+      memoryRender();
+      if (s.pairs >= 6) {
+        s.done = true;
+        var secs = Math.max(1, Math.round((Date.now() - s.startAt) / 1000));
+        var best = restBestLoad().memory;
+        if (!best.moves || s.moves < best.moves) { best.moves = s.moves; best.time = secs; }
+        restBestSave();
+        setNodeText('mem-hint', '🎉 12장 모두 맞췄어요! ' + s.moves + '수 · ' + secs + '초');
+      }
+    } else {
+      s.lock = true;
+      s.flipTimer = window.setTimeout(function () {
+        s.open = [];
+        s.lock = false;
+        s.flipTimer = 0;
+        memoryRender();
+      }, 720);
+    }
+  }
+
+  function memoryOnBoardClick(ev) {
+    var node = ev.target;
+    while (node && node !== this) {
+      if (node.getAttribute && node.getAttribute('data-i') !== null) {
+        memoryFlip(Number(node.getAttribute('data-i')));
+        return;
+      }
+      node = node.parentNode;
+    }
+  }
+
+  function memoryStart(stage) {
+    if (!stage) { return; }
+    memoryStopLoop();
+    var faces = ['🍎', '🐶', '🚀', '⚽', '🎵', '🌈'], deck = [], i;
+    for (i = 0; i < faces.length; i++) { deck.push(faces[i]); deck.push(faces[i]); }
+    deck = shuffleList(deck);
+    memState = { deck: deck, open: [], matched: {}, moves: 0, pairs: 0, lock: false, done: false, startAt: Date.now(), flipTimer: 0 };
+    stage.innerHTML =
+      '<div class="mem-head"><span class="chip">🃏 <b id="mem-moves">0수</b></span><span class="chip" id="mem-time">0초</span><span class="chip earn" id="mem-pairs">0 / 6쌍</span></div>' +
+      '<div class="mem-board" id="mem-board"></div>' +
+      '<p class="rest-hint" id="mem-hint">카드를 눌러 짝을 맞춰 보세요. 적은 수로 맞추면 최고 기록!</p>';
+    var board = $('mem-board');
+    board.addEventListener('click', memoryOnBoardClick);
+    memoryRender();
+    memTick = window.setInterval(function () {
+      if (!memState || memState.done) { return; }
+      var secs = Math.round((Date.now() - memState.startAt) / 1000);
+      setNodeText('mem-time', secs + '초');
+    }, 1000);
+    restStopFn = function () { memoryStopLoop(); };
+  }
+
   function boot() {
     db = loadDb();
     /* v1.9.7 첫 실행: 이 기기에 남아 있던 제작자 외 테스트 계정을 한 번만 정리한다. */
@@ -8272,6 +9648,30 @@
     if (typeof window !== 'undefined') {
       window.__maeilmaeil = {
         version: APP_VERSION,
+        rest: {
+          games: REST_GAMES,
+          unlocked: restUnlocked,
+          progress: restProgress,
+          open: restOpen,
+          close: restClose,
+          current: function () { return restGameKey; },
+          best: function () { return restBestLoad(); },
+          engine: {
+            chessNewState: chessNewState,
+            chessAllMoves: chessAllMoves,
+            chessLegalMoves: chessLegalMoves,
+            chessApply: chessApply,
+            chessAttacked: chessAttacked,
+            goNewState: goNewState,
+            goTry: goTry,
+            goScore: goScore,
+            goGroup: goGroup
+          },
+          chessState: function () { return chessState; },
+          goState: function () { return goState; },
+          houseState: function () { return houseState; },
+          memoryState: function () { return memState; }
+        },
         getState: function () { return state; },
         getDb: function () { return db; },
         account: function () { return currentUser; },
