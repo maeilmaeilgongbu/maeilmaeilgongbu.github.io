@@ -426,6 +426,23 @@
   .ai-list dt{margin:0;flex:none;width:64px;color:var(--muted);font-weight:800}
   .ai-list dd{margin:0;color:var(--ink);font-weight:600;line-height:1.45}
 
+  /* 📜 버전 기록 (v2.1.3) */
+  .ver-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .ver-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--soft-bg-2)}
+  .ver-item.is-now{background:var(--primary-soft);border-color:var(--primary-line)}
+  .ver-main{flex:1;min-width:0}
+  .ver-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ver-tag{font-size:13px;font-weight:900;color:var(--ink);letter-spacing:.01em}
+  .ver-chip{font-size:10px;font-weight:900;padding:2px 7px;border-radius:8px;background:var(--primary-dark);color:#fff;white-space:nowrap}
+  .ver-desc{margin:3px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);font-weight:600;word-break:keep-all}
+  .ver-go{flex:none;font-size:11.5px;font-weight:900;padding:8px 11px;border-radius:10px;border:1px solid var(--primary-line);background:var(--card);color:var(--primary-dark);text-decoration:none;white-space:nowrap}
+  .ver-go:active{transform:scale(.97)}
+  .ver-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--muted);font-weight:600;word-break:keep-all}
+  html[data-dark="1"] .ver-go{background:rgba(255,255,255,.06)}
+  .ver-banner{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--primary-soft);border-bottom:1px solid var(--primary-line);font-size:11.5px;font-weight:700;color:var(--primary-dark)}
+  .ver-banner p{margin:0;flex:1;min-width:0;word-break:keep-all;line-height:1.4}
+  .ver-banner a{flex:none;font-size:11.5px;font-weight:900;color:#fff;background:var(--primary-dark);padding:6px 10px;border-radius:9px;text-decoration:none;white-space:nowrap}
+
   /* 로그인 · 회원가입 */
   .auth{
     max-width:480px;margin:0 auto;
@@ -851,7 +868,7 @@
   #owner-boost-block,
   #owner-boost-block + .admin-sep{display:none !important}
 
-  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 잠금·체스판 수정, v2.1.2 체스 무승부) ===== */
+  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 잠금·체스판 수정, v2.1.3 체스 무승부 제거) ===== */
   /* 하단 메뉴 5개(출석 · 공부 · 휴식 게임 · 친구 · 프로필) */
   .tabbar-inner.five .tab{padding:6px 0 4px;gap:1px;font-size:10px;min-width:0}
   .tabbar-inner.five .tab svg{width:21px;height:21px}
@@ -908,11 +925,6 @@
   html[data-dark="1"] .chess-sq.dark{background:#3E3226}
   html[data-dark="1"] .chess-piece.w{color:#FFF7EA;text-shadow:0 0 1px #241708,0 1px 0 #241708,0 -1px 0 #241708,1px 0 0 #241708,-1px 0 0 #241708}
   html[data-dark="1"] .chess-piece.b{color:#171009;text-shadow:0 1px 1px rgba(255,255,255,.18)}
-  .chess-ctrl{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0}
-  .chess-draw{border:0;background:var(--primary-soft);color:var(--primary-dark);font-size:13px;font-weight:900;padding:10px 18px;border-radius:12px;cursor:pointer;min-height:40px;white-space:nowrap}
-  .chess-draw:active{transform:scale(.97)}
-  .chess-draw[disabled]{opacity:.45;cursor:default;transform:none}
-  html[data-dark="1"] .chess-draw{background:rgba(245,165,36,.18);color:#FFD79A}
 
   /* 바둑 */
   .go-status{font-size:12.5px;font-weight:900;color:var(--ink);margin:0 2px 9px;min-height:19px;line-height:1.4}
@@ -1596,7 +1608,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.1.2</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.1.3</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1608,10 +1620,31 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스(AI 대국)·9×9 바둑(AI/번갈아)·집짓기·짝맞추기를 즐겨요. 체스는 중간에 🤝 무승부를 누르거나 기물이 부족해지면 비길 수 있어요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
-          <div><dt>버전</dt><dd>2.1.2</dd></div>
+          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스(AI 대국)·9×9 바둑(AI/번갈아)·집짓기·짝맞추기를 즐겨요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
+          <div><dt>버전</dt><dd>2.1.3</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
+      </div>
+
+      <div class="card version-card" id="version-card">
+        <h2 class="card-title"><span aria-hidden="true">📜</span>버전 기록</h2>
+        <ul class="ver-list">
+          <li class="ver-item is-now" data-ver="2.1.3">
+            <div class="ver-main">
+              <div class="ver-top"><b class="ver-tag">v2.1.3</b><span class="ver-chip">지금 버전</span></div>
+              <p class="ver-desc">체스 무승부 제거 — 🤝 무승부 버튼과 기물 부족·3회 반복 자동 무승부를 없앤 버전이에요.</p>
+            </div>
+            <a class="ver-go" id="ver-go-213" href="./index.html">이 버전으로 이동</a>
+          </li>
+          <li class="ver-item" data-ver="2.1.2">
+            <div class="ver-main">
+              <div class="ver-top"><b class="ver-tag">v2.1.2</b></div>
+              <p class="ver-desc">무승부 없애기 전 기록 — 체스에 🤝 무승부 버튼과 기물 부족·3회 반복 무승부가 있던 버전이에요.</p>
+            </div>
+            <a class="ver-go" id="ver-go-212" href="./versions/v2.1.2.html">이 버전으로 이동</a>
+          </li>
+        </ul>
+        <p class="ver-note">v2.1.2는 무승부를 없애기 전 모습을 그대로 보관한 기록용 페이지예요. 그 버전 상단에 최신 v2.1.3으로 돌아오는 링크가 있어요.</p>
       </div>
     </section>
   </main>
@@ -1824,7 +1857,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '2.1.2';
+  var APP_VERSION = '2.1.3';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -8664,45 +8697,7 @@
       b[56 + c] = back[c].toUpperCase();
     }
     for (i = 16; i < 48; i++) { b[i] = null; }
-    var st = { b: b, turn: 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '', rep: {} };
-    st.rep[chessPosKey(st)] = 1;
-    return st;
-  }
-
-  /* 보드 + 차례를 문자열로 만들어 같은 국면이 몇 번 나왔는지 센다(3회 동형 반복). */
-  function chessPosKey(st) {
-    var i, out = '';
-    for (i = 0; i < 64; i++) { out += st.b[i] || '.'; }
-    return out + '|' + st.turn;
-  }
-
-  function chessNotePosition(st) {
-    var k = chessPosKey(st);
-    if (!st.rep) { st.rep = {}; }
-    st.rep[k] = (st.rep[k] || 0) + 1;
-    return st.rep[k];
-  }
-
-  /* 체크메이트가 불가능한 기물 구성: K vs K, K+비숍/나이트 vs K, K+B vs K+B(같은 색 칸) */
-  function chessInsufficientMaterial(st) {
-    var i, p, t, col, w = [], b = [];
-    for (i = 0; i < 64; i++) {
-      p = st.b[i];
-      if (!p) { continue; }
-      t = p.toUpperCase();
-      if (t === 'P' || t === 'R' || t === 'Q') { return false; }
-      if (t === 'N' || t === 'B') {
-        col = chessColor(p);
-        if (col === 'w') { w.push({ t: t, sq: i }); } else { b.push({ t: t, sq: i }); }
-      }
-    }
-    if (w.length + b.length === 0) { return true; }
-    if (w.length === 1 && b.length === 0) { return true; }
-    if (b.length === 1 && w.length === 0) { return true; }
-    if (w.length === 1 && b.length === 1 && w[0].t === 'B' && b[0].t === 'B') {
-      return (Math.floor(w[0].sq / 8) + w[0].sq % 8) % 2 === (Math.floor(b[0].sq / 8) + b[0].sq % 8) % 2;
-    }
-    return false;
+    return { b: b, turn: 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '' };
   }
 
   function chessEndGame(st, result, isWin) {
@@ -8714,28 +8709,6 @@
     restBestSave();
   }
 
-  /* 착수 뒤 자동 무승부(기물 부족·3회 반복)를 확인한다. */
-  function chessCheckDraw() {
-    var st = chessState;
-    if (!st || st.over) { return false; }
-    if (chessInsufficientMaterial(st)) { chessEndGame(st, '무승부! 기물 부족', false); return true; }
-    if (chessNotePosition(st) >= 3) { chessEndGame(st, '무승부! 3회 반복', false); return true; }
-    return false;
-  }
-
-  /* 🤝 무승부 버튼: 누르면 바로 합의 무승부로 대국을 끝낸다. */
-  function chessDeclareDraw() {
-    var st = chessState;
-    if (!st || st.over) { return false; }
-    chessClearTimers();
-    chessBusy = false;
-    chessSel = -1;
-    chessLegal = [];
-    chessEndGame(st, '무승부! 합의 무승부', false);
-    chessRender();
-    return true;
-  }
-
   /* 테스트·디버그용: 지정한 기물 배치로 대국을 시작한다(map = {칸번호: 기물}). */
   function chessSetupPosition(map, turn) {
     var b = [], i, k;
@@ -8744,8 +8717,7 @@
       for (k in map) { if (hasOwn(map, k)) { b[Number(k)] = map[k] || null; } }
     }
     chessClearTimers();
-    chessState = { b: b, turn: turn === 'b' ? 'b' : 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '', rep: {} };
-    chessState.rep[chessPosKey(chessState)] = 1;
+    chessState = { b: b, turn: turn === 'b' ? 'b' : 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '' };
     chessSel = -1;
     chessLegal = [];
     chessBusy = false;
@@ -9040,11 +9012,6 @@
       board.appendChild(sq);
     }
     setNodeText('chess-status', chessStatusText());
-    var dbtn = $('chess-draw');
-    if (dbtn) {
-      dbtn.disabled = !!st.over;
-      dbtn.setAttribute('aria-disabled', st.over ? 'true' : 'false');
-    }
   }
 
   function chessSelect(i) {
@@ -9090,7 +9057,6 @@
     else if (cap) { showToast(chessNameOf(cap) + '을(를) 잡았어요!'); }
     chessRender();
     if (chessCheckEnd()) { chessRender(); return true; }
-    if (chessCheckDraw()) { chessRender(); return true; }
     chessBusy = true;
     chessRender();
     var t = window.setTimeout(function () { chessAiTurn(); }, 220);
@@ -9111,7 +9077,7 @@
     chessApply(st, mv);
     chessBusy = false;
     chessRender();
-    if (chessCheckEnd() || chessCheckDraw()) { chessRender(); }
+    if (chessCheckEnd()) { chessRender(); }
   }
 
   function chessOnBoardClick(ev) {
@@ -9147,11 +9113,9 @@
     stage.innerHTML =
       '<div class="chess-status" id="chess-status">내 차례 · 흰색</div>' +
       '<div class="chess-board" id="chess-board" role="grid" aria-label="체스판"></div>' +
-      '<div class="chess-ctrl"><button class="chess-draw" id="chess-draw" type="button" aria-label="무승부 선언">🤝 무승부</button></div>' +
-      '<p class="rest-hint">♟️ 흰색이 나, 검은색이 AI예요. 기물을 누르고 갈 곳을 누르세요. 폰이 끝줄에 닿으면 퀸으로 승격해요. 중간에 🤝 무승부를 누르면 비길 수 있어요.</p>';
+      '<p class="rest-hint">♟️ 흰색이 나, 검은색이 AI예요. 기물을 누르고 갈 곳을 누르세요. 폰이 끝줄에 닿으면 퀸으로 승격해요.</p>';
     var board = $('chess-board');
     board.addEventListener('click', chessOnBoardClick);
-    $('chess-draw').addEventListener('click', chessDeclareDraw);
     chessRender();
     restStopFn = function () { chessClearTimers(); };
   }
@@ -9788,10 +9752,7 @@
             goGroup: goGroup
           },
           chessState: function () { return chessState; },
-          chessDraw: chessDeclareDraw,
-          chessCheckDraw: chessCheckDraw,
           chessEndGame: chessEndGame,
-          chessInsufficientMaterial: chessInsufficientMaterial,
           chessSetupPosition: chessSetupPosition,
           goState: function () { return goState; },
           houseState: function () { return houseState; },
