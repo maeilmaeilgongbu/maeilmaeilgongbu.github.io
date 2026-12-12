@@ -314,6 +314,22 @@
   .acct-act{font-size:11px;font-weight:900;padding:5px 9px;border-radius:9px;background:var(--primary-soft);color:var(--primary-dark);white-space:nowrap;flex:none}
   .acct-row[disabled] .acct-act{background:var(--soft-bg);color:#9A9FB0}
 
+  /* 친구 요청 · 수락 (v2.2.1) */
+  .freq-card{padding:14px}
+  .freq-card[hidden]{display:none}
+  .freq-card .card-head{margin-bottom:9px}
+  .freq-list{display:flex;flex-direction:column;gap:8px}
+  .freq-row{display:flex;align-items:center;gap:10px;background:var(--soft-bg-2);border-radius:14px;padding:9px 11px}
+  .freq-av{width:38px;height:38px;border-radius:12px;background:var(--avatar-bg);display:grid;place-items:center;font-size:19px;flex:none}
+  .freq-main{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+  .freq-name{font-size:13.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .freq-sub{font-size:10.5px;font-weight:800;color:var(--primary-dark)}
+  .freq-id{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .freq-acts{display:flex;gap:5px;flex:none}
+  .freq-acts .btn-small,.freq-acts .btn-ghost{padding:7px 10px;font-size:11.5px;min-height:34px}
+  .tab-badge{position:absolute;top:1px;left:50%;margin-left:6px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--primary);color:#fff;font-size:9.5px;font-weight:900;line-height:15px;text-align:center;box-shadow:0 2px 6px var(--primary-shadow)}
+  .tab-badge[hidden]{display:none !important}
+
   /* 프로필 탭 */
   .profile-card{text-align:center;padding-top:22px}
   .avatar-big{
@@ -924,6 +940,8 @@
   .shop-note[hidden]{display:none}
   .title-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:900;letter-spacing:-.01em;padding:2px 7px;border-radius:999px;background:var(--primary-soft);color:var(--primary-dark);white-space:nowrap;vertical-align:middle}
   .title-badge.small{font-size:9.5px;padding:1px 6px}
+  /* v2.2.1: 프로필 이름 옆 역할 표시(수정자) */
+  .role-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:900;letter-spacing:-.01em;padding:2px 7px;border-radius:999px;background:var(--mint-soft);color:var(--mint-ink);white-space:nowrap;vertical-align:middle}
   .cal-cell.shielded{background:var(--mint-soft);color:var(--mint-ink);box-shadow:inset 0 0 0 1.5px var(--mint-line);font-weight:800}
   .cal-cell .cal-shield{position:absolute;top:-2px;right:-2px;font-size:10px;line-height:1}
 
@@ -1297,6 +1315,24 @@
         <button class="btn-small" id="btn-add-friend" type="button">＋ 친구 추가</button>
       </div>
 
+      <!-- 친구 요청 (v2.2.1): 받은 요청은 수락/거절, 보낸 요청은 수락 대기·취소 -->
+      <div id="freq-zone">
+        <div class="card freq-card" id="freq-received-card" hidden>
+          <div class="card-head">
+            <h2 class="card-title"><span aria-hidden="true">📨</span>받은 친구 요청</h2>
+            <span class="creator-chip on" id="freq-in-count">0</span>
+          </div>
+          <div class="freq-list" id="freq-received-list"></div>
+        </div>
+        <div class="card freq-card" id="freq-sent-card" hidden>
+          <div class="card-head">
+            <h2 class="card-title"><span aria-hidden="true">📮</span>보낸 친구 요청</h2>
+            <span class="creator-chip" id="freq-out-count">0</span>
+          </div>
+          <div class="freq-list" id="freq-sent-list"></div>
+        </div>
+      </div>
+
       <div class="segmented" role="tablist" aria-label="친구 보기 방식">
         <button class="seg active" id="seg-list" type="button" role="tab" aria-selected="true">친구 목록</button>
         <button class="seg" id="seg-rank" type="button" role="tab" aria-selected="false">연속 순위</button>
@@ -1380,7 +1416,7 @@
         <p class="admin-note">백업 JSON에는 계정 비밀번호도 함께 들어가요. 다른 사람에게 보내지 말고 본인 기기로 옮길 때만 써 주세요.</p>
       </div>
 
-      <!-- 관리(관리자 계정 전용): cnrqhr2881@gmail.com / geonho 계정에서만 보인다 -->
+      <!-- 관리(제작자·수정자 전용): 제작자 geonho(cnrqhr2881@gmail.com)와 수정자 pickle-jjang 계정에서 보인다 -->
       <div class="card admin-card" id="admin-card" hidden>
         <div class="card-head">
           <h2 class="card-title"><span aria-hidden="true">🔐</span>관리</h2>
@@ -1474,7 +1510,7 @@
           </div>
 
           <div class="admin-sep"></div>
-          <div class="admin-block">
+          <div class="admin-block" id="admin-purge-block">
             <div class="admin-row">
               <span class="admin-label">제작자 외 계정 한 번에 정리</span>
               <span class="creator-chip" id="admin-purge-chip">0개</span>
@@ -1688,21 +1724,21 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.2.0</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.2.1</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
           <div><dt>공용 서버</dt><dd id="cloud-status" data-cloud="idle">확인 중</dd></div>
           <div><dt>앱 설정</dt><dd>내 계정 관리에서 앱 이름·테마·탭 구성·보상 규칙을 바꿀 수 있어요 (앱 전체 적용)</dd></div>
           <div><dt>퀴즈</dt><dd>수학·9개 외국어·음악, 과목마다 3단계 · 5문제 세트 · 정답 포인트와 통과 보상</dd></div>
-          <div><dt>친구</dt><dd>공용 서버에 가입된 계정을 아이디·이름·이메일·전화번호로 찾아 친구로 추가하고, 그 계정의 실제 포인트·연속 출석을 함께 봐요</dd></div>
+          <div><dt>친구</dt><dd>공용 서버에 가입된 계정을 아이디·이름·이메일·전화번호로 찾아 친구 요청을 보내요. 상대가 수락하면 서로 친구가 되고, 그 계정의 실제 포인트·연속 출석을 함께 봐요</dd></div>
           <div><dt>친구 대화</dt><dd>친구 카드의 💬 대화를 누르면 그 친구와 1:1 대화를 나눠요. 보낸 메시지는 공용 서버에 저장돼 다른 기기에서도 이어지고, 대화방이 열려 있는 동안 2.5초마다 새 메시지를 확인해요</dd></div>
           <div><dt>상점</dt><dd>포인트로 특별 아바타·칭호·테마를 사서 장착하고, 출석 보호권으로 하루 결석을 막을 수 있어요</dd></div>
-          <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
+          <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 제작자(geonho)는 모든 관리 도구를, 수정자(pickle-jjang)는 다른 계정 조정·정지·정지 해제와 탭 설정을 쓸 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
           <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스(AI 대국)·9×9 바둑(AI/번갈아)·집짓기·짝맞추기를 즐겨요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
-          <div><dt>버전</dt><dd>2.2.0</dd></div>
+          <div><dt>버전</dt><dd>2.2.1</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1710,12 +1746,19 @@
       <div class="card version-card" id="version-card">
         <h2 class="card-title"><span aria-hidden="true">📜</span>버전 기록</h2>
         <ul class="ver-list">
-          <li class="ver-item is-now" data-ver="2.2.0">
+          <li class="ver-item is-now" data-ver="2.2.1">
             <div class="ver-main">
-              <div class="ver-top"><b class="ver-tag">v2.2.0</b><span class="ver-chip">지금 버전</span></div>
+              <div class="ver-top"><b class="ver-tag">v2.2.1</b><span class="ver-chip">지금 버전</span></div>
+              <p class="ver-desc">피클(pickle-jjang) 수정자 권한 · 친구 요청 수락제 — 피클 계정에 관리(수정자) 권한을 열고, 친구는 서로 수락해야 맺어지는 버전이에요.</p>
+            </div>
+            <a class="ver-go" id="ver-go-221" href="./index.html">이 버전으로 이동</a>
+          </li>
+          <li class="ver-item" data-ver="2.2.0">
+            <div class="ver-main">
+              <div class="ver-top"><b class="ver-tag">v2.2.0</b></div>
               <p class="ver-desc">친구랑 대화 — 친구 카드의 💬 대화로 1:1 채팅을 하고, 보낸 메시지가 공용 서버에 저장돼 다른 기기와도 이어지는 버전이에요.</p>
             </div>
-            <a class="ver-go" id="ver-go-220" href="./index.html">이 버전으로 이동</a>
+            <a class="ver-go" id="ver-go-220" href="./versions/v2.2.0.html">이 버전으로 이동</a>
           </li>
           <li class="ver-item" data-ver="2.1.3">
             <div class="ver-main">
@@ -1732,7 +1775,7 @@
             <a class="ver-go" id="ver-go-212" href="./versions/v2.1.2.html">이 버전으로 이동</a>
           </li>
         </ul>
-        <p class="ver-note">v2.1.3과 v2.1.2는 지난 모습을 그대로 보관한 기록용 페이지예요. 두 페이지 맨 위에 최신 v2.2.0으로 돌아오는 링크가 있어요.</p>
+        <p class="ver-note">v2.2.0·v2.1.3·v2.1.2는 지난 모습을 그대로 보관한 기록용 페이지예요. 세 페이지 맨 위에 최신 v2.2.1으로 돌아오는 링크가 있어요.</p>
       </div>
     </section>
   </main>
@@ -1771,6 +1814,7 @@
         <span id="tab-games-label">휴식 게임</span>
       </button>
       <button class="tab" id="tab-friends" type="button" role="tab" aria-selected="false" aria-controls="screen-friends">
+        <span class="tab-badge" id="tab-friends-badge" hidden>0</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.2" r="3.4"/><path d="M2.8 20c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><circle cx="17.2" cy="9.4" r="2.6"/><path d="M16.4 14.6c2.9.2 4.8 2.2 4.8 5.4"/></svg>
         <span id="tab-friends-label">친구</span>
       </button>
@@ -1803,13 +1847,14 @@
 <div class="backdrop" id="sheet-friend" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-friend-title">
     <div class="sheet-head">
-      <b id="sheet-friend-title">친구 추가</b>
+      <b id="sheet-friend-title">친구 요청 보내기</b>
       <button class="sheet-close" id="sheet-friend-close" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="field">
       <label for="friend-search">아이디 · 이름 · 이메일 · 전화번호로 찾기</label>
       <input type="text" id="friend-search" maxlength="40" autocomplete="off" autocapitalize="none" placeholder="예: buddy / 민수 / 010-2222-3333">
     </div>
+    <p class="list-note" id="friend-req-note">요청을 보내면 상대가 수락했을 때 친구가 돼요. 받은 요청은 친구 탭 위쪽 ‘받은 친구 요청’에서 수락하거나 거절할 수 있어요.</p>
     <div class="acct-list" id="friend-search-results" role="list"></div>
   </div>
 </div>
@@ -1964,7 +2009,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '2.2.0';
+  var APP_VERSION = '2.2.1';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -2014,6 +2059,12 @@
   var DEFAULT_PHONE = '010-3918-5091';
   var DEFAULT_PHONE_KEY = '01039185091';
   var OWNER_IDS = [OWNER_ACCOUNT, DEFAULT_USER_ID];
+  /* v2.2.1: 피클(pickle-jjang)은 제작자와 같은 관리 도구를 쓰는 '수정자' 계정이다.
+     관리 카드(다른 계정 조정·정지/해제·이메일·비밀번호·탭 설정)만 함께 열리고,
+     무한(∞)·1948년 출석·배지 전체 달성·휴식 게임 자동 열림 같은 제작자 전용 설정은 주지 않는다.
+     포인트·출석·배지·게임 잠금은 일반 계정과 똑같이 0부터 쌓는다. */
+  var EDITOR_ACCOUNT = 'pickle-jjang';
+  var EDITOR_ROLE_LABEL = '수정자';
   var MIN_PW_LEN = 4;
   var MAX_PW_LEN = 20;
   var MAX_USER_ID_LEN = 40;
@@ -2637,7 +2688,7 @@
 
   /* 화면을 보는 사람이 내 계정이면 현재 설정을 채우고, 아니면 비운다 */
   function refreshCfgUI() {
-    if (isOwnerAccount()) { renderAppConfigUI(); } else { clearAppConfigInputs(); }
+    if (isAdminAccount()) { renderAppConfigUI(); } else { clearAppConfigInputs(); }
   }
 
   function saveAppConfig() {
@@ -2649,7 +2700,7 @@
   }
 
   function onCfgIdentityApply() {
-    if (!requireOwner()) { refreshCfgUI(); return; }
+    if (!requireAdmin()) { refreshCfgUI(); return; }
     var name = trimText($('cfg-app-name') ? $('cfg-app-name').value : '').slice(0, APP_NAME_MAX);
     if (!name) {
       showToast('앱 이름을 입력해 주세요');
@@ -2666,7 +2717,7 @@
   }
 
   function onThemePick(key) {
-    if (!requireOwner()) { refreshCfgUI(); return; }
+    if (!requireAdmin()) { refreshCfgUI(); return; }
     if (!isValidTheme(key)) { return; }
     appCfg().theme = key;
     saveAppConfig();
@@ -2675,7 +2726,7 @@
   }
 
   function onDarkToggle() {
-    if (!requireOwner()) { refreshCfgUI(); return; }
+    if (!requireAdmin()) { refreshCfgUI(); return; }
     var on = !!($('cfg-dark') && $('cfg-dark').checked);
     appCfg().dark = on;
     saveAppConfig();
@@ -2684,7 +2735,7 @@
   }
 
   function onCfgTabsApply() {
-    if (!requireOwner()) { refreshCfgUI(); return; }
+    if (!requireAdmin()) { refreshCfgUI(); return; }
     var c = appCfg();
     var ids = { checkin: 'cfg-tab-checkin-label', study: 'cfg-tab-study-label', games: 'cfg-tab-games-label', friends: 'cfg-tab-friends-label' };
     var k, raw;
@@ -2702,7 +2753,7 @@
   }
 
   function onCfgRewardsApply() {
-    if (!requireOwner()) { refreshCfgUI(); return; }
+    if (!requireAdmin()) { refreshCfgUI(); return; }
     var spec = [
       { key: 'checkin', id: 'cfg-pts-checkin', label: '출석 체크 보상' },
       { key: 'perMinute', id: 'cfg-pts-minute', label: '타이머 1분당 보상' },
@@ -2743,11 +2794,11 @@
   }
 
   function onCfgReset() {
-    if (!requireOwner()) { refreshCfgUI(); return; }
+    if (!requireAdmin()) { refreshCfgUI(); return; }
     askConfirm('앱 설정을 기본값으로 복구할까요?',
       '앱 이름·상단 문구·공지·테마·탭 구성·보상 포인트가 처음 상태로 돌아가요. 출석·포인트·친구·공부 기록은 그대로 남고, 되돌릴 수는 없어요.',
       function () {
-        if (!requireOwner()) { return; }
+        if (!requireAdmin()) { return; }
         db.appConfig = defaultAppConfig();
         saveAppConfig();
         refreshCfgUI();
@@ -3672,6 +3723,8 @@
     }
     /* v2.2.0: 친구 대화는 계정과 따로, 이 기기에만 쌓아 두는 대화 캐시로 읽는다. */
     out.chats = normalizeChats(raw && typeof raw === 'object' ? raw.chats : null);
+    /* v2.2.1: 친구 요청·수락 상태도 이 기기에 함께 둔다(백업에도 들어간다). */
+    out.freqs = normalizeFreqs(raw && typeof raw === 'object' ? raw.freqs : null);
     return out;
   }
 
@@ -3952,7 +4005,7 @@
   function cloudApplyRows(rows) {
     if (!(rows instanceof Array) || !db) { return false; }
     var changed = false, seen = {}, i, k, row, id, cloudAt, local, localAt, incoming, mergedRec, gone = [];
-    var chatDirty = false;
+    var chatDirty = false, freqDirty = false, freqSeen = {}, freqGone = [];
     var ownerNameFixed = false, localName;
     db.syncAt = (db.syncAt && typeof db.syncAt === 'object') ? db.syncAt : {};
     db.pushedAt = (db.pushedAt && typeof db.pushedAt === 'object') ? db.pushedAt : {};
@@ -3964,6 +4017,15 @@
       /* v2.2.0: 친구 대화방 row 는 계정이 아니다. 내가 들어 있는 방만 대화 목록에 합치고 계정 데이터로는 읽지 않는다. */
       if (isChatRowId(id)) {
         if (chatInRoom(id, currentUser) && chatMergeInto(id, (row.data && row.data.msgs) || [])) { chatDirty = true; }
+        continue;
+      }
+      /* v2.2.1: 친구 요청 row(__freq__:...)도 계정이 아니다. 나와 관계된 요청만 이 기기에 담는다. */
+      if (isFreqRowId(id)) {
+        var freqRec = normalizeFreqRecord(id, row.data);
+        if (freqRec && currentUser && (freqRec.from === currentUser || freqRec.to === currentUser)) {
+          freqSeen[freqRec.id] = true;
+          if (freqMergeInto(id, row.data)) { freqDirty = true; }
+        }
         continue;
       }
       if (cloudState.queue[id]) { continue; }   /* 아직 못 올린 이 기기 변경은 덮지 않는다 */
@@ -4038,7 +4100,21 @@
     if (!seen[CLOUD_CONFIG_ID] && !cloudState.queue[CLOUD_CONFIG_ID]) { cloudQueue(CLOUD_CONFIG_ID, 'push'); }
     for (i = 0; i < gone.length; i++) { delete db.users[gone[i]]; changed = true; }
     if (gone.length) { pruneFriends(); }
+    /* 서버에서 사라진 친구 요청(거절·취소)은 이 기기 목록에서도 지운다.
+       아직 올리지 못한 이 기기 요청(localOnly)은 남겨 둔다. */
+    var fstore = freqStore(), fk, frec2;
+    for (fk in fstore) {
+      if (!hasOwn(fstore, fk)) { continue; }
+      frec2 = fstore[fk];
+      if (!frec2 || (frec2.from !== currentUser && frec2.to !== currentUser)) { continue; }
+      if (freqSeen[fk] || frec2.localOnly === true) { continue; }
+      freqGone.push(fk);
+    }
+    for (i = 0; i < freqGone.length; i++) { delete fstore[freqGone[i]]; freqDirty = true; }
+    /* 수락된 요청이 있으면 양쪽 친구 목록을 맞춘다. */
+    if (currentUser && freqSyncAccepted()) { changed = true; }
     if (chatDirty) { changed = true; }
+    if (freqDirty) { changed = true; }
     return changed;
   }
 
@@ -4260,6 +4336,17 @@
   /* 관리자(owner) 계정인지 확인한다. 저장 키는 geonho 하나이고, cnrqhr2881@gmail.com 은 같은 계정의 연동 이메일이다. */
   function isOwnerId(id) {
     return resolveAccountId(id) === OWNER_ACCOUNT;
+  }
+
+  /* v2.2.1: 수정자(editor) 계정인지 확인한다. 피클(pickle-jjang) 계정 하나다. */
+  function isEditorId(id) {
+    return resolveAccountId(id) === EDITOR_ACCOUNT;
+  }
+
+  /* 관리 도구(관리 카드)를 쓸 수 있는 계정: 제작자(geonho) + 수정자(pickle-jjang).
+     무한(∞)·1948년 출석·배지 전체 달성 같은 제작자 전용 설정은 이 함수가 아니라 isOwnerId 로 가른다. */
+  function isPrivilegedId(id) {
+    return isOwnerId(id) || isEditorId(id);
   }
 
   function ownerExists() {
@@ -5285,12 +5372,13 @@
   function renderFriends() {
     var host = $('friend-list');
     if (!host) { return; }
+    renderFreqUI();
     clear(host);
     var list = liveFriends(), i;
     if (!list.length) {
       var empty = el('div', 'empty');
       empty.appendChild(el('span', 'e-emoji', '🐣'));
-      empty.appendChild(el('span', null, '아직 친구가 없어요. 오른쪽 위 ‘＋ 친구 추가’로 공용 서버에 가입된 계정을 찾아보세요.'));
+      empty.appendChild(el('span', null, '아직 친구가 없어요. 오른쪽 위 ‘＋ 친구 추가’로 계정을 찾아 요청을 보내 보세요. 상대가 수락하면 친구가 돼요.'));
       host.appendChild(empty);
       return;
     }
@@ -5817,6 +5905,8 @@
       if (document.hidden || chatState.room) { return; }
       if (activeTabName() !== 'friends') { return; }
       chatRefreshPreviews(false);
+      /* v2.2.1: 친구 탭을 보고 있는 동안 받은/보낸 친구 요청도 다시 맞춘다. */
+      cloudRefreshSoon();
     }, CHAT_PREVIEW_GAP_MS);
   }
 
@@ -5873,6 +5963,351 @@
     }
   }
 
+
+  /* ---------------- 친구 요청 · 수락 (v2.2.1) ----------------
+     요청 하나가 공용 서버(maeil_users)의 row 하나다. id 는 '__freq__:보낸아이디:받는아이디'.
+     data = { kind:'freq', from, to, status:'pending'|'accepted', updatedAt }.
+     계정 아이디에는 ':' 를 쓸 수 없으므로 이 row 는 validUserId 에 걸리지 않고, 친구 목록·친구 추가 검색·
+     순위·계정 목록 어디에도 계정으로 섞이지 않는다(__chat__ 과 같은 방식).
+     상대가 수락하면 status 가 'accepted' 로 바뀌고, 보낸 사람은 다음 동기화에서 그것을 보고 친구가 된다. */
+  var FREQ_PREFIX = '__freq__:';
+  var FREQ_KEEP = 200;
+
+  function isFreqRowId(id) {
+    return typeof id === 'string' && id.indexOf(FREQ_PREFIX) === 0;
+  }
+
+  function freqRowId(from, to) {
+    var a = normalizeUserId(from), b = normalizeUserId(to);
+    if (!a || !b || a === b) { return ''; }
+    if (!validUserId(a) || !validUserId(b)) { return ''; }
+    return FREQ_PREFIX + a + ':' + b;
+  }
+
+  function freqPair(rowId) {
+    if (!isFreqRowId(rowId)) { return null; }
+    var body = rowId.slice(FREQ_PREFIX.length).split(':');
+    if (body.length !== 2 || body[0] === body[1]) { return null; }
+    if (!validUserId(body[0]) || !validUserId(body[1])) { return null; }
+    return { from: body[0], to: body[1] };
+  }
+
+  /* 서버 row(data)나 이 기기 저장값을 { id, from, to, status, updatedAt } 로 맞춘다. */
+  function normalizeFreqRecord(rowId, data) {
+    var pair = freqPair(rowId);
+    if (!pair) { return null; }
+    var from = pair.from, to = pair.to, status = 'pending', updatedAt = 0;
+    if (data && typeof data === 'object') {
+      if (validUserId(data.from)) { from = normalizeUserId(data.from); }
+      if (validUserId(data.to)) { to = normalizeUserId(data.to); }
+      if (from === to) { return null; }
+      status = data.status === 'accepted' ? 'accepted' : 'pending';
+      updatedAt = num(data.updatedAt, 0);
+    }
+    return { id: freqRowId(from, to), from: from, to: to, status: status, updatedAt: updatedAt };
+  }
+
+  function freqStore() {
+    if (!db) { return {}; }
+    if (!db.freqs || typeof db.freqs !== 'object' || db.freqs instanceof Array) { db.freqs = {}; }
+    return db.freqs;
+  }
+
+  function normalizeFreqs(raw) {
+    var out = {}, n = 0, k, rec;
+    if (!raw || typeof raw !== 'object' || raw instanceof Array) { return out; }
+    for (k in raw) {
+      if (!hasOwn(raw, k) || n >= FREQ_KEEP) { continue; }
+      rec = normalizeFreqRecord(k, raw[k]);
+      if (!rec) { continue; }
+      if (raw[k] && raw[k].localOnly === true) { rec.localOnly = true; }
+      out[rec.id] = rec;
+      n++;
+    }
+    return out;
+  }
+
+  function freqLocal(rowId) {
+    var store = freqStore(), rec = store[rowId];
+    return (rec && typeof rec === 'object') ? rec : null;
+  }
+
+  /* 서버에서 받은 요청 row 를 이 기기 db.freqs 에 합친다. */
+  function freqMergeInto(rowId, data) {
+    if (!currentUser) { return false; }
+    var rec = normalizeFreqRecord(rowId, data);
+    if (!rec || (rec.from !== currentUser && rec.to !== currentUser)) { return false; }
+    var store = freqStore(), cur = store[rec.id];
+    if (cur && cur.status === 'accepted' && rec.status !== 'accepted') { return false; }
+    if (cur && cur.status === rec.status && num(cur.updatedAt, 0) === num(rec.updatedAt, 0)) {
+      if (cur.localOnly) { delete cur.localOnly; return true; }
+      return false;
+    }
+    store[rec.id] = rec;
+    return true;
+  }
+
+  function freqRowData(rec) {
+    return {
+      kind: 'freq',
+      from: rec.from,
+      to: rec.to,
+      status: rec.status,
+      updatedAt: num(rec.updatedAt, 0),
+      v: 1
+    };
+  }
+
+  /* 요청 row 를 서버에 올린다(보내기·수락). */
+  function freqPush(rec) {
+    if (!rec || !isFreqRowId(rec.id)) { return Promise.resolve(false); }
+    if (cloudOff()) { return Promise.resolve(false); }
+    var body = [{ id: rec.id, data: freqRowData(rec), created_at: new Date().toISOString() }];
+    return cloudRequest('POST', '?on_conflict=id', body, 'resolution=merge-duplicates,return=minimal').then(function (res) {
+      var ok = !!(res && res.ok);
+      var store = freqStore(), cur = store[rec.id];
+      if (cur && cur.localOnly) { delete cur.localOnly; persistDb(); }
+      return ok;
+    }, function () { return false; });
+  }
+
+  /* 요청 row 를 이 기기와 서버에서 지운다(거절·취소). */
+  function freqDelete(rec) {
+    if (!rec) { return Promise.resolve(false); }
+    var store = freqStore();
+    if (store[rec.id]) { delete store[rec.id]; }
+    persistDb();
+    if (cloudOff()) { return Promise.resolve(false); }
+    return cloudRequest('DELETE', '?id=eq.' + encodeURIComponent(rec.id), undefined, 'return=minimal').then(function (res) {
+      return !!(res && res.ok);
+    }, function () { return false; });
+  }
+
+  function friendIndexOf(id) {
+    var i;
+    if (!state || !(state.friends instanceof Array)) { return -1; }
+    for (i = 0; i < state.friends.length; i++) {
+      if (state.friends[i] && state.friends[i].id === id) { return i; }
+    }
+    return -1;
+  }
+
+  /* 수락된 요청을 보고 서로의 친구 목록을 채운다(받는 사람은 수락할 때 바로, 보낸 사람은 다음 동기화에서). */
+  function freqSyncAccepted() {
+    if (!state || !currentUser) { return false; }
+    var store = freqStore(), changed = false, k, rec, other;
+    for (k in store) {
+      if (!hasOwn(store, k)) { continue; }
+      rec = store[k];
+      if (!rec || rec.status !== 'accepted') { continue; }
+      if (rec.from !== currentUser && rec.to !== currentUser) { continue; }
+      other = (rec.from === currentUser) ? rec.to : rec.from;
+      if (!other || other === currentUser) { continue; }
+      if (!friendAccount(other)) { continue; }
+      if (friendIndexOf(other) >= 0) { continue; }
+      if (!(state.friends instanceof Array)) { state.friends = []; }
+      if (state.friends.length >= MAX_FRIENDS) { continue; }
+      state.friends.push({ id: other, cheers: 0, addedAt: nowDate().getTime() });
+      pruneFriends();
+      changed = true;
+    }
+    if (changed) { saveState(); }
+    return changed;
+  }
+
+  /* 받은 요청(내가 받는 사람) · 보낸 요청(내가 보낸 사람) 목록. 계정이 사라진 요청은 빼고, 새 요청이 위로 온다. */
+  function freqIncoming() {
+    var out = [], store = freqStore(), k, rec;
+    if (!currentUser) { return out; }
+    for (k in store) {
+      if (!hasOwn(store, k)) { continue; }
+      rec = store[k];
+      if (!rec || rec.status !== 'pending' || rec.to !== currentUser) { continue; }
+      if (!friendAccount(rec.from) || isSuspendedUser(friendAccount(rec.from))) { continue; }
+      if (friendIndexOf(rec.from) >= 0) { continue; }
+      out.push(rec);
+    }
+    out.sort(function (a, b) { return num(b.updatedAt, 0) - num(a.updatedAt, 0); });
+    return out;
+  }
+
+  function freqOutgoing() {
+    var out = [], store = freqStore(), k, rec;
+    if (!currentUser) { return out; }
+    for (k in store) {
+      if (!hasOwn(store, k)) { continue; }
+      rec = store[k];
+      if (!rec || rec.status !== 'pending' || rec.from !== currentUser) { continue; }
+      if (friendIndexOf(rec.to) >= 0) { continue; }
+      out.push(rec);
+    }
+    out.sort(function (a, b) { return num(b.updatedAt, 0) - num(a.updatedAt, 0); });
+    return out;
+  }
+
+  function freqDisplayName(id) {
+    var snap = friendSnapshot({ id: id, cheers: 0 });
+    return snap ? snap.name : id;
+  }
+
+  function freqDisplayAvatar(id) {
+    var snap = friendSnapshot({ id: id, cheers: 0 });
+    return snap ? snap.avatar : '🙂';
+  }
+
+  /* 요청 카드 한 줄. incoming 이면 수락/거절, 아니면 수락 대기·요청 취소. */
+  function makeFreqRow(rec, incoming) {
+    var otherId = incoming ? rec.from : rec.to;
+    var name = freqDisplayName(otherId);
+    var row = el('div', 'freq-row');
+    row.setAttribute('data-freq-id', rec.id);
+    row.setAttribute('data-freq-from', rec.from);
+    row.setAttribute('data-freq-to', rec.to);
+    row.setAttribute('data-freq-dir', incoming ? 'in' : 'out');
+    var av = el('span', 'freq-av', freqDisplayAvatar(otherId));
+    av.setAttribute('aria-hidden', 'true');
+    row.appendChild(av);
+    var main = el('div', 'freq-main');
+    main.appendChild(el('b', 'freq-name', name));
+    main.appendChild(el('span', 'freq-sub', incoming ? '친구 요청을 보냈어요' : '수락 대기 중'));
+    main.appendChild(el('span', 'freq-id', otherId));
+    row.appendChild(main);
+    var acts = el('div', 'freq-acts');
+    if (incoming) {
+      var ok = el('button', 'btn-small freq-ok', '수락');
+      ok.type = 'button';
+      ok.setAttribute('aria-label', name + ' 님의 친구 요청 수락');
+      ok.addEventListener('click', function () { acceptFriendRequest(otherId); });
+      var no = el('button', 'btn-ghost freq-no', '거절');
+      no.type = 'button';
+      no.setAttribute('aria-label', name + ' 님의 친구 요청 거절');
+      no.addEventListener('click', function () { rejectFriendRequest(otherId); });
+      acts.appendChild(ok);
+      acts.appendChild(no);
+    } else {
+      var cancel = el('button', 'btn-ghost freq-cancel', '요청 취소');
+      cancel.type = 'button';
+      cancel.setAttribute('aria-label', name + ' 님에게 보낸 친구 요청 취소');
+      cancel.addEventListener('click', function () { cancelFriendRequest(otherId); });
+      acts.appendChild(cancel);
+    }
+    row.appendChild(acts);
+    return row;
+  }
+
+  function renderFreqUI() {
+    if (!state || !currentUser) { return; }
+    var incoming = freqIncoming(), outgoing = freqOutgoing(), i;
+    var incHost = $('freq-received-list'), outHost = $('freq-sent-list');
+    if (incHost) {
+      clear(incHost);
+      for (i = 0; i < incoming.length; i++) { incHost.appendChild(makeFreqRow(incoming[i], true)); }
+    }
+    if (outHost) {
+      clear(outHost);
+      for (i = 0; i < outgoing.length; i++) { outHost.appendChild(makeFreqRow(outgoing[i], false)); }
+    }
+    if ($('freq-received-card')) { $('freq-received-card').hidden = !incoming.length; }
+    if ($('freq-sent-card')) { $('freq-sent-card').hidden = !outgoing.length; }
+    if ($('freq-in-count')) { $('freq-in-count').textContent = String(incoming.length); }
+    if ($('freq-out-count')) { $('freq-out-count').textContent = String(outgoing.length); }
+    if ($('tab-friends-badge')) {
+      $('tab-friends-badge').hidden = !incoming.length;
+      $('tab-friends-badge').textContent = incoming.length > 9 ? '9+' : String(incoming.length);
+    }
+  }
+
+  /* 친구 요청을 보낸다. 바로 친구가 되지 않고, 상대가 수락해야 친구가 된다. */
+  function sendFriendRequest(id) {
+    if (!state || !currentUser) { return false; }
+    id = resolveAccountId(id);
+    var u = friendAccount(id);
+    if (!u) { showToast('그 계정을 찾을 수 없어요'); return false; }
+    if (id === currentUser) { showToast('내 계정에는 친구 요청을 보낼 수 없어요'); return false; }
+    if (isSuspendedUser(u)) { showToast('정지된 계정에는 친구 요청을 보낼 수 없어요'); return false; }
+    if (friendIndexOf(id) >= 0) { showToast('이미 친구예요'); return false; }
+    /* 상대가 먼저 요청을 보내 왔으면 곧바로 수락해 서로 친구가 된다. */
+    var incoming = freqLocal(freqRowId(id, currentUser));
+    if (incoming && incoming.status === 'pending') { return acceptFriendRequest(id); }
+    var already = freqLocal(freqRowId(currentUser, id));
+    if (already && already.status === 'pending') {
+      showToast('이미 요청을 보냈어요 · 상대가 수락하면 친구가 돼요');
+      return false;
+    }
+    if (state.friends.length >= MAX_FRIENDS) {
+      showToast('친구는 ' + MAX_FRIENDS + '명까지 맺을 수 있어요');
+      return false;
+    }
+    var rec = { id: freqRowId(currentUser, id), from: currentUser, to: id, status: 'pending', updatedAt: nowDate().getTime(), localOnly: true };
+    freqStore()[rec.id] = rec;
+    persistDb();
+    renderFriends();
+    renderFriendSearch();
+    renderProfile();
+    showToast(freqDisplayName(id) + ' 님에게 친구 요청을 보냈어요 📨');
+    freqPush(rec);
+    return true;
+  }
+
+  /* 받은 요청을 수락한다: 내 친구 목록에 바로 넣고, 요청 row 를 accepted 로 바꿔 보낸 사람도 친구가 되게 한다. */
+  function acceptFriendRequest(id) {
+    if (!state || !currentUser) { return false; }
+    id = resolveAccountId(id);
+    var rec = freqLocal(freqRowId(id, currentUser));
+    if (!rec || rec.status !== 'pending') { showToast('이미 정리된 요청이에요'); return false; }
+    var u = friendAccount(id);
+    if (!u) { showToast('그 계정을 찾을 수 없어요'); return false; }
+    if (isSuspendedUser(u)) { showToast('정지된 계정의 요청은 수락할 수 없어요'); return false; }
+    if (friendIndexOf(id) < 0) {
+      if (state.friends.length >= MAX_FRIENDS) {
+        showToast('친구는 ' + MAX_FRIENDS + '명까지 맺을 수 있어요');
+        return false;
+      }
+      state.friends.push({ id: id, cheers: 0, addedAt: nowDate().getTime() });
+    }
+    rec.status = 'accepted';
+    rec.updatedAt = nowDate().getTime();
+    delete rec.localOnly;
+    freqStore()[rec.id] = rec;
+    saveState();
+    renderFriends();
+    if (friendView === 'rank') { renderRank(); }
+    renderProfile();
+    renderBadges();
+    renderFriendSearch();
+    closeSheet('sheet-friend');
+    showToast(freqDisplayName(id) + ' 님과 친구가 됐어요 🎉');
+    freqPush(rec);
+    return true;
+  }
+
+  /* 받은 요청을 거절한다: 친구가 되지 않고 요청 row 를 지운다(보낸 사람 목록에서도 사라진다). */
+  function rejectFriendRequest(id) {
+    if (!currentUser) { return false; }
+    id = resolveAccountId(id);
+    var rec = freqLocal(freqRowId(id, currentUser));
+    if (!rec || rec.status !== 'pending') { showToast('이미 정리된 요청이에요'); return false; }
+    var name = freqDisplayName(id);
+    freqDelete(rec);
+    renderFriends();
+    renderFriendSearch();
+    showToast(name + ' 님의 친구 요청을 거절했어요');
+    return true;
+  }
+
+  /* 내가 보낸 요청을 취소한다. */
+  function cancelFriendRequest(id) {
+    if (!currentUser) { return false; }
+    id = resolveAccountId(id);
+    var rec = freqLocal(freqRowId(currentUser, id));
+    if (!rec || rec.status !== 'pending') { showToast('이미 정리된 요청이에요'); return false; }
+    freqDelete(rec);
+    renderFriends();
+    renderFriendSearch();
+    showToast('친구 요청을 취소했어요');
+    return true;
+  }
+
   function setFriendView(view) {
     friendView = (view === 'rank') ? 'rank' : 'list';
     $('seg-list').classList.toggle('active', friendView === 'list');
@@ -5927,6 +6362,15 @@
     clear(host);
     var q = $('friend-search') ? trimText($('friend-search').value) : '';
     var list = findAccountMatches(q), i, j, item, u, st, me, row, box, isFriend, suspended, friendIds = {};
+    /* v2.2.1: 이미 요청을 보냈거나 받은 계정은 '요청함'·'수락'으로 보여 준다. */
+    var outIds = {}, inIds = {}, store = freqStore(), fk, frec;
+    for (fk in store) {
+      if (!hasOwn(store, fk)) { continue; }
+      frec = store[fk];
+      if (!frec || frec.status !== 'pending') { continue; }
+      if (frec.from === currentUser) { outIds[frec.to] = true; }
+      else if (frec.to === currentUser) { inIds[frec.from] = true; }
+    }
     for (j = 0; j < state.friends.length; j++) { friendIds[state.friends[j].id] = true; }
     for (i = 0; i < list.length; i++) {
       item = list[i];
@@ -5940,6 +6384,7 @@
       row.setAttribute('data-account-id', u.id);
       row.setAttribute('data-suspended', suspended ? 'true' : 'false');
       row.setAttribute('data-friend', isFriend ? 'true' : 'false');
+      row.setAttribute('data-req', inIds[u.id] ? 'in' : (outIds[u.id] ? 'out' : ''));
       row.appendChild(el('span', 'acct-av', (typeof me.avatar === 'string' && me.avatar) ? me.avatar : '🙂'));
       box = el('span', 'acct-main');
       box.appendChild(el('b', 'acct-name', item.name));
@@ -5949,12 +6394,14 @@
         '🔥 ' + stateStreak(st, todayISO()) + '일 연속 · ' + formatNumber(Math.max(0, Math.floor(num(st.points, 0)))) + 'P'));
       row.appendChild(box);
       if (suspended) { row.appendChild(el('span', 'suspend-badge', '⛔ 정지됨')); }
-      row.appendChild(el('span', 'acct-act', suspended ? '추가 불가' : (isFriend ? '친구' : '추가')));
-      row.disabled = suspended || isFriend;
+      row.appendChild(el('span', 'acct-act', suspended ? '요청 불가' : (isFriend ? '친구' : (inIds[u.id] ? '수락' : (outIds[u.id] ? '요청함' : '요청')))));
+      row.disabled = suspended || isFriend || !!outIds[u.id];
       if (!suspended && !isFriend) {
-        row.addEventListener('click', (function (aid) {
-          return function () { addFriendById(aid); };
-        })(u.id));
+        row.addEventListener('click', (function (aid, incoming) {
+          return function () {
+            if (incoming) { acceptFriendRequest(aid); } else { sendFriendRequest(aid); }
+          };
+        })(u.id, !!inIds[u.id]));
       }
       host.appendChild(row);
     }
@@ -7289,6 +7736,14 @@
         nameNode.appendChild(document.createTextNode(' '));
         nameNode.appendChild(makeTitleBadge(myTitle, true));
       }
+      /* v2.2.1: 수정자(pickle-jjang) 계정은 이름 옆에 '수정자' 표시를 단다. 기본 이름(피클)·아바타(🍀)는 그대로 둔다. */
+      if (isEditorId(currentUser)) {
+        var roleBadge = el('span', 'role-badge', EDITOR_ROLE_LABEL);
+        roleBadge.setAttribute('id', 'profile-role-badge');
+        roleBadge.setAttribute('title', '관리(수정자) 권한이 있는 계정이에요');
+        nameNode.appendChild(document.createTextNode(' '));
+        nameNode.appendChild(roleBadge);
+      }
     }
     var me = (db && db.users) ? db.users[currentUser] : null;
     if ($('profile-account')) {
@@ -7514,6 +7969,18 @@
     return false;
   }
 
+  /* v2.2.1: 관리 카드(다른 계정 조정·정지/해제·이메일·비밀번호·앱 이름·탭 구성·보상 규칙)는
+     제작자(geonho)와 수정자(pickle-jjang) 모두 쓸 수 있다. */
+  function isAdminAccount() {
+    return !!db && !!db.users && isPrivilegedId(currentUser) && db.session === currentUser && !!db.users[currentUser];
+  }
+
+  function requireAdmin() {
+    if (isAdminAccount()) { return true; }
+    showToast('관리 기능은 제작자·수정자 계정에서만 쓸 수 있어요');
+    return false;
+  }
+
   /* 조정 대상 계정: 관리 카드의 선택 상자에서 고른 다른 사람 계정. 관리자 본인(geonho)은 대상이 될 수 없다. */
   function adminTargetId() {
     var sel = $('admin-target');
@@ -7589,7 +8056,7 @@
     var ids = [], k, i, u, opt, name, label;
     for (k in db.users) {
       if (!hasOwn(db.users, k)) { continue; }
-      if (isOwnerId(k)) { continue; }
+      if (isOwnerId(k) || k === currentUser) { continue; }
       ids.push(k);
     }
     ids.sort(function (a, b) { return a < b ? -1 : (a > b ? 1 : 0); });
@@ -7694,7 +8161,7 @@
   }
 
   function renderAdminValues() {
-    if (!state || !isOwnerAccount()) { return; }
+    if (!state || !isAdminAccount()) { return; }
     var ts = adminTargetState();
     if (ts) {
       if ($('admin-points-current')) { $('admin-points-current').textContent = formatNumber(ts.points) + 'P'; }
@@ -7726,7 +8193,7 @@
   }
 
   function onAdminContactApply() {
-    if (!requireOwner()) { return; }
+    if (!requireAdmin()) { return; }
     if (adminTargetBlocked()) { return; }
     var u = adminTargetUser();
     if (!u) { return; }
@@ -7758,7 +8225,7 @@
   }
 
   function onAdminTargetChange() {
-    if (!isOwnerAccount()) { return; }
+    if (!isAdminAccount()) { return; }
     if ($('admin-suspend-reason')) { $('admin-suspend-reason').value = ''; }
     renderAdminValues();
   }
@@ -7796,16 +8263,22 @@
   }
 
   function applyAdminUI() {
+    /* v2.2.1: 관리 카드는 제작자(geonho)와 수정자(pickle-jjang) 모두에게 열린다.
+       제작자 전용 묶음(내 계정 ∞ 수치 설정, 제작자 외 계정 일괄 정리)은 제작자에게만 보인다. */
+    var admin = isAdminAccount();
     var owner = isOwnerAccount();
-    if ($('admin-card')) { $('admin-card').hidden = !owner; }
-    if ($('creator-panel')) { $('creator-panel').hidden = !owner; }
-    /* 관리자 본인 계정에서는 회원 탈퇴 영역을 숨긴다. */
+    var editor = isEditorId(currentUser);
+    if ($('admin-card')) { $('admin-card').hidden = !admin; }
+    if ($('creator-panel')) { $('creator-panel').hidden = !admin; }
+    if ($('owner-boost-block')) { $('owner-boost-block').hidden = !owner; }
+    if ($('admin-purge-block')) { $('admin-purge-block').hidden = !owner; }
+    /* 제작자 본인 계정에서만 회원 탈퇴 영역을 숨긴다. 수정자는 일반 계정과 같다. */
     if ($('withdraw-zone')) { $('withdraw-zone').hidden = owner; }
     if ($('creator-state-chip')) {
-      $('creator-state-chip').textContent = owner ? '관리자 전용' : '숨김';
-      $('creator-state-chip').classList.toggle('on', owner);
+      $('creator-state-chip').textContent = owner ? '관리자 전용' : (editor ? '수정자 권한' : '숨김');
+      $('creator-state-chip').classList.toggle('on', admin);
     }
-    if (!owner) { clearAdminInputs(); clearAdminTargetUI(); }
+    if (!admin) { clearAdminInputs(); clearAdminTargetUI(); }
     else { renderAdminTargetOptions(); renderAdminValues(); }
     renderAdminPurgeCount();
     refreshCfgUI();
@@ -7827,7 +8300,7 @@
   }
 
   function onPointsAdjust(dir) {
-    if (!requireOwner()) { return; }
+    if (!requireAdmin()) { return; }
     if (adminTargetBlocked()) { return; }
     var ts = adminTargetState();
     if (!ts) { return; }
@@ -7847,7 +8320,7 @@
   }
 
   function onPointsSet() {
-    if (!requireOwner()) { return; }
+    if (!requireAdmin()) { return; }
     if (adminTargetBlocked()) { return; }
     var ts = adminTargetState();
     if (!ts) { return; }
@@ -7873,7 +8346,7 @@
   }
 
   function onStreakApply() {
-    if (!requireOwner()) { return; }
+    if (!requireAdmin()) { return; }
     if (adminTargetBlocked()) { return; }
     var ts = adminTargetState();
     if (!ts) { return; }
@@ -7896,7 +8369,7 @@
   }
 
   function onLongestApply() {
-    if (!requireOwner()) { return; }
+    if (!requireAdmin()) { return; }
     if (adminTargetBlocked()) { return; }
     var ts = adminTargetState();
     if (!ts) { return; }
@@ -7918,7 +8391,7 @@
   }
 
   function onChangeAccountPw() {
-    if (!requireOwner()) { return; }
+    if (!requireAdmin()) { return; }
     if (adminTargetBlocked()) { return; }
     var input = $('admin-account-pw');
     var v = input ? String(input.value || '') : '';
@@ -7944,7 +8417,7 @@
 
   /* 선택한 계정을 정지한다. 사유는 선택 입력이고, 비워 두어도 바로 정지된다. 관리자 본인 계정은 막는다. */
   function onAdminSuspend() {
-    if (!requireOwner()) { return; }
+    if (!requireAdmin()) { return; }
     if (adminTargetBlocked()) { return; }
     var u = adminTargetUser();
     if (!u) { return; }
@@ -7971,7 +8444,7 @@
 
   /* 정지를 풀면 그 계정의 기록은 그대로 살아 있고 바로 다시 로그인할 수 있다. */
   function onAdminUnsuspend() {
-    if (!requireOwner()) { return; }
+    if (!requireAdmin()) { return; }
     if (adminTargetBlocked()) { return; }
     var u = adminTargetUser();
     if (!u) { return; }
@@ -7992,7 +8465,7 @@
 
   /* 선택한 계정을 강제 탈퇴(삭제)한다. 관리자 본인 계정은 대상에 없고, 회원 탈퇴도 쓸 수 없다. */
   function onAdminDeleteTarget() {
-    if (!requireOwner()) { return; }
+    if (!requireAdmin()) { return; }
     if (adminTargetBlocked()) { return; }
     var u = adminTargetUser();
     if (!u) { return; }
@@ -8004,7 +8477,7 @@
     askConfirm('계정을 삭제할까요?',
       name + '(' + u.id + ') 계정과 그 계정의 출석·포인트·공부·친구 기록을 이 기기에서 모두 지워요. 되돌릴 수는 없어요.',
       function () {
-        if (!requireOwner()) { return; }
+        if (!requireAdmin()) { return; }
         if (!db.users[u.id]) { return; }
         if (db.session === u.id) { db.session = ''; }
         delete db.users[u.id];
@@ -10395,7 +10868,7 @@
         account: function () { return currentUser; },
         isLoggedIn: function () { return !!currentUser; },
         isOwnerAccount: isOwnerAccount,
-        canManage: isOwnerAccount,
+        canManage: isAdminAccount,
         ownerAccount: OWNER_ACCOUNT,
         linkedEmail: DEFAULT_USER_ID,
         linkedPhone: DEFAULT_PHONE,
@@ -10490,6 +10963,21 @@
         render: renderAll,
         switchTab: switchTab,
         addFriendById: addFriendById,
+        isEditor: isEditorId,
+        isPrivileged: isPrivilegedId,
+        canAdmin: isAdminAccount,
+        freq: {
+          send: sendFriendRequest,
+          accept: acceptFriendRequest,
+          reject: rejectFriendRequest,
+          cancel: cancelFriendRequest,
+          incoming: freqIncoming,
+          outgoing: freqOutgoing,
+          list: function () { return JSON.parse(JSON.stringify(freqStore())); },
+          rowId: freqRowId,
+          isRowId: isFreqRowId,
+          pull: cloudPullNow
+        },
         cheer: onCheer,
         findAccountMatches: findAccountMatches,
         renderFriendSearch: renderFriendSearch,
