@@ -330,6 +330,50 @@
   .tab-badge{position:absolute;top:1px;left:50%;margin-left:6px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--primary);color:#fff;font-size:9.5px;font-weight:900;line-height:15px;text-align:center;box-shadow:0 2px 6px var(--primary-shadow)}
   .tab-badge[hidden]{display:none !important}
 
+  /* 👥 친구랑 휴식 게임 (v2.3.0) */
+  .pg-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:var(--soft-bg);border-radius:14px;margin:0 3px 12px}
+  .pg-seg{border:0;background:transparent;border-radius:11px;padding:9px 4px;font-size:12.5px;font-weight:900;font-family:inherit;color:var(--muted);cursor:pointer;min-height:40px}
+  .pg-seg.active{background:var(--card);color:var(--primary-dark);box-shadow:0 2px 8px rgba(30,25,60,.12)}
+  .pg-seg:active{transform:scale(.98)}
+  .pg-card{padding:13px}
+  .pg-card[hidden],#pg-friend[hidden],#pg-solo[hidden]{display:none}
+  .pg-list{display:flex;flex-direction:column;gap:8px}
+  .pg-row{display:flex;align-items:center;gap:10px;background:var(--soft-bg-2);border-radius:14px;padding:9px 11px}
+  .pg-row.myturn{box-shadow:inset 0 0 0 1.5px var(--primary-line);background:var(--primary-soft)}
+  .pg-av{width:38px;height:38px;border-radius:12px;background:var(--avatar-bg);display:grid;place-items:center;font-size:19px;flex:none}
+  .pg-main{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+  .pg-name{font-size:13.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pg-game{font-size:10.5px;font-weight:800;color:var(--primary-dark)}
+  .pg-sub{font-size:10.5px;font-weight:800;color:var(--muted)}
+  .pg-sub.myturn{color:var(--primary-dark)}
+  .pg-acts{display:flex;gap:5px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+  .pg-acts .btn-small,.pg-acts .btn-ghost{padding:7px 10px;font-size:11.5px;min-height:34px}
+  .pg-friends{display:flex;flex-direction:column;gap:7px;max-height:42vh;overflow:auto;margin:2px 0 4px}
+  .pg-friend{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 11px;cursor:pointer;min-height:54px;font-family:inherit}
+  .pg-friend:active{transform:scale(.995)}
+  .pg-friend[disabled]{cursor:default;opacity:.7}
+  .pg-friend .pg-go{font-size:11px;font-weight:900;padding:6px 9px;border-radius:9px;background:var(--primary-soft);color:var(--primary-dark);white-space:nowrap;flex:none}
+  .pg-friend[disabled] .pg-go{background:var(--soft-bg);color:#9A9FB0}
+  .pg-type{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+  .pg-type-btn{border:1.5px solid transparent;background:var(--soft-bg);border-radius:12px;padding:11px 4px;font-size:12.5px;font-weight:900;font-family:inherit;color:var(--muted);cursor:pointer;min-height:44px}
+  .pg-type-btn.active{background:var(--primary-soft);border-color:var(--primary-line);color:var(--primary-dark)}
+  .pg-type-btn:active{transform:scale(.98)}
+  .pg-play-bar{display:flex;align-items:center;gap:7px;margin:0 2px 7px;flex-wrap:wrap}
+  .pg-play-bar .chip{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;font-size:11px}
+  .pg-play-sub{font-size:11px;font-weight:800;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pg-over{margin-top:12px;background:var(--primary-soft);border:1.5px solid var(--primary-line);border-radius:16px;padding:13px}
+  .pg-over[hidden],#net-actions[hidden]{display:none !important}
+  .pg-over-text{margin:0 0 10px;font-size:13.5px;font-weight:900;color:var(--primary-dark);line-height:1.45}
+  .pg-over-actions{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
+  .pg-over-actions .btn-primary,.pg-over-actions .btn-ghost{padding:12px 8px;font-size:13.5px}
+  .pg-invite-pick{display:grid;gap:8px;margin-top:4px}
+  .pg-invite-pick .btn-primary{padding:14px;font-size:14.5px}
+  .f-game{width:26px;height:26px;border-radius:9px;border:0;background:var(--primary-soft);color:var(--primary-dark);font-size:12px;cursor:pointer;line-height:1;padding:0}
+  .chat-game{flex:none;border:0;background:var(--soft-bg);color:var(--ghost-ink);font-size:13px;font-weight:900;padding:7px 9px;border-radius:10px;cursor:pointer;min-height:32px}
+  /* 대화방(z-index 75) 위에서도 게임 초대 시트가 보이게 */
+  #sheet-game{z-index:90}
+  .pg-resign{background:var(--danger-bg);color:var(--danger-ink);border:1.5px solid var(--danger-line)}
+
   /* 프로필 탭 */
   .profile-card{text-align:center;padding-top:22px}
   .avatar-big{
@@ -1293,9 +1337,57 @@
       </div>
 
       <div id="rest-menu">
-        <p class="rest-lead">공부하고 잠깐 쉬어 가요. 고른 게임은 앱 안에서 바로 시작해요.</p>
-        <div class="rest-grid" id="rest-grid"></div>
-        <p class="rest-note" id="rest-note"></p>
+        <div class="pg-switch" role="tablist" aria-label="게임 상대">
+          <button class="pg-seg active" id="pg-mode-solo" type="button" role="tab" aria-selected="true">🤖 혼자 하기</button>
+          <button class="pg-seg" id="pg-mode-friend" type="button" role="tab" aria-selected="false">👥 친구랑 하기</button>
+        </div>
+
+        <div id="pg-solo">
+          <p class="rest-lead">공부하고 잠깐 쉬어 가요. 고른 게임은 앱 안에서 바로 시작해요.</p>
+          <div class="rest-grid" id="rest-grid"></div>
+          <p class="rest-note" id="rest-note"></p>
+        </div>
+
+        <div id="pg-friend" hidden>
+          <div class="card freq-card pg-card" id="pg-invite-card" hidden>
+            <div class="card-head">
+              <h2 class="card-title"><span aria-hidden="true">📨</span>받은 게임 초대</h2>
+              <span class="creator-chip on" id="pg-invite-count">0</span>
+            </div>
+            <div class="pg-list" id="pg-invite-list"></div>
+          </div>
+          <div class="card freq-card pg-card" id="pg-active-card" hidden>
+            <div class="card-head">
+              <h2 class="card-title"><span aria-hidden="true">🎮</span>진행 중인 대국</h2>
+              <span class="creator-chip" id="pg-active-count">0</span>
+            </div>
+            <div class="pg-list" id="pg-active-list"></div>
+          </div>
+          <div class="card freq-card pg-card" id="pg-out-card" hidden>
+            <div class="card-head">
+              <h2 class="card-title"><span aria-hidden="true">📮</span>보낸 게임 초대</h2>
+              <span class="creator-chip" id="pg-out-count">0</span>
+            </div>
+            <div class="pg-list" id="pg-out-list"></div>
+          </div>
+          <div class="card freq-card pg-card" id="pg-done-card" hidden>
+            <div class="card-head">
+              <h2 class="card-title"><span aria-hidden="true">🏁</span>끝난 대국</h2>
+              <span class="creator-chip" id="pg-done-count">0</span>
+            </div>
+            <div class="pg-list" id="pg-done-list"></div>
+          </div>
+
+          <div class="card pg-card" id="pg-new-card">
+            <h2 class="card-title"><span aria-hidden="true">👥</span>친구에게 초대하기</h2>
+            <div class="pg-type" role="tablist" aria-label="게임 종류">
+              <button class="pg-type-btn active" id="pg-type-chess" type="button" aria-pressed="true">♟️ 체스</button>
+              <button class="pg-type-btn" id="pg-type-go" type="button" aria-pressed="false">⚫ 9×9 바둑</button>
+            </div>
+            <div class="pg-friends" id="pg-friend-list"></div>
+            <p class="rest-hint" id="pg-new-hint">체스을(를) 둘 친구를 고르면 초대가 전해져요. 상대가 수락하면 바로 시작해요.</p>
+          </div>
+        </div>
       </div>
 
       <div class="rest-play" id="rest-play" hidden>
@@ -1724,7 +1816,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.2.1</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.3.0</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1737,8 +1829,8 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 제작자(geonho)는 모든 관리 도구를, 수정자(pickle-jjang)는 다른 계정 조정·정지·정지 해제와 탭 설정을 쓸 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스(AI 대국)·9×9 바둑(AI/번갈아)·집짓기·짝맞추기를 즐겨요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
-          <div><dt>버전</dt><dd>2.2.1</dd></div>
+          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스·9×9 바둑(AI 대국)·집짓기·짝맞추기를 즐겨요. ‘👥 친구랑 하기’로 친구에게 체스·9×9 바둑을 초대하면, 상대가 수락한 뒤 번갈아 두는 1:1 대결을 할 수 있어요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
+          <div><dt>버전</dt><dd>2.3.0</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1746,12 +1838,19 @@
       <div class="card version-card" id="version-card">
         <h2 class="card-title"><span aria-hidden="true">📜</span>버전 기록</h2>
         <ul class="ver-list">
-          <li class="ver-item is-now" data-ver="2.2.1">
+          <li class="ver-item is-now" data-ver="2.3.0">
             <div class="ver-main">
-              <div class="ver-top"><b class="ver-tag">v2.2.1</b><span class="ver-chip">지금 버전</span></div>
+              <div class="ver-top"><b class="ver-tag">v2.3.0</b><span class="ver-chip">지금 버전</span></div>
+              <p class="ver-desc">친구랑 휴식 게임 — 친구에게 체스·9×9 바둑을 초대하고, 상대가 수락하면 번갈아 두는 1:1 온라인 대결을 할 수 있는 버전이에요.</p>
+            </div>
+            <a class="ver-go" id="ver-go-230" href="./index.html">이 버전으로 이동</a>
+          </li>
+          <li class="ver-item" data-ver="2.2.1">
+            <div class="ver-main">
+              <div class="ver-top"><b class="ver-tag">v2.2.1</b></div>
               <p class="ver-desc">피클(pickle-jjang) 수정자 권한 · 친구 요청 수락제 — 피클 계정에 관리(수정자) 권한을 열고, 친구는 서로 수락해야 맺어지는 버전이에요.</p>
             </div>
-            <a class="ver-go" id="ver-go-221" href="./index.html">이 버전으로 이동</a>
+            <a class="ver-go" id="ver-go-221" href="./versions/v2.2.1.html">이 버전으로 이동</a>
           </li>
           <li class="ver-item" data-ver="2.2.0">
             <div class="ver-main">
@@ -1775,7 +1874,7 @@
             <a class="ver-go" id="ver-go-212" href="./versions/v2.1.2.html">이 버전으로 이동</a>
           </li>
         </ul>
-        <p class="ver-note">v2.2.0·v2.1.3·v2.1.2는 지난 모습을 그대로 보관한 기록용 페이지예요. 세 페이지 맨 위에 최신 v2.2.1으로 돌아오는 링크가 있어요.</p>
+        <p class="ver-note">v2.2.1·v2.2.0·v2.1.3·v2.1.2는 지난 모습을 그대로 보관한 기록용 페이지예요. 네 페이지 맨 위에 최신 v2.3.0으로 돌아오는 링크가 있어요.</p>
       </div>
     </section>
   </main>
@@ -1789,6 +1888,7 @@
           <span class="chat-av" id="chat-av" aria-hidden="true">🙂</span>
           <div class="chat-who-text"><b id="chat-name">친구</b><span id="chat-sub">1:1 대화</span></div>
         </div>
+        <button class="chat-game" id="chat-game" type="button" aria-label="이 친구에게 게임 초대">🎮</button>
         <button class="chat-back chat-refresh" id="chat-refresh" type="button" aria-label="새 메시지 확인">⟳</button>
       </div>
       <div class="chat-body" id="chat-body" role="log" aria-live="polite"></div>
@@ -1796,6 +1896,21 @@
         <input class="chat-input" id="chat-input" type="text" maxlength="500" enterkeyhint="send" placeholder="메시지를 입력하세요" aria-label="메시지 입력">
         <button class="chat-send" id="chat-send" type="submit">전송</button>
       </form>
+    </div>
+  </div>
+
+  <!-- 🎮 게임 초대 (v2.3.0) -->
+  <div class="backdrop" id="sheet-game" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-game-title">
+      <div class="sheet-head">
+        <b id="sheet-game-title">게임 초대</b>
+        <button class="sheet-close" id="sheet-game-close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <p class="list-note" id="sheet-game-note"></p>
+      <div class="pg-invite-pick">
+        <button class="btn-primary" id="sheet-game-chess" type="button">♟️ 체스 초대하기</button>
+        <button class="btn-primary" id="sheet-game-go" type="button">⚫ 9×9 바둑 초대하기</button>
+      </div>
     </div>
   </div>
 
@@ -1810,6 +1925,7 @@
         <span id="tab-study-label">공부</span>
       </button>
       <button class="tab" id="tab-games" type="button" role="tab" aria-selected="false" aria-controls="screen-games">
+        <span class="tab-badge" id="tab-games-badge" hidden>0</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9.4h10a3.9 3.9 0 0 1 3.8 4.8l-.6 2.9a2.7 2.7 0 0 1-4.5 1.5l-1.4-1.2h-2.6l-1.4 1.2a2.7 2.7 0 0 1-4.5-1.5l-.6-2.9A3.9 3.9 0 0 1 7 9.4Z"/><path d="M9.2 12.6v2.2M8.1 13.7h2.2M14.6 12.9h.01M16.2 14.4h.01"/></svg>
         <span id="tab-games-label">휴식 게임</span>
       </button>
@@ -2009,7 +2125,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '2.2.1';
+  var APP_VERSION = '2.3.0';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -3725,6 +3841,8 @@
     out.chats = normalizeChats(raw && typeof raw === 'object' ? raw.chats : null);
     /* v2.2.1: 친구 요청·수락 상태도 이 기기에 함께 둔다(백업에도 들어간다). */
     out.freqs = normalizeFreqs(raw && typeof raw === 'object' ? raw.freqs : null);
+    /* v2.3.0: 친구랑 두는 대국도 이 기기에 함께 둔다(서버 row 와 seq 로 맞춘다). */
+    out.games = normalizeGames(raw && typeof raw === 'object' ? raw.games : null);
     return out;
   }
 
@@ -4006,6 +4124,7 @@
     if (!(rows instanceof Array) || !db) { return false; }
     var changed = false, seen = {}, i, k, row, id, cloudAt, local, localAt, incoming, mergedRec, gone = [];
     var chatDirty = false, freqDirty = false, freqSeen = {}, freqGone = [];
+    var gameDirty = false, gameSeen = {}, gameGone = [];
     var ownerNameFixed = false, localName;
     db.syncAt = (db.syncAt && typeof db.syncAt === 'object') ? db.syncAt : {};
     db.pushedAt = (db.pushedAt && typeof db.pushedAt === 'object') ? db.pushedAt : {};
@@ -4025,6 +4144,15 @@
         if (freqRec && currentUser && (freqRec.from === currentUser || freqRec.to === currentUser)) {
           freqSeen[freqRec.id] = true;
           if (freqMergeInto(id, row.data)) { freqDirty = true; }
+        }
+        continue;
+      }
+      /* v2.3.0: 게임 방 row(__game__:...)도 계정이 아니다. 나와 관계된 대국만 이 기기에 담는다. */
+      if (isGameRowId(id)) {
+        var gameRec = normalizeGameRow(id, row.data);
+        if (gameRec && currentUser && (gameRec.host === currentUser || gameRec.guest === currentUser)) {
+          gameSeen[gameRec.id] = true;
+          if (gameMergeInto(id, row.data)) { gameDirty = true; }
         }
         continue;
       }
@@ -4111,10 +4239,22 @@
       freqGone.push(fk);
     }
     for (i = 0; i < freqGone.length; i++) { delete fstore[freqGone[i]]; freqDirty = true; }
+    /* 서버에서 사라진 게임 방(거절·취소·지우기)은 이 기기 목록에서도 지운다.
+       아직 올리지 못한 이 기기 초대(localOnly)는 남겨 둔다. */
+    var gstore = gameStore(), gk, grec;
+    for (gk in gstore) {
+      if (!hasOwn(gstore, gk)) { continue; }
+      grec = gstore[gk];
+      if (!grec || (grec.host !== currentUser && grec.guest !== currentUser)) { continue; }
+      if (gameSeen[gk] || grec.localOnly === true) { continue; }
+      gameGone.push(gk);
+    }
+    for (i = 0; i < gameGone.length; i++) { delete gstore[gameGone[i]]; gameDirty = true; }
     /* 수락된 요청이 있으면 양쪽 친구 목록을 맞춘다. */
     if (currentUser && freqSyncAccepted()) { changed = true; }
     if (chatDirty) { changed = true; }
     if (freqDirty) { changed = true; }
+    if (gameDirty) { changed = true; }
     return changed;
   }
 
@@ -5355,6 +5495,12 @@
     cheerBtn.appendChild(el('span', 'cheer-count', formatNumber(snap.cheers)));
     cheerBtn.addEventListener('click', function () { onCheer(snap.id); });
     actions.appendChild(cheerBtn);
+
+    var gameBtn = el('button', 'f-game', '🎮');
+    gameBtn.type = 'button';
+    gameBtn.setAttribute('aria-label', snap.name + ' 님에게 게임 초대');
+    gameBtn.addEventListener('click', function () { openGameSheet(snap.id); });
+    actions.appendChild(gameBtn);
 
     var delBtn = el('button', 'f-del', '✕');
     delBtn.type = 'button';
@@ -9187,6 +9333,7 @@
       renderStudy();
     } else if (tab === 'games') {
       renderRest();
+      renderGameZone();
     } else if (tab === 'friends') {
       renderFriends();
       setFriendView(friendView);
@@ -9196,6 +9343,7 @@
       if (window.scrollTo) { window.scrollTo(0, 0); }
     } catch (e) {}
     chatPreviewLoop(tab === 'friends');
+    gameZoneLoop(tab === 'games');
     cloudRefreshSoon();
   }
 
@@ -9275,6 +9423,7 @@
     bind('seg-list', 'click', function () { setFriendView('list'); });
     bind('seg-rank', 'click', function () { setFriendView('rank'); });
     bindChatEvents();
+    bindGameEvents();
 
     bind('btn-timer-toggle', 'click', onTimerToggle);
     bind('btn-timer-save', 'click', onTimerSave);
@@ -9734,6 +9883,7 @@
       }
     }
     renderRestGrid();
+    renderGameZone();
   }
 
   function restFind(key) {
@@ -9775,15 +9925,24 @@
 
   function restClose() {
     restStopCurrent();
+    if (restGameKey === 'net') {
+      netStopTimer();
+      net.game = null;
+      net.view = '';
+      net.sel = -1;
+      net.legal = [];
+    }
     restGameKey = '';
     var stage = $('rest-stage');
     if (stage) { stage.innerHTML = ''; }
     if ($('rest-play')) { $('rest-play').hidden = true; }
+    if ($('rest-restart')) { $('rest-restart').textContent = '새로 시작'; }
     renderRest();
     try { if (window.scrollTo) { window.scrollTo(0, 0); } } catch (e) {}
   }
 
   function restRestart() {
+    if (restGameKey === 'net') { netPoll(true); showToast('상대 수를 확인했어요'); return; }
     if (restGameKey) { restOpen(restGameKey); }
   }
 
@@ -10814,6 +10973,1066 @@
     restStopFn = function () { memoryStopLoop(); };
   }
 
+  /* ============================================================
+     친구랑 휴식 게임 (v2.3.0 · 2026-12-12)
+     - 친구에게 체스·9×9 바둑을 초대하고, 수락하면 차례를 번갈아 두는 1:1 대국
+     - 게임 방 하나가 공용 서버(maeil_users)의 row 하나다.
+       id = '__game__:<호스트>:<게스트>:<종류>:<방번호>' — 아이디에 ':' 가 없으므로 validUserId 에 걸리지 않고,
+       친구 목록·친구 추가 검색·순위·계정 목록 어디에도 계정으로 섞이지 않는다(__chat__·__freq__ 과 같은 방식).
+       data = { kind:'game', v:1, gameType:'chess'|'go', host, guest,
+                status:'invited'|'playing'|'finished', turn:'w'|'b', board, moved, last, lastTo,
+                passes, capH, capG, posKeys, seq, winner, endType, result, updatedAt }
+     - 상태가 바뀔 때마다 seq 를 1 올려 올리고, 대국 화면이 열려 있는 동안 2.2초마다 상대 수를 확인한다.
+     ============================================================ */
+  var GAME_PREFIX = '__game__:';
+  var GAME_POLL_MS = 2200;
+  var GAME_KEEP = 30;
+  var GAME_POS_KEEP = 8;
+  var GAME_TYPES = {
+    chess: { emoji: '♟️', name: '체스' },
+    go: { emoji: '⚫', name: '9×9 바둑' }
+  };
+
+  var net = {
+    game: null, view: '', timer: 0, zoneTimer: 0,
+    pollBusy: false, pushBusy: false, pushAgain: false,
+    sel: -1, legal: [], mode: 'solo', type: 'chess', sheetFriend: '', inviteKey: '', gone: {}
+  };
+
+  function isGameRowId(id) {
+    return typeof id === 'string' && id.indexOf(GAME_PREFIX) === 0;
+  }
+
+  function gameTypeOf(v) { return v === 'go' ? 'go' : 'chess'; }
+  function gameHostColor(type) { return gameTypeOf(type) === 'go' ? 'b' : 'w'; }
+  function gameOtherColor(col) { return col === 'w' ? 'b' : 'w'; }
+  function gameColorName(type, col) {
+    if (gameTypeOf(type) === 'go') { return col === 'b' ? '흑' : '백'; }
+    return col === 'w' ? '흰색' : '검은색';
+  }
+
+  function gameInitialBoard(type) {
+    var g = '', i;
+    if (gameTypeOf(type) === 'go') {
+      for (i = 0; i < 81; i++) { g += '0'; }
+      return g;
+    }
+    return 'rnbqkbnr' + 'pppppppp' + '........' + '........' + '........' + '........' + 'PPPPPPPP' + 'RNBQKBNR';
+  }
+
+  function gameNewRowId(host, guest, type) {
+    var a = normalizeUserId(host), b = normalizeUserId(guest);
+    if (!a || !b || a === b || !validUserId(a) || !validUserId(b)) { return ''; }
+    return GAME_PREFIX + a + ':' + b + ':' + gameTypeOf(type) + ':' +
+      Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function gameRowMembers(rowId) {
+    if (!isGameRowId(rowId)) { return null; }
+    var body = rowId.slice(GAME_PREFIX.length).split(':');
+    if (body.length !== 4) { return null; }
+    if (body[0] === body[1] || !validUserId(body[0]) || !validUserId(body[1])) { return null; }
+    return { host: body[0], guest: body[1], gameType: gameTypeOf(body[2]) };
+  }
+
+  /* 서버 row(data)나 이 기기 저장값을 대국 하나로 맞춘다. */
+  function normalizeGameRow(rowId, data) {
+    var mem = gameRowMembers(rowId);
+    if (!mem || !data || typeof data !== 'object' || data instanceof Array) { return null; }
+    var type = gameTypeOf(data.gameType === 'go' || data.gameType === 'chess' ? data.gameType : mem.gameType);
+    var host = validUserId(data.host) ? normalizeUserId(data.host) : mem.host;
+    var guest = validUserId(data.guest) ? normalizeUserId(data.guest) : mem.guest;
+    if (!host || !guest || host === guest) { return null; }
+    if (host !== mem.host && guest !== mem.guest) { return null; }   /* row 아이디의 두 사람과 다른 값은 받지 않는다 */
+    var rec = {
+      id: rowId, kind: 'game', gameType: type, host: host, guest: guest,
+      status: data.status === 'playing' ? 'playing' : (data.status === 'finished' ? 'finished' : 'invited'),
+      turn: data.turn === 'b' ? 'b' : 'w',
+      board: typeof data.board === 'string' ? data.board.slice(0, 200) : '',
+      moved: [], last: num(data.last, -1), lastTo: num(data.lastTo, -1),
+      passes: positiveInt(data.passes, 0),
+      capH: positiveInt(data.capH, 0), capG: positiveInt(data.capG, 0),
+      posKeys: [],
+      winner: data.winner === 'w' ? 'w' : (data.winner === 'b' ? 'b' : ''),
+      endType: typeof data.endType === 'string' ? data.endType.slice(0, 20) : '',
+      result: typeof data.result === 'string' ? data.result.slice(0, 80) : '',
+      seq: positiveInt(data.seq, 0), updatedAt: num(data.updatedAt, 0)
+    };
+    if (rec.passes > 2) { rec.passes = 2; }
+    var i, mv;
+    if (data.moved instanceof Array) {
+      for (i = 0; i < data.moved.length && rec.moved.length < 64; i++) {
+        mv = num(data.moved[i], -1);
+        if (mv >= 0 && mv < 64) { rec.moved.push(mv); }
+      }
+    }
+    if (data.posKeys instanceof Array) {
+      for (i = 0; i < data.posKeys.length; i++) {
+        if (typeof data.posKeys[i] === 'string' && data.posKeys[i].length === 81) { rec.posKeys.push(data.posKeys[i]); }
+      }
+      if (rec.posKeys.length > GAME_POS_KEEP) { rec.posKeys = rec.posKeys.slice(rec.posKeys.length - GAME_POS_KEEP); }
+    }
+    if (rec.board.length !== (type === 'go' ? 81 : 64)) { rec.board = gameInitialBoard(type); }
+    return rec;
+  }
+
+  /* ---------- 이 기기 저장(db.games) ---------- */
+  function gameStore() {
+    if (!db) { return {}; }
+    if (!db.games || typeof db.games !== 'object' || db.games instanceof Array) { db.games = {}; }
+    return db.games;
+  }
+
+  function normalizeGames(raw) {
+    var out = {}, n = 0, k, rec;
+    if (!raw || typeof raw !== 'object' || raw instanceof Array) { return out; }
+    for (k in raw) {
+      if (!hasOwn(raw, k) || n >= GAME_KEEP * 2) { continue; }
+      rec = normalizeGameRow(k, raw[k]);
+      if (!rec) { continue; }
+      if (raw[k] && raw[k].localOnly === true) { rec.localOnly = true; }
+      out[rec.id] = rec;
+      n++;
+    }
+    return out;
+  }
+
+  function gameLocal(rowId) {
+    var store = gameStore(), rec = store[rowId];
+    return (rec && typeof rec === 'object') ? rec : null;
+  }
+
+  /* 방금 지운 방이 늦게 도착한 동기화 응답으로 되살아나지 않게 잠깐 기억한다. */
+  function gameMarkGone(rowId) {
+    if (!rowId) { return; }
+    var k, now = Date.now();
+    net.gone[rowId] = now;
+    for (k in net.gone) {
+      if (hasOwn(net.gone, k) && now - num(net.gone[k], 0) > 90000) { delete net.gone[k]; }
+    }
+  }
+
+  function gameIsGone(rowId) {
+    var t = num(net.gone[rowId], 0);
+    return t > 0 && Date.now() - t < 90000;
+  }
+
+  /* 끝난 대국이 너무 많이 쌓이지 않게 오래된 것부터 정리한다(진행 중인 대국은 남긴다). */
+  function gamePrune() {
+    var store = gameStore(), list = [], k, i, rec;
+    for (k in store) { if (hasOwn(store, k)) { list.push(store[k]); } }
+    if (list.length <= GAME_KEEP) { return; }
+    list.sort(function (a, b) { return num(a.updatedAt, 0) - num(b.updatedAt, 0); });
+    for (i = 0; i < list.length - GAME_KEEP; i++) {
+      rec = list[i];
+      if (rec && rec.status !== 'playing') { delete store[rec.id]; }
+    }
+  }
+
+  /* 서버에서 받은 대국 row 를 이 기기 db.games 에 합친다. seq 가 더 큰 쪽이 최신이다. */
+  function gameMergeInto(rowId, data) {
+    if (!currentUser) { return false; }
+    var rec = normalizeGameRow(rowId, data);
+    if (!rec || (rec.host !== currentUser && rec.guest !== currentUser)) { return false; }
+    if (gameIsGone(rec.id)) { return false; }
+    var store = gameStore(), cur = store[rec.id];
+    if (cur && num(cur.seq, 0) >= rec.seq) {
+      if (cur.localOnly) { delete cur.localOnly; return true; }
+      return false;
+    }
+    store[rec.id] = rec;
+    gamePrune();
+    return true;
+  }
+
+  function gameRowData(rec) {
+    return {
+      kind: 'game', v: 1, gameType: rec.gameType, host: rec.host, guest: rec.guest,
+      status: rec.status, turn: rec.turn, board: rec.board, moved: rec.moved.slice(0, 64),
+      last: num(rec.last, -1), lastTo: num(rec.lastTo, -1), passes: positiveInt(rec.passes, 0),
+      capH: positiveInt(rec.capH, 0), capG: positiveInt(rec.capG, 0),
+      posKeys: rec.posKeys.slice(Math.max(0, rec.posKeys.length - GAME_POS_KEEP)),
+      seq: positiveInt(rec.seq, 0), winner: rec.winner || '', endType: rec.endType || '',
+      result: rec.result || '', updatedAt: num(rec.updatedAt, 0) || Date.now()
+    };
+  }
+
+  function gameFetchRow(rowId) {
+    return cloudRequest('GET', '?select=id,data,created_at&id=eq.' + encodeURIComponent(rowId)).then(function (res) {
+      if (!res || !res.ok) { return { ok: false, row: null }; }
+      return { ok: true, row: (res.rows && res.rows[0]) ? res.rows[0] : null };
+    });
+  }
+
+  function gamePush(rec) {
+    if (!rec || !isGameRowId(rec.id) || cloudOff()) { return Promise.resolve(false); }
+    if (net.pushBusy) { net.pushAgain = true; return Promise.resolve(false); }
+    net.pushBusy = true;
+    var body = [{ id: rec.id, data: gameRowData(rec), created_at: new Date().toISOString() }];
+    return cloudRequest('POST', '?on_conflict=id', body, 'resolution=merge-duplicates,return=minimal').then(function (res) {
+      net.pushBusy = false;
+      var ok = !!(res && res.ok);
+      if (ok) {
+        var cur = gameLocal(rec.id);
+        if (cur && cur.localOnly) { delete cur.localOnly; persistDb(); }
+      }
+      if (net.pushAgain) {
+        net.pushAgain = false;
+        window.setTimeout(function () { gamePush(rec); }, 200);
+      }
+      return ok;
+    }, function () { net.pushBusy = false; return false; });
+  }
+
+  function gameDelete(rowId) {
+    var store = gameStore();
+    if (store[rowId]) { delete store[rowId]; }
+    gameMarkGone(rowId);
+    persistDb();
+    if (cloudOff()) { return Promise.resolve(false); }
+    return cloudRequest('DELETE', '?id=eq.' + encodeURIComponent(rowId), undefined, 'return=minimal').then(function (res) {
+      return !!(res && res.ok);
+    }, function () { return false; });
+  }
+
+  /* ---------- 이름·차례 ---------- */
+  function gameDisplayName(id) {
+    var snap = friendSnapshot({ id: id, cheers: 0 });
+    return snap ? snap.name : String(id || '');
+  }
+
+  function gameDisplayAvatar(id) {
+    var snap = friendSnapshot({ id: id, cheers: 0 });
+    return snap ? snap.avatar : '🙂';
+  }
+
+  function gameFriendId(rec) {
+    if (!rec) { return ''; }
+    return rec.host === currentUser ? rec.guest : rec.host;
+  }
+
+  function gameMyColor(rec) {
+    if (!rec) { return 'w'; }
+    var host = gameHostColor(rec.gameType);
+    return rec.host === currentUser ? host : gameOtherColor(host);
+  }
+
+  function gameResultText(rec) {
+    if (!rec) { return ''; }
+    var my = gameMyColor(rec), how;
+    if (!rec.winner) {
+      return rec.endType === 'stalemate' ? '무승부 · 스테일메이트' : (rec.endType === 'score' ? '무승부 · 계가' : '무승부');
+    }
+    how = rec.endType === 'checkmate' ? '체크메이트' : (rec.endType === 'resign' ? '기권' : (rec.endType === 'score' ? '계가' : ''));
+    return (rec.winner === my ? '🎉 네가 이겼어' : '😢 상대가 이겼어') + (how ? ' · ' + how : '') +
+      (rec.result ? ' (' + rec.result + ')' : '');
+  }
+
+  function gameResultShort(rec) {
+    if (!rec) { return ''; }
+    if (!rec.winner) { return rec.endType === 'stalemate' ? '무승부 · 스테일메이트' : '무승부'; }
+    return rec.winner === gameMyColor(rec) ? '🎉 네가 이겼어' : '😢 상대가 이겼어';
+  }
+
+  function gameMine() {
+    var out = { invited: [], sent: [], playing: [], finished: [] }, store = gameStore(), k, rec;
+    if (!currentUser) { return out; }
+    for (k in store) {
+      if (!hasOwn(store, k)) { continue; }
+      rec = store[k];
+      if (!rec || (rec.host !== currentUser && rec.guest !== currentUser)) { continue; }
+      if (rec.status === 'invited') { (rec.guest === currentUser ? out.invited : out.sent).push(rec); }
+      else if (rec.status === 'playing') { out.playing.push(rec); }
+      else { out.finished.push(rec); }
+    }
+    var byNew = function (a, b) { return num(b.updatedAt, 0) - num(a.updatedAt, 0); };
+    out.invited.sort(byNew);
+    out.sent.sort(byNew);
+    out.playing.sort(byNew);
+    out.finished.sort(byNew);
+    return out;
+  }
+
+  /* 그 친구와 이미 두고 있거나 초대가 오간 대국(끝난 대국은 새 초대로 다시 시작할 수 있다). */
+  function gameWithFriend(friendId) {
+    var mine = gameMine(), i;
+    for (i = 0; i < mine.playing.length; i++) { if (gameFriendId(mine.playing[i]) === friendId) { return mine.playing[i]; } }
+    for (i = 0; i < mine.sent.length; i++) { if (gameFriendId(mine.sent[i]) === friendId) { return mine.sent[i]; } }
+    for (i = 0; i < mine.invited.length; i++) { if (gameFriendId(mine.invited[i]) === friendId) { return mine.invited[i]; } }
+    return null;
+  }
+
+  /* ---------- 초대 · 수락 · 기권 · 다시 하기 ---------- */
+  function gameInvite(friendId, type) {
+    if (!state || !currentUser) { return false; }
+    friendId = resolveAccountId(friendId);
+    var u = friendAccount(friendId);
+    if (!u) { showToast('그 계정을 찾을 수 없어요'); return false; }
+    if (!friendId || friendId === currentUser) { showToast('나에게는 초대할 수 없어요'); return false; }
+    if (isSuspendedUser(u)) { showToast('정지된 계정은 초대할 수 없어요'); return false; }
+    if (friendIndexOf(friendId) < 0) { showToast('친구에게만 게임을 초대할 수 있어요'); return false; }
+    if (!restUnlocked()) { showToast('공부 5개를 하면 휴식 게임이 열려요'); return false; }
+    var busy = gameWithFriend(friendId);
+    if (busy) {
+      if (busy.status === 'playing') {
+        showToast(gameDisplayName(friendId) + ' 님과 이미 두는 중이에요 · 그 대국을 이어서 둘게요');
+        netOpenView(busy.id);
+        return false;
+      }
+      showToast(busy.host === currentUser ? '이미 초대를 보냈어요 · 수락을 기다리는 중' : '이미 이 친구의 초대가 와 있어요');
+      return false;
+    }
+    var t = gameTypeOf(type);
+    var rec = {
+      id: gameNewRowId(currentUser, friendId, t), kind: 'game', gameType: t,
+      host: currentUser, guest: friendId, status: 'invited', turn: gameHostColor(t),
+      board: gameInitialBoard(t), moved: [], last: -1, lastTo: -1, passes: 0, capH: 0, capG: 0,
+      posKeys: [], winner: '', endType: '', result: '', seq: 1, updatedAt: Date.now(), localOnly: true
+    };
+    gameStore()[rec.id] = rec;
+    persistDb();
+    setGameMode('friend');
+    renderRest();
+    showToast(gameDisplayName(friendId) + ' 님에게 ' + GAME_TYPES[t].name + ' 초대를 보냈어요 🎮');
+    gamePush(rec);
+    return true;
+  }
+
+  function gameAccept(rowId) {
+    var rec = gameLocal(rowId);
+    if (!rec || rec.status !== 'invited' || rec.guest !== currentUser) { showToast('이미 정리된 초대예요'); return false; }
+    if (!restUnlocked()) { showToast('공부 5개를 하면 휴식 게임이 열려요 · 초대는 그대로 남아 있어요'); return false; }
+    var t = rec.gameType;
+    rec.status = 'playing';
+    rec.turn = gameHostColor(t);
+    rec.board = gameInitialBoard(t);
+    rec.moved = [];
+    rec.last = -1;
+    rec.lastTo = -1;
+    rec.passes = 0;
+    rec.capH = 0;
+    rec.capG = 0;
+    rec.posKeys = [];
+    rec.winner = '';
+    rec.endType = '';
+    rec.result = '';
+    rec.seq = positiveInt(rec.seq, 1) + 1;
+    rec.updatedAt = Date.now();
+    delete rec.localOnly;
+    persistDb();
+    renderRest();
+    showToast(gameDisplayName(rec.host) + ' 님과 ' + GAME_TYPES[t].name + ' 대국을 시작해요!');
+    gamePush(rec);
+    netOpenView(rowId);
+    return true;
+  }
+
+  function gameDecline(rowId) {
+    var rec = gameLocal(rowId);
+    if (!rec || rec.status !== 'invited' || rec.guest !== currentUser) { showToast('이미 정리된 초대예요'); return false; }
+    var name = gameDisplayName(rec.host);
+    gameDelete(rowId);
+    renderRest();
+    showToast(name + ' 님의 초대를 거절했어요');
+    return true;
+  }
+
+  function gameCancel(rowId) {
+    var rec = gameLocal(rowId);
+    if (!rec || rec.status !== 'invited' || rec.host !== currentUser) { showToast('이미 정리된 초대예요'); return false; }
+    gameDelete(rowId);
+    renderRest();
+    showToast('초대를 취소했어요');
+    return true;
+  }
+
+  function gameForget(rowId) {
+    var rec = gameLocal(rowId);
+    if (!rec) { return false; }
+    gameDelete(rowId);
+    if (net.game && net.game.id === rowId) { restClose(); }
+    renderRest();
+    showToast('대국을 목록에서 지웠어요');
+    return true;
+  }
+
+  function gameFinish(rec, winner, endType) {
+    if (!rec) { return false; }
+    rec.status = 'finished';
+    rec.winner = (winner === 'w' || winner === 'b') ? winner : '';
+    rec.endType = endType || '';
+    rec.passes = 0;
+    rec.updatedAt = Date.now();
+    return true;
+  }
+
+  function gameRematch(rowId) {
+    var rec = gameLocal(rowId);
+    if (!rec || rec.status !== 'finished') { return false; }
+    rec.status = 'playing';
+    rec.turn = gameHostColor(rec.gameType);
+    rec.board = gameInitialBoard(rec.gameType);
+    rec.moved = [];
+    rec.last = -1;
+    rec.lastTo = -1;
+    rec.passes = 0;
+    rec.capH = 0;
+    rec.capG = 0;
+    rec.posKeys = [];
+    rec.winner = '';
+    rec.endType = '';
+    rec.result = '';
+    rec.seq = positiveInt(rec.seq, 1) + 1;
+    rec.updatedAt = Date.now();
+    persistDb();
+    gamePush(rec);
+    renderRest();
+    if (net.game && net.game.id === rowId) {
+      net.game = rec;
+      net.sel = -1;
+      net.legal = [];
+      netRender();
+    } else {
+      netOpenView(rowId);
+    }
+    showToast('새 대국을 시작해요 · 나는 ' + gameColorName(rec.gameType, gameMyColor(rec)) + '이에요');
+    return true;
+  }
+
+  /* ---------- 휴식 게임 탭: 혼자 / 친구랑 ---------- */
+  function setGameMode(mode) {
+    net.mode = mode === 'friend' ? 'friend' : 'solo';
+    if ($('pg-mode-solo')) {
+      $('pg-mode-solo').classList.toggle('active', net.mode === 'solo');
+      $('pg-mode-solo').setAttribute('aria-selected', net.mode === 'solo' ? 'true' : 'false');
+    }
+    if ($('pg-mode-friend')) {
+      $('pg-mode-friend').classList.toggle('active', net.mode === 'friend');
+      $('pg-mode-friend').setAttribute('aria-selected', net.mode === 'friend' ? 'true' : 'false');
+    }
+    if ($('pg-solo')) { $('pg-solo').hidden = net.mode !== 'solo'; }
+    if ($('pg-friend')) { $('pg-friend').hidden = net.mode !== 'friend'; }
+    if ($('pg-type-chess')) {
+      $('pg-type-chess').classList.toggle('active', net.type === 'chess');
+      $('pg-type-chess').setAttribute('aria-pressed', net.type === 'chess' ? 'true' : 'false');
+    }
+    if ($('pg-type-go')) {
+      $('pg-type-go').classList.toggle('active', net.type === 'go');
+      $('pg-type-go').setAttribute('aria-pressed', net.type === 'go' ? 'true' : 'false');
+    }
+    if ($('pg-new-hint')) {
+      $('pg-new-hint').textContent = GAME_TYPES[net.type].name + ' 둘 친구를 고르면 초대가 전해져요. 상대가 수락하면 바로 시작해요.';
+    }
+  }
+
+  function gameRowNode(rec, kind) {
+    var other = gameFriendId(rec), row = el('div', 'pg-row'), main = el('div', 'pg-main'), acts, btn, sub;
+    var mineTurn = rec.status === 'playing' && rec.turn === gameMyColor(rec);
+    row.setAttribute('data-game-id', rec.id);
+    row.setAttribute('data-game-kind', kind);
+    row.setAttribute('data-game-type', rec.gameType);
+    if (mineTurn) { row.className += ' myturn'; }
+    var av = el('span', 'pg-av', gameDisplayAvatar(other));
+    av.setAttribute('aria-hidden', 'true');
+    row.appendChild(av);
+    main.appendChild(el('b', 'pg-name', gameDisplayName(other) + ' 님'));
+    main.appendChild(el('span', 'pg-game', GAME_TYPES[rec.gameType].emoji + ' ' + GAME_TYPES[rec.gameType].name +
+      ((rec.status === 'playing' || rec.status === 'finished') ? ' · 나는 ' + gameColorName(rec.gameType, gameMyColor(rec)) : '')));
+    if (kind === 'invite') { sub = '게임 초대를 보냈어요'; }
+    else if (kind === 'sent') { sub = '수락을 기다리는 중'; }
+    else if (kind === 'playing') { sub = mineTurn ? '🟢 내 차례예요' : '⏳ 상대 차례'; }
+    else { sub = gameResultShort(rec); }
+    main.appendChild(el('span', 'pg-sub' + (mineTurn ? ' myturn' : ''), sub));
+    row.appendChild(main);
+
+    acts = el('div', 'pg-acts');
+    if (kind === 'invite') {
+      btn = el('button', 'btn-small', '수락');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', gameDisplayName(other) + ' 님의 게임 초대 수락');
+      btn.addEventListener('click', function () { gameAccept(rec.id); });
+      acts.appendChild(btn);
+      btn = el('button', 'btn-ghost', '거절');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', gameDisplayName(other) + ' 님의 게임 초대 거절');
+      btn.addEventListener('click', function () { gameDecline(rec.id); });
+      acts.appendChild(btn);
+    } else if (kind === 'sent') {
+      btn = el('button', 'btn-ghost', '초대 취소');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', gameDisplayName(other) + ' 님에게 보낸 게임 초대 취소');
+      btn.addEventListener('click', function () { gameCancel(rec.id); });
+      acts.appendChild(btn);
+    } else if (kind === 'playing') {
+      btn = el('button', 'btn-small', '이어서 두기');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', gameDisplayName(other) + ' 님과 ' + GAME_TYPES[rec.gameType].name + ' 이어서 두기');
+      btn.addEventListener('click', function () { netOpenView(rec.id); });
+      acts.appendChild(btn);
+    } else {
+      btn = el('button', 'btn-small', '결과 보기');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', gameDisplayName(other) + ' 님과 끝난 대국 결과 보기');
+      btn.addEventListener('click', function () { netOpenView(rec.id); });
+      acts.appendChild(btn);
+      btn = el('button', 'btn-ghost', '지우기');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', gameDisplayName(other) + ' 님과 끝난 대국 지우기');
+      btn.addEventListener('click', function () { gameForget(rec.id); });
+      acts.appendChild(btn);
+    }
+    row.appendChild(acts);
+    return row;
+  }
+
+  function gameFillList(hostId, list, kind) {
+    var host = $(hostId), i;
+    if (!host) { return; }
+    clear(host);
+    for (i = 0; i < list.length; i++) { host.appendChild(gameRowNode(list[i], kind)); }
+  }
+
+  function renderGameFriendPick() {
+    var host = $('pg-friend-list');
+    if (!host) { return; }
+    clear(host);
+    var list = liveFriends(), i, snap, btn, main;
+    if (!list.length) {
+      host.appendChild(el('p', 'rest-hint', '아직 친구가 없어요. 친구 탭에서 ‘＋ 친구 추가’로 친구를 맺으면 함께 둘 수 있어요.'));
+      return;
+    }
+    for (i = 0; i < list.length; i++) {
+      snap = list[i];
+      btn = el('button', 'pg-friend');
+      btn.type = 'button';
+      btn.setAttribute('data-friend-id', snap.id);
+      btn.setAttribute('aria-label', snap.name + ' 님에게 ' + GAME_TYPES[net.type].name + ' 초대');
+      btn.disabled = !!snap.suspended;
+      var av = el('span', 'pg-av', snap.avatar);
+      av.setAttribute('aria-hidden', 'true');
+      btn.appendChild(av);
+      main = el('div', 'pg-main');
+      main.appendChild(el('b', 'pg-name', snap.name));
+      main.appendChild(el('span', 'pg-sub', snap.suspended ? '⛔ 정지된 계정' : (snap.checkedToday ? '오늘 출석 완료' : '지금 초대할 수 있어요')));
+      btn.appendChild(main);
+      btn.appendChild(el('span', 'pg-go', GAME_TYPES[net.type].emoji + ' 초대'));
+      btn.addEventListener('click', (function (fid) {
+        return function () { gameInvite(fid, net.type); };
+      })(snap.id));
+      host.appendChild(btn);
+    }
+  }
+
+  function renderGameZone() {
+    if (!state || !currentUser) { return; }
+    var mine = gameMine();
+    gameFillList('pg-invite-list', mine.invited, 'invite');
+    gameFillList('pg-out-list', mine.sent, 'sent');
+    gameFillList('pg-active-list', mine.playing, 'playing');
+    gameFillList('pg-done-list', mine.finished, 'done');
+    if ($('pg-invite-card')) { $('pg-invite-card').hidden = !mine.invited.length; }
+    if ($('pg-out-card')) { $('pg-out-card').hidden = !mine.sent.length; }
+    if ($('pg-active-card')) { $('pg-active-card').hidden = !mine.playing.length; }
+    if ($('pg-done-card')) { $('pg-done-card').hidden = !mine.finished.length; }
+    setNodeText('pg-invite-count', String(mine.invited.length));
+    setNodeText('pg-out-count', String(mine.sent.length));
+    setNodeText('pg-active-count', String(mine.playing.length));
+    setNodeText('pg-done-count', String(mine.finished.length));
+    /* 새 초대가 오면 친구랑 하기 화면으로 한 번 열어 준다. */
+    var inviteKey = '', ii;
+    for (ii = 0; ii < mine.invited.length; ii++) { inviteKey += mine.invited[ii].id + ';'; }
+    if (inviteKey && inviteKey !== net.inviteKey) {
+      net.inviteKey = inviteKey;
+      setGameMode('friend');
+    } else if (!inviteKey) {
+      net.inviteKey = '';
+    }
+    if ($('tab-games-badge')) {
+      $('tab-games-badge').hidden = !mine.invited.length;
+      $('tab-games-badge').textContent = mine.invited.length > 9 ? '9+' : String(mine.invited.length);
+    }
+    renderGameFriendPick();
+    setGameMode(net.mode);
+  }
+
+  /* 휴식 게임 탭을 보고 있는 동안 초대·수락을 6초마다 다시 맞춘다. */
+  function gameZoneLoop(on) {
+    if (net.zoneTimer) {
+      try { window.clearInterval(net.zoneTimer); } catch (e) {}
+      net.zoneTimer = 0;
+    }
+    if (!on || !window.setInterval || cloudOff()) { return; }
+    net.zoneTimer = window.setInterval(function () {
+      if (document.hidden || net.view) { return; }
+      if (activeTabName() !== 'games') { return; }
+      cloudRefreshSoon();
+    }, 6000);
+  }
+
+  /* ---------- 대국 화면 ---------- */
+  function netStopTimer() {
+    if (net.timer) {
+      try { window.clearInterval(net.timer); } catch (e) {}
+      net.timer = 0;
+    }
+  }
+
+  function netStartTimer() {
+    netStopTimer();
+    if (!window.setInterval || cloudOff()) { return; }
+    net.timer = window.setInterval(function () { netPoll(false); }, GAME_POLL_MS);
+  }
+
+  function netOtherName() {
+    var rec = net.game;
+    return rec ? gameDisplayName(gameFriendId(rec)) : '';
+  }
+
+  function netHeadHtml() {
+    return '<div class="pg-play-bar">' +
+      '<span class="chip" id="net-turn">내 차례</span>' +
+      '<span class="pg-play-sub" id="net-play-sub">상대를 기다리는 중</span>' +
+      '</div>';
+  }
+
+  function netOpenView(rowId) {
+    var rec = gameLocal(rowId);
+    if (!rec) { showToast('대국을 찾을 수 없어요'); return false; }
+    if (!restUnlocked()) { showToast('공부 5개를 하면 휴식 게임이 열려요'); return false; }
+    restStopCurrent();
+    restGameKey = 'net';
+    net.game = rec;
+    net.view = rec.gameType;
+    net.sel = -1;
+    net.legal = [];
+    if ($('rest-menu')) { $('rest-menu').hidden = true; }
+    if ($('rest-lock')) { $('rest-lock').hidden = true; }
+    if ($('rest-play')) { $('rest-play').hidden = false; }
+    if ($('rest-restart')) { $('rest-restart').textContent = '⟳ 새로고침'; }
+    var t = GAME_TYPES[rec.gameType];
+    setNodeText('rest-title', t.emoji + ' ' + t.name + ' · ' + netOtherName());
+    var stage = $('rest-stage');
+    if (stage) { stage.innerHTML = ''; }
+    if (rec.gameType === 'chess') { netChessStart(stage); } else { netGoStart(stage); }
+    restStopFn = function () { netStopTimer(); };
+    netStartTimer();
+    netPoll(true);
+    try { if (window.scrollTo) { window.scrollTo(0, 0); } } catch (e) {}
+    return true;
+  }
+
+  function netRender() {
+    var rec = net.game;
+    if (!rec) { return; }
+    var mine = rec.status === 'playing' && rec.turn === gameMyColor(rec);
+    var turnEl = $('net-turn');
+    if (turnEl) {
+      turnEl.textContent = rec.status === 'finished' ? '🏁 대국 끝'
+        : (rec.status === 'invited' ? '⏳ 초대 대기' : (mine ? '🟢 내 차례' : '⏳ 상대 차례'));
+    }
+    var sub = $('net-play-sub');
+    if (sub) {
+      sub.textContent = netOtherName() + ' 님 · 나는 ' + gameColorName(rec.gameType, gameMyColor(rec));
+    }
+    var over = $('net-over');
+    if (over) { over.hidden = rec.status !== 'finished'; }
+    setNodeText('net-over-text', rec.status === 'finished' ? gameResultText(rec) : '');
+    if ($('net-actions')) { $('net-actions').hidden = rec.status !== 'playing'; }
+    if (rec.gameType === 'chess') { netChessRender(); } else { netGoRender(); }
+  }
+
+  /* --- 체스 --- */
+  function netChessState(rec) {
+    var b = [], i, p, s = rec.board, moved = {};
+    for (i = 0; i < 64; i++) {
+      p = s.charAt(i);
+      b[i] = (p && p !== '.') ? p : null;
+    }
+    for (i = 0; i < rec.moved.length; i++) { moved[rec.moved[i]] = true; }
+    return {
+      b: b, turn: rec.turn === 'b' ? 'b' : 'w', moved: moved,
+      last: num(rec.last, -1), lastTo: num(rec.lastTo, -1),
+      over: rec.status === 'finished', result: ''
+    };
+  }
+
+  function netChessEncode(st) {
+    var out = '', i, p;
+    for (i = 0; i < 64; i++) {
+      p = st.b[i];
+      out += p ? p : '.';
+    }
+    return out;
+  }
+
+  function netChessRender() {
+    var board = $('net-chess-board'), rec = net.game;
+    if (!board || !rec) { return; }
+    var st = netChessState(rec), i, r, c, sq, p, sp, j, k, mine, chk;
+    board.innerHTML = '';
+    for (i = 0; i < 64; i++) {
+      r = Math.floor(i / 8);
+      c = i % 8;
+      sq = document.createElement('button');
+      sq.type = 'button';
+      sq.className = 'chess-sq' + (((r + c) % 2) ? ' dark' : '');
+      if (i === st.last || i === st.lastTo) { sq.className += ' last'; }
+      if (i === net.sel) { sq.className += ' sel'; }
+      for (j = 0; j < net.legal.length; j++) {
+        if (net.legal[j].to === i) { sq.className += st.b[i] ? ' move cap' : ' move'; break; }
+      }
+      sq.setAttribute('data-i', i);
+      sq.setAttribute('aria-label', '체스칸 ' + 'abcdefgh'.charAt(c) + (8 - r));
+      p = st.b[i];
+      if (p) {
+        sp = document.createElement('span');
+        sp.className = 'chess-piece ' + chessColor(p);
+        sp.textContent = CHESS_GLYPH[p.toUpperCase()];
+        sq.appendChild(sp);
+      }
+      board.appendChild(sq);
+    }
+    mine = rec.status === 'playing' && rec.turn === gameMyColor(rec);
+    k = chessKingSquare(st, st.turn);
+    chk = k >= 0 && chessAttacked(st, k, chessOther(st.turn));
+    setNodeText('net-status', rec.status === 'finished' ? gameResultText(rec)
+      : (rec.status === 'invited' ? '상대가 수락하면 시작해요'
+        : ((chk ? '체크! ' : '') + (mine ? '내 차례 · 수를 두세요' : '상대 수를 기다리는 중'))));
+    setNodeText('net-hint', rec.status === 'finished' ? '대국이 끝났어요 · 다시 하기로 새 판을 시작할 수 있어요.'
+      : (rec.status === 'invited' ? '상대가 수락하면 시작해요.'
+        : (mine ? '기물을 누르고 갈 곳을 누르면 상대 화면에 바로 전해져요.' : '상대가 두면 2초 안에 이 화면에 나타나요.')));
+  }
+
+  function netChessClick(ev) {
+    var node = ev.target, i = -1, rec = net.game, j, hit, st, my;
+    while (node && node !== this) {
+      if (node.getAttribute && node.getAttribute('data-i') !== null) { i = Number(node.getAttribute('data-i')); break; }
+      node = node.parentNode;
+    }
+    if (i < 0 || !rec || rec.status !== 'playing') { return; }
+    my = gameMyColor(rec);
+    if (rec.turn !== my) { showToast('상대 차례예요 · 잠시 기다려 주세요'); return; }
+    st = netChessState(rec);
+    if (net.sel >= 0 && net.legal.length) {
+      hit = false;
+      for (j = 0; j < net.legal.length; j++) {
+        if (net.legal[j].from === net.sel && net.legal[j].to === i) { hit = true; break; }
+      }
+      if (hit) { netChessMove(net.sel, i); return; }
+    }
+    if (st.b[i] && chessColor(st.b[i]) === my) {
+      net.sel = i;
+      net.legal = chessLegalMoves(st, i);
+      netChessRender();
+      return;
+    }
+    net.sel = -1;
+    net.legal = [];
+    netChessRender();
+  }
+
+  function netChessMove(from, to) {
+    var rec = net.game, st, legal, mv = null, i, k, cap, moves, inCheck;
+    if (!rec || rec.status !== 'playing') { return false; }
+    var my = gameMyColor(rec);
+    if (rec.turn !== my) { showToast('상대 차례예요'); return false; }
+    st = netChessState(rec);
+    legal = chessLegalMoves(st, from);
+    for (i = 0; i < legal.length; i++) {
+      if (legal[i].to === to) { mv = legal[i]; break; }
+    }
+    if (!mv) { return false; }
+    cap = st.b[to];
+    chessApply(st, mv);
+    rec.board = netChessEncode(st);
+    rec.moved = [];
+    for (k in st.moved) {
+      if (hasOwn(st.moved, k)) { rec.moved.push(Number(k)); }
+    }
+    rec.last = st.last;
+    rec.lastTo = st.lastTo;
+    rec.turn = st.turn;
+    rec.seq = positiveInt(rec.seq, 0) + 1;
+    rec.updatedAt = Date.now();
+    net.sel = -1;
+    net.legal = [];
+    moves = chessAllMoves(st);
+    if (!moves.length) {
+      inCheck = chessAttacked(st, chessKingSquare(st, st.turn), chessOther(st.turn));
+      if (inCheck) { gameFinish(rec, gameOtherColor(st.turn), 'checkmate'); }
+      else { gameFinish(rec, '', 'stalemate'); }
+    }
+    persistDb();
+    netRender();
+    renderGameZone();
+    gamePush(rec);
+    if (mv.promo) { showToast('폰이 퀸으로 승격했어요! 👑'); }
+    else if (cap) { showToast(chessNameOf(cap) + '을(를) 잡았어요!'); }
+    if (rec.status === 'finished') { showToast(gameResultText(rec)); }
+    return true;
+  }
+
+  function netChessStart(stage) {
+    if (!stage) { return; }
+    stage.innerHTML = netHeadHtml() +
+      '<div class="chess-status" id="net-status">내 차례</div>' +
+      '<div class="chess-board" id="net-chess-board" role="grid" aria-label="친구와 함께 두는 체스판"></div>' +
+      '<div class="rest-actions" id="net-actions">' +
+        '<button class="btn-ghost" id="net-refresh" type="button">⟳ 상대 수 확인</button>' +
+        '<button class="btn-ghost" id="net-resign" type="button">🏳️ 기권</button>' +
+      '</div>' +
+      '<div class="pg-over" id="net-over" hidden>' +
+        '<p class="pg-over-text" id="net-over-text"></p>' +
+        '<div class="pg-over-actions">' +
+          '<button class="btn-primary" id="net-again" type="button">다시 하기</button>' +
+          '<button class="btn-ghost" id="net-leave" type="button">방 나가기</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="rest-hint" id="net-hint">기물을 누르고 갈 곳을 누르면 상대 화면에 바로 전해져요.</p>';
+    if ($('net-chess-board')) { $('net-chess-board').addEventListener('click', netChessClick); }
+    netBindPlayActions();
+    netRender();
+  }
+
+  function netBindPlayActions() {
+    if ($('net-refresh')) {
+      $('net-refresh').addEventListener('click', function () {
+        netPoll(true);
+        showToast('상대 수를 확인했어요');
+      });
+    }
+    if ($('net-resign')) { $('net-resign').addEventListener('click', netResign); }
+    if ($('net-pass')) { $('net-pass').addEventListener('click', netGoPass); }
+    if ($('net-again')) {
+      $('net-again').addEventListener('click', function () {
+        if (net.game) { gameRematch(net.game.id); }
+      });
+    }
+    if ($('net-leave')) { $('net-leave').addEventListener('click', restClose); }
+  }
+
+  /* --- 9×9 바둑 --- */
+  function netGoState(rec) {
+    var b = [], i, ch, s = rec.board;
+    for (i = 0; i < 81; i++) {
+      ch = s.charAt(i);
+      b[i] = ch === '1' ? 1 : (ch === '2' ? 2 : 0);
+    }
+    return {
+      b: b, turn: rec.turn === 'w' ? 2 : 1, moves: 0, passes: positiveInt(rec.passes, 0),
+      capB: positiveInt(rec.capH, 0), capW: positiveInt(rec.capG, 0),
+      last: num(rec.last, -1), over: rec.status === 'finished', result: '',
+      ai: false, posKeys: rec.posKeys.slice(0)
+    };
+  }
+
+  function netGoRender() {
+    var board = $('net-go-grid'), rec = net.game;
+    if (!board || !rec) { return; }
+    var st = netGoState(rec), i, pt, stone, svg, mine, myCap, otherCap;
+    board.innerHTML = '';
+    for (i = 0; i < 81; i++) {
+      pt = document.createElement('button');
+      pt.type = 'button';
+      pt.className = 'go-pt';
+      pt.setAttribute('data-i', i);
+      pt.setAttribute('aria-label', '바둑 ' + (Math.floor(i / 9) + 1) + '줄 ' + (i % 9 + 1) + '칸');
+      if (i === st.last) { pt.className += ' last'; }
+      if (st.b[i]) {
+        stone = document.createElement('i');
+        stone.className = st.b[i] === 1 ? 'b' : 'w';
+        pt.appendChild(stone);
+      }
+      board.appendChild(pt);
+    }
+    svg = $('net-go-lines');
+    if (svg) { svg.innerHTML = goGridSvg(); }
+    mine = rec.status === 'playing' && rec.turn === gameMyColor(rec);
+    myCap = gameMyColor(rec) === 'b' ? st.capB : st.capW;
+    otherCap = gameMyColor(rec) === 'b' ? st.capW : st.capB;
+    setNodeText('net-status', rec.status === 'finished' ? gameResultText(rec)
+      : (rec.status === 'invited' ? '상대가 수락하면 시작해요'
+        : (mine ? '내 차례 · 돌을 놓으세요' : '상대 수를 기다리는 중')));
+    setNodeText('net-hint', rec.status === 'finished' ? '대국이 끝났어요 · 다시 하기로 새 판을 시작할 수 있어요.'
+      : ('따낸 돌 — 나 ' + myCap + '개 · 상대 ' + otherCap + '개. 서로 패스하면 계가해요.'));
+  }
+
+  function netGoPlay(i) {
+    var rec = net.game, st, color, res;
+    if (!rec || rec.status !== 'playing') { return false; }
+    var my = gameMyColor(rec);
+    if (rec.turn !== my) { showToast('상대 차례예요 · 잠시 기다려 주세요'); return false; }
+    st = netGoState(rec);
+    color = my === 'b' ? 1 : 2;
+    res = goTry(st, i, color);
+    if (!res) { showToast(st.b[i] ? '이미 돌이 있어요' : '여기엔 둘 수 없어요 (활로 없음/패)'); return false; }
+    st.posKeys.push(st.b.join(''));
+    if (st.posKeys.length > GAME_POS_KEEP) { st.posKeys = st.posKeys.slice(st.posKeys.length - GAME_POS_KEEP); }
+    rec.board = res.b.join('');
+    rec.last = i;
+    rec.passes = 0;
+    if (color === 1) { rec.capH = positiveInt(rec.capH, 0) + res.captured; }
+    else { rec.capG = positiveInt(rec.capG, 0) + res.captured; }
+    rec.posKeys = st.posKeys.slice(0);
+    rec.turn = gameOtherColor(my);
+    rec.seq = positiveInt(rec.seq, 0) + 1;
+    rec.updatedAt = Date.now();
+    if (res.captured) { showToast(res.captured + '개의 돌을 따냈어요!'); }
+    persistDb();
+    netRender();
+    renderGameZone();
+    gamePush(rec);
+    return true;
+  }
+
+  function netGoPass() {
+    var rec = net.game, st, sc;
+    if (!rec || rec.status !== 'playing') { return false; }
+    var my = gameMyColor(rec);
+    if (rec.turn !== my) { showToast('상대 차례예요'); return false; }
+    rec.passes = positiveInt(rec.passes, 0) + 1;
+    rec.turn = gameOtherColor(my);
+    rec.last = -1;
+    rec.seq = positiveInt(rec.seq, 0) + 1;
+    rec.updatedAt = Date.now();
+    if (rec.passes >= 2) {
+      st = netGoState(rec);
+      sc = goScore(st);
+      gameFinish(rec, sc.black > sc.white ? 'b' : 'w', 'score');
+      rec.result = '흑 ' + sc.black + '집 · 백 ' + Math.floor(sc.white) + '집';
+      showToast('계가했어요 · ' + rec.result);
+    } else {
+      showToast('한 번 패스했어요 · 상대도 패스하면 계가해요');
+    }
+    persistDb();
+    netRender();
+    renderGameZone();
+    gamePush(rec);
+    return true;
+  }
+
+  function netResign() {
+    var rec = net.game;
+    if (!rec || rec.status !== 'playing') { return false; }
+    gameFinish(rec, gameOtherColor(gameMyColor(rec)), 'resign');
+    rec.seq = positiveInt(rec.seq, 0) + 1;
+    rec.updatedAt = Date.now();
+    persistDb();
+    netRender();
+    renderGameZone();
+    gamePush(rec);
+    showToast('기권했어요 · 상대가 이겼어요');
+    return true;
+  }
+
+  function netGoStart(stage) {
+    if (!stage) { return; }
+    stage.innerHTML = netHeadHtml() +
+      '<div class="go-status" id="net-status">내 차례</div>' +
+      '<div class="go-board" id="net-go-board" role="grid" aria-label="친구와 함께 두는 바둑판">' +
+        '<svg class="go-svg" id="net-go-lines" viewBox="0 0 90 90" preserveAspectRatio="none" aria-hidden="true"></svg>' +
+        '<div class="go-grid" id="net-go-grid"></div>' +
+      '</div>' +
+      '<div class="rest-actions" id="net-actions">' +
+        '<button class="btn-ghost" id="net-refresh" type="button">⟳ 상대 수 확인</button>' +
+        '<button class="btn-ghost" id="net-pass" type="button">패스</button>' +
+      '</div>' +
+      '<button class="btn-ghost rest-wide pg-resign" id="net-resign" type="button">🏳️ 기권</button>' +
+      '<div class="pg-over" id="net-over" hidden>' +
+        '<p class="pg-over-text" id="net-over-text"></p>' +
+        '<div class="pg-over-actions">' +
+          '<button class="btn-primary" id="net-again" type="button">다시 하기</button>' +
+          '<button class="btn-ghost" id="net-leave" type="button">방 나가기</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="rest-hint" id="net-hint">돌을 눌러 두면 상대 화면에 바로 전해져요.</p>';
+    if ($('net-go-board')) { $('net-go-board').addEventListener('click', netGoClick); }
+    netBindPlayActions();
+    netRender();
+  }
+
+  function netGoClick(ev) {
+    var node = ev.target, i = -1;
+    while (node && node !== this) {
+      if (node.getAttribute && node.getAttribute('data-i') !== null) { i = Number(node.getAttribute('data-i')); break; }
+      node = node.parentNode;
+    }
+    if (i >= 0) { netGoPlay(i); }
+  }
+
+  /* ---------- 상대 수 받기 ---------- */
+  function netPoll(force) {
+    var rec = net.game;
+    if (!rec || net.pollBusy) { return Promise.resolve(false); }
+    if (cloudOff()) { return Promise.resolve(false); }
+    if (document.hidden && force !== true) { return Promise.resolve(false); }
+    net.pollBusy = true;
+    var id = rec.id;
+    return gameFetchRow(id).then(function (res) {
+      net.pollBusy = false;
+      var cur = net.game;
+      if (!cur || cur.id !== id) { return false; }
+      if (!res.ok) {
+        setNodeText('net-hint', '서버에 연결하지 못했어요 · 잠시 뒤 다시 확인해요');
+        return false;
+      }
+      if (!res.row) {
+        if (cur.status === 'invited' || cur.status === 'finished') {
+          var store = gameStore();
+          if (store[id]) { delete store[id]; }
+          gameMarkGone(id);
+          persistDb();
+          renderRest();
+          showToast(cur.status === 'invited' ? '상대가 초대를 취소했어요' : '상대가 이 대국을 지웠어요');
+          restClose();
+        }
+        return false;
+      }
+      var incoming = normalizeGameRow(id, res.row.data);
+      if (!incoming) { return false; }
+      if (incoming.seq > positiveInt(cur.seq, 0)) {
+        gameStore()[id] = incoming;
+        net.game = incoming;
+        net.sel = -1;
+        net.legal = [];
+        persistDb();
+        netRender();
+        renderGameZone();
+        if (incoming.status === 'finished' && cur.status !== 'finished') { showToast(gameResultText(incoming)); }
+        return true;
+      }
+      if (incoming.seq < positiveInt(cur.seq, 0)) { gamePush(cur); }
+      return false;
+    }, function () { net.pollBusy = false; return false; });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function openGameSheet(friendId) {
+    if (!friendId) { return; }
+    net.sheetFriend = resolveAccountId(friendId);
+    setNodeText('sheet-game-note', gameDisplayName(net.sheetFriend) + ' 님에게 어떤 게임을 초대할까요? 상대가 수락하면 바로 시작해요.');
+    openSheet('sheet-game');
+  }
+
+  function gameInviteSheetPick(type) {
+    var fid = net.sheetFriend;
+    closeSheet('sheet-game');
+    if (fid) { gameInvite(fid, type); }
+  }
+
+  function bindGameEvents() {
+    bind('pg-mode-solo', 'click', function () { setGameMode('solo'); });
+    bind('pg-mode-friend', 'click', function () { setGameMode('friend'); });
+    bind('pg-type-chess', 'click', function () { net.type = 'chess'; setGameMode('friend'); });
+    bind('pg-type-go', 'click', function () { net.type = 'go'; setGameMode('friend'); });
+    bind('sheet-game-close', 'click', function () { closeSheet('sheet-game'); });
+    bind('sheet-game-chess', 'click', function () { gameInviteSheetPick('chess'); });
+    bind('sheet-game-go', 'click', function () { gameInviteSheetPick('go'); });
+    bind('chat-game', 'click', function () {
+      if (chatState.friendId) { openGameSheet(chatState.friendId); }
+    });
+  }
+
   function boot() {
     db = loadDb();
     /* v1.9.7 첫 실행: 이 기기에 남아 있던 제작자 외 테스트 계정을 한 번만 정리한다. */
@@ -10996,6 +12215,30 @@
           rowId: freqRowId,
           isRowId: isFreqRowId,
           pull: cloudPullNow
+        },
+        game: {
+          invite: gameInvite,
+          accept: gameAccept,
+          decline: gameDecline,
+          cancel: gameCancel,
+          forget: gameForget,
+          rematch: gameRematch,
+          list: function () { return JSON.parse(JSON.stringify(gameStore())); },
+          mine: function () { return JSON.parse(JSON.stringify(gameMine())); },
+          rowId: gameNewRowId,
+          isRowId: isGameRowId,
+          members: gameRowMembers,
+          open: netOpenView,
+          close: restClose,
+          move: function (f, t) { return netChessMove(f, t); },
+          go: function (i) { return netGoPlay(i); },
+          pass: netGoPass,
+          resign: netResign,
+          poll: netPoll,
+          mode: setGameMode,
+          sheet: openGameSheet,
+          type: function () { return net.type; },
+          state: function () { return net.game ? JSON.parse(JSON.stringify(net.game)) : null; }
         },
         cheer: onCheer,
         findAccountMatches: findAccountMatches,
