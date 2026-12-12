@@ -10346,7 +10346,7 @@
     if (chessDiffLevel <= 1) { return chessAiRandomish(st, moves); }
     if (chessDiffLevel === 2) { return chessAiGreedy(st, moves); }
     if (chessDiffLevel === 3) { return chessAiTwoPly(st, moves); }
-    return chessAiDeep(st, moves, chessDiffLevel >= 5 ? 5 : 4, chessDiffLevel >= 5 ? 900 : 600);
+    return chessAiDeep(st, moves, chessDiffLevel >= 5 ? 5 : 4, chessDiffLevel >= 5 ? 700 : 500);
   }
 
   /* 1단계 입문: 합법 수 중 거의 무작위. 잡을 수 있어도 열에 한 번쯤만 잡는다. */
@@ -10420,7 +10420,7 @@
     var ctx = chessSearchCtx;
     if (!ctx) { return false; }
     ctx.nodes += 1;
-    if ((ctx.nodes & 255) === 0 && (Date.now() - ctx.start) > ctx.budget) { ctx.aborted = true; }
+    if ((ctx.nodes & 63) === 0 && (Date.now() - ctx.start) > ctx.budget) { ctx.aborted = true; }
     return ctx.aborted;
   }
 
