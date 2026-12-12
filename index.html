@@ -426,7 +426,7 @@
   .ai-list dt{margin:0;flex:none;width:64px;color:var(--muted);font-weight:800}
   .ai-list dd{margin:0;color:var(--ink);font-weight:600;line-height:1.45}
 
-  /* 📜 버전 기록 (v2.1.3) */
+  /* 📜 버전 기록 (v2.2.0) */
   .ver-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
   .ver-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--soft-bg-2)}
   .ver-item.is-now{background:var(--primary-soft);border-color:var(--primary-line)}
@@ -442,6 +442,86 @@
   .ver-banner{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--primary-soft);border-bottom:1px solid var(--primary-line);font-size:11.5px;font-weight:700;color:var(--primary-dark)}
   .ver-banner p{margin:0;flex:1;min-width:0;word-break:keep-all;line-height:1.4}
   .ver-banner a{flex:none;font-size:11.5px;font-weight:900;color:#fff;background:var(--primary-dark);padding:6px 10px;border-radius:9px;text-decoration:none;white-space:nowrap}
+
+  /* 💬 친구 대화 (v2.2.0) */
+  .f-chat{
+    grid-column:1 / -1;display:flex;align-items:center;gap:7px;width:100%;margin-top:9px;
+    border:1px solid var(--mint-line);background:var(--mint-soft);color:var(--mint-ink);
+    border-radius:12px;padding:8px 10px;min-height:38px;font-family:inherit;
+    font-size:12px;font-weight:800;cursor:pointer;text-align:left;
+  }
+  .f-chat:active{transform:scale(.985)}
+  .f-chat-ico{flex:none;font-size:13px;line-height:1}
+  .f-chat-label{flex:none;font-weight:900;letter-spacing:-.01em}
+  .f-chat-preview{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ghost-ink);font-weight:700}
+  .f-chat-time{flex:none;font-size:10.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .f-chat-new{
+    flex:none;display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;
+    border-radius:9px;background:var(--primary);color:#fff;font-size:10px;font-weight:900;line-height:1;
+  }
+
+  .chat-screen{position:fixed;inset:0;z-index:75;display:flex;justify-content:center;background:var(--bg)}
+  .chat-screen[hidden]{display:none}
+  .chat-panel{display:flex;flex-direction:column;width:100%;max-width:480px;height:100%;min-height:0;background:var(--bg)}
+  .chat-head{
+    flex:none;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) 12px 9px;
+    background:var(--tabbar-bg);border-bottom:1px solid var(--line);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  .chat-back{
+    flex:none;width:34px;height:34px;border:0;border-radius:11px;background:var(--soft-bg);color:var(--ink);
+    font-size:16px;font-weight:900;line-height:1;cursor:pointer;
+  }
+  .chat-back:active{transform:scale(.94)}
+  .chat-refresh{color:var(--muted);font-size:15px}
+  .chat-who{display:flex;align-items:center;gap:9px;flex:1;min-width:0}
+  .chat-av{flex:none;width:36px;height:36px;border-radius:12px;background:var(--avatar-bg);display:grid;place-items:center;font-size:19px}
+  .chat-who-text{min-width:0;flex:1}
+  .chat-who-text b{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-who-text span{display:block;font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chat-body{
+    flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    padding:14px 12px 16px;display:flex;flex-direction:column;gap:7px;
+  }
+  /* 메시지가 적을 때는 입력창 위에서부터 쌓이게 하는 빈 칸(넘칠 때는 0으로 줄어든다) */
+  .chat-body::before{content:"";flex:1 1 auto}
+  .chat-day{align-self:center;margin:6px 0 2px;padding:4px 12px;border-radius:999px;background:var(--soft-bg);color:var(--muted);font-size:10.5px;font-weight:800}
+  .chat-row{display:flex;align-items:flex-end;gap:7px;max-width:100%}
+  .chat-row.mine{flex-direction:row-reverse}
+  .chat-face{flex:none;width:28px;height:28px;border-radius:9px;background:var(--avatar-bg);display:grid;place-items:center;font-size:15px}
+  .chat-wrap{display:flex;flex-direction:column;gap:3px;min-width:0;max-width:78%}
+  .chat-row.mine .chat-wrap{align-items:flex-end}
+  .chat-bubble{
+    padding:9px 12px;border-radius:15px;border-bottom-left-radius:6px;background:var(--card);border:1px solid var(--line);
+    color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;
+    box-shadow:0 2px 8px rgba(30,25,60,.05);
+  }
+  .chat-row.mine .chat-bubble{
+    border:0;border-bottom-left-radius:15px;border-bottom-right-radius:6px;
+    background:linear-gradient(160deg,var(--primary-grad-a),var(--primary-grad-b));color:#fff;
+    box-shadow:0 6px 14px var(--primary-shadow);
+  }
+  .chat-meta{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--muted)}
+  .chat-time{font-variant-numeric:tabular-nums}
+  .chat-pending{color:var(--gold);font-weight:800}
+  .chat-empty{margin:auto;padding:22px 16px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.6}
+  .chat-empty .e-emoji{display:block;font-size:34px;margin-bottom:8px}
+  .chat-composer{
+    flex:none;display:flex;align-items:center;gap:7px;
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:var(--tabbar-bg);border-top:1px solid var(--line);
+  }
+  .chat-input{
+    flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);
+    border-radius:20px;padding:10px 14px;font-family:inherit;font-size:16px;line-height:1.35;
+  }
+  .chat-input:focus{outline:none;box-shadow:var(--ring)}
+  .chat-send{
+    flex:none;min-width:56px;height:40px;border:0;border-radius:20px;
+    background:linear-gradient(160deg,var(--primary-grad-a),var(--primary-grad-b));color:#fff;
+    font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 6px 14px var(--primary-shadow);
+  }
+  .chat-send:active{transform:scale(.96)}
 
   /* 로그인 · 회원가입 */
   .auth{
@@ -1608,7 +1688,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.1.3</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.2.0</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1616,12 +1696,13 @@
           <div><dt>앱 설정</dt><dd>내 계정 관리에서 앱 이름·테마·탭 구성·보상 규칙을 바꿀 수 있어요 (앱 전체 적용)</dd></div>
           <div><dt>퀴즈</dt><dd>수학·9개 외국어·음악, 과목마다 3단계 · 5문제 세트 · 정답 포인트와 통과 보상</dd></div>
           <div><dt>친구</dt><dd>공용 서버에 가입된 계정을 아이디·이름·이메일·전화번호로 찾아 친구로 추가하고, 그 계정의 실제 포인트·연속 출석을 함께 봐요</dd></div>
+          <div><dt>친구 대화</dt><dd>친구 카드의 💬 대화를 누르면 그 친구와 1:1 대화를 나눠요. 보낸 메시지는 공용 서버에 저장돼 다른 기기에서도 이어지고, 대화방이 열려 있는 동안 2.5초마다 새 메시지를 확인해요</dd></div>
           <div><dt>상점</dt><dd>포인트로 특별 아바타·칭호·테마를 사서 장착하고, 출석 보호권으로 하루 결석을 막을 수 있어요</dd></div>
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 관리자는 다른 계정을 조정·정지·정지 해제할 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
           <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스(AI 대국)·9×9 바둑(AI/번갈아)·집짓기·짝맞추기를 즐겨요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
-          <div><dt>버전</dt><dd>2.1.3</dd></div>
+          <div><dt>버전</dt><dd>2.2.0</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1629,25 +1710,51 @@
       <div class="card version-card" id="version-card">
         <h2 class="card-title"><span aria-hidden="true">📜</span>버전 기록</h2>
         <ul class="ver-list">
-          <li class="ver-item is-now" data-ver="2.1.3">
+          <li class="ver-item is-now" data-ver="2.2.0">
             <div class="ver-main">
-              <div class="ver-top"><b class="ver-tag">v2.1.3</b><span class="ver-chip">지금 버전</span></div>
+              <div class="ver-top"><b class="ver-tag">v2.2.0</b><span class="ver-chip">지금 버전</span></div>
+              <p class="ver-desc">친구랑 대화 — 친구 카드의 💬 대화로 1:1 채팅을 하고, 보낸 메시지가 공용 서버에 저장돼 다른 기기와도 이어지는 버전이에요.</p>
+            </div>
+            <a class="ver-go" id="ver-go-220" href="./index.html">이 버전으로 이동</a>
+          </li>
+          <li class="ver-item" data-ver="2.1.3">
+            <div class="ver-main">
+              <div class="ver-top"><b class="ver-tag">v2.1.3</b></div>
               <p class="ver-desc">체스 무승부 제거 — 🤝 무승부 버튼과 기물 부족·3회 반복 자동 무승부를 없앤 버전이에요.</p>
             </div>
-            <a class="ver-go" id="ver-go-213" href="./index.html">이 버전으로 이동</a>
+            <a class="ver-go" id="ver-go-213" href="./versions/v2.1.3.html">이 버전으로 이동</a>
           </li>
           <li class="ver-item" data-ver="2.1.2">
             <div class="ver-main">
               <div class="ver-top"><b class="ver-tag">v2.1.2</b></div>
-              <p class="ver-desc">무승부 없애기 전 기록 — 체스에 🤝 무승부 버튼과 기물 부족·3회 반복 무승부가 있던 버전이에요.</p>
+              <p class="ver-desc">체스 무승부 포함 — 체스에 🤝 무승부 버튼과 기물 부족·3회 반복 무승부가 있던 버전이에요.</p>
             </div>
             <a class="ver-go" id="ver-go-212" href="./versions/v2.1.2.html">이 버전으로 이동</a>
           </li>
         </ul>
-        <p class="ver-note">v2.1.2는 무승부를 없애기 전 모습을 그대로 보관한 기록용 페이지예요. 그 버전 상단에 최신 v2.1.3으로 돌아오는 링크가 있어요.</p>
+        <p class="ver-note">v2.1.3과 v2.1.2는 지난 모습을 그대로 보관한 기록용 페이지예요. 두 페이지 맨 위에 최신 v2.2.0으로 돌아오는 링크가 있어요.</p>
       </div>
     </section>
   </main>
+
+  <!-- 💬 친구 대화 (v2.2.0) -->
+  <div class="chat-screen" id="chat-screen" role="dialog" aria-modal="true" aria-labelledby="chat-name" hidden aria-hidden="true">
+    <div class="chat-panel">
+      <div class="chat-head">
+        <button class="chat-back" id="chat-back" type="button" aria-label="대화를 닫고 친구 목록으로">←</button>
+        <div class="chat-who">
+          <span class="chat-av" id="chat-av" aria-hidden="true">🙂</span>
+          <div class="chat-who-text"><b id="chat-name">친구</b><span id="chat-sub">1:1 대화</span></div>
+        </div>
+        <button class="chat-back chat-refresh" id="chat-refresh" type="button" aria-label="새 메시지 확인">⟳</button>
+      </div>
+      <div class="chat-body" id="chat-body" role="log" aria-live="polite"></div>
+      <form class="chat-composer" id="chat-form" autocomplete="off">
+        <input class="chat-input" id="chat-input" type="text" maxlength="500" enterkeyhint="send" placeholder="메시지를 입력하세요" aria-label="메시지 입력">
+        <button class="chat-send" id="chat-send" type="submit">전송</button>
+      </form>
+    </div>
+  </div>
 
   <nav class="tabbar" aria-label="주요 메뉴">
     <div class="tabbar-inner" role="tablist" id="tabbar-inner">
@@ -1857,7 +1964,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '2.1.3';
+  var APP_VERSION = '2.2.0';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -3563,6 +3670,8 @@
         if (typeof raw.syncDeletes[k] === 'string' && raw.syncDeletes[k]) { out.syncDeletes.push(raw.syncDeletes[k]); }
       }
     }
+    /* v2.2.0: 친구 대화는 계정과 따로, 이 기기에만 쌓아 두는 대화 캐시로 읽는다. */
+    out.chats = normalizeChats(raw && typeof raw === 'object' ? raw.chats : null);
     return out;
   }
 
@@ -3843,6 +3952,7 @@
   function cloudApplyRows(rows) {
     if (!(rows instanceof Array) || !db) { return false; }
     var changed = false, seen = {}, i, k, row, id, cloudAt, local, localAt, incoming, mergedRec, gone = [];
+    var chatDirty = false;
     var ownerNameFixed = false, localName;
     db.syncAt = (db.syncAt && typeof db.syncAt === 'object') ? db.syncAt : {};
     db.pushedAt = (db.pushedAt && typeof db.pushedAt === 'object') ? db.pushedAt : {};
@@ -3851,6 +3961,11 @@
       if (!row || typeof row.id !== 'string') { continue; }
       id = row.id;
       seen[id] = true;
+      /* v2.2.0: 친구 대화방 row 는 계정이 아니다. 내가 들어 있는 방만 대화 목록에 합치고 계정 데이터로는 읽지 않는다. */
+      if (isChatRowId(id)) {
+        if (chatInRoom(id, currentUser) && chatMergeInto(id, (row.data && row.data.msgs) || [])) { chatDirty = true; }
+        continue;
+      }
       if (cloudState.queue[id]) { continue; }   /* 아직 못 올린 이 기기 변경은 덮지 않는다 */
       cloudAt = Date.parse(row.created_at || '') || 0;
       if (id === CLOUD_CONFIG_ID) {
@@ -3923,6 +4038,7 @@
     if (!seen[CLOUD_CONFIG_ID] && !cloudState.queue[CLOUD_CONFIG_ID]) { cloudQueue(CLOUD_CONFIG_ID, 'push'); }
     for (i = 0; i < gone.length; i++) { delete db.users[gone[i]]; changed = true; }
     if (gone.length) { pruneFriends(); }
+    if (chatDirty) { changed = true; }
     return changed;
   }
 
@@ -4300,6 +4416,7 @@
   }
 
   function doLogout() {
+    if (chatState.room) { chatClose(); }
     if (currentUser) { saveState(); }
     db.manualLogout = true;
     db.session = '';
@@ -5161,6 +5278,7 @@
     card.appendChild(av);
     card.appendChild(main);
     card.appendChild(actions);
+    card.appendChild(makeFriendChatButton(snap));
     return card;
   }
 
@@ -5242,6 +5360,517 @@
       host.appendChild(row);
     }
 
+  }
+
+  /* ---------------- 친구 대화 (v2.2.0) ----------------
+     방 하나가 공용 서버(maeil_users)의 row 하나다. id 는 '__chat__:아이디1:아이디2'(두 아이디를 정렬해 붙임).
+     계정 아이디는 ':' 를 쓸 수 없으므로 이 id 는 validUserId 에 걸리지 않는다. 그래서 서버 목록을 계정으로
+     읽는 쪽(cloudApplyRows·친구 추가 검색·순위)에서는 계정으로 취급되지 않고 친구 목록에도 섞이지 않는다. */
+  var CHAT_PREFIX = '__chat__:';
+  var CHAT_POLL_MS = 2500;          /* 대화방이 열려 있는 동안 새 메시지를 확인하는 주기 */
+  var CHAT_PREVIEW_GAP_MS = 12000;  /* 친구 목록 미리보기를 다시 받는 최소 간격 */
+  var CHAT_TEXT_MAX = 500;
+  var CHAT_KEEP_LOCAL = 400;
+  var CHAT_KEEP_SERVER = 300;
+
+  var chatState = {
+    room: '',
+    friendId: '',
+    timer: 0,
+    pollBusy: false,
+    pushBusy: {},
+    pushAgain: {},
+    previewAt: 0,
+    sync: 'idle'
+  };
+
+  function isChatRowId(id) {
+    return typeof id === 'string' && id.indexOf(CHAT_PREFIX) === 0;
+  }
+
+  /* 두 계정의 대화방 id. 아이디 순서에 상관없이 같은 방이 되게 정렬한다. */
+  function chatRoomId(a, b) {
+    var x = String(a === undefined || a === null ? '' : a);
+    var y = String(b === undefined || b === null ? '' : b);
+    if (!x || !y) { return ''; }
+    return x <= y ? (CHAT_PREFIX + x + ':' + y) : (CHAT_PREFIX + y + ':' + x);
+  }
+
+  function chatRoomMembers(roomId) {
+    if (!isChatRowId(roomId)) { return []; }
+    var body = roomId.slice(CHAT_PREFIX.length).split(':');
+    if (body.length !== 2 || !validUserId(body[0]) || !validUserId(body[1])) { return []; }
+    return body;
+  }
+
+  function chatInRoom(roomId, uid) {
+    var m = chatRoomMembers(roomId);
+    return m.length === 2 && !!uid && (m[0] === uid || m[1] === uid);
+  }
+
+  function normalizeChatMsg(raw) {
+    if (!raw || typeof raw !== 'object') { return null; }
+    var id = typeof raw.id === 'string' ? raw.id.slice(0, 60) : '';
+    var from = typeof raw.from === 'string' ? raw.from.slice(0, 60) : '';
+    var text = trimText(typeof raw.text === 'string' ? raw.text : '').slice(0, CHAT_TEXT_MAX);
+    var at = num(raw.at, 0);
+    if (!id || !from || !text || at <= 0) { return null; }
+    return { id: id, from: from, text: text, at: at };
+  }
+
+  /* db.chats 를 저장된 모양에서 한 번 걸러 읽는다. */
+  function normalizeChats(raw) {
+    var out = {}, rooms = 0, k, rec, msgs, i, m;
+    if (!raw || typeof raw !== 'object' || raw instanceof Array) { return out; }
+    for (k in raw) {
+      if (!hasOwn(raw, k) || chatRoomMembers(k).length !== 2) { continue; }
+      if (rooms >= 60) { break; }
+      rec = raw[k];
+      if (!rec || typeof rec !== 'object') { continue; }
+      msgs = [];
+      if (rec.msgs instanceof Array) {
+        for (i = 0; i < rec.msgs.length; i++) {
+          m = normalizeChatMsg(rec.msgs[i]);
+          if (!m) { continue; }
+          if (rec.msgs[i].pending === true) { m.pending = true; }
+          msgs.push(m);
+        }
+      }
+      if (msgs.length > CHAT_KEEP_LOCAL) { msgs = msgs.slice(msgs.length - CHAT_KEEP_LOCAL); }
+      out[k] = { msgs: msgs, readAt: num(rec.readAt, 0), pulledAt: num(rec.pulledAt, 0) };
+      rooms++;
+    }
+    return out;
+  }
+
+  function chatStore() {
+    if (!db) { return {}; }
+    if (!db.chats || typeof db.chats !== 'object' || db.chats instanceof Array) { db.chats = {}; }
+    return db.chats;
+  }
+
+  function chatLocal(roomId) {
+    var store = chatStore(), rec = store[roomId];
+    if (!rec || typeof rec !== 'object') { rec = { msgs: [], readAt: 0, pulledAt: 0 }; }
+    if (!(rec.msgs instanceof Array)) { rec.msgs = []; }
+    rec.readAt = num(rec.readAt, 0);
+    rec.pulledAt = num(rec.pulledAt, 0);
+    if (chatRoomMembers(roomId).length === 2) { store[roomId] = rec; }
+    return rec;
+  }
+
+  function chatSortMsgs(a, b) {
+    if (a.at !== b.at) { return a.at - b.at; }
+    return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+  }
+
+  /* 서버에서 받은 메시지를 이 기기 대화에 합친다. 같은 id 는 한 번만 남기고, 아직 못 올린(pending) 내 메시지는 지우지 않는다. */
+  function chatMergeInto(roomId, incoming) {
+    if (!isChatRowId(roomId) || !currentUser || !chatInRoom(roomId, currentUser)) { return false; }
+    var store = chatStore();
+    var list0 = incoming instanceof Array ? incoming : [];
+    if (!store[roomId] && !list0.length) { return false; }
+    var rec = chatLocal(roomId), map = {}, list = [], before = '', after = '', i, m, key;
+    for (i = 0; i < rec.msgs.length; i++) {
+      before += String(rec.msgs[i] && rec.msgs[i].id) + (rec.msgs[i] && rec.msgs[i].pending === true ? '*' : '') + ';';
+      m = normalizeChatMsg(rec.msgs[i]);
+      if (!m || map[m.id]) { continue; }
+      if (rec.msgs[i].pending === true) { m.pending = true; }
+      map[m.id] = m;
+    }
+    for (i = 0; i < list0.length; i++) {
+      m = normalizeChatMsg(list0[i]);
+      if (!m) { continue; }
+      if (map[m.id]) {
+        if (map[m.id].pending === true) { delete map[m.id].pending; }
+        continue;
+      }
+      map[m.id] = m;
+    }
+    for (key in map) { if (hasOwn(map, key)) { list.push(map[key]); } }
+    list.sort(chatSortMsgs);
+    if (list.length > CHAT_KEEP_LOCAL) { list = list.slice(list.length - CHAT_KEEP_LOCAL); }
+    rec.msgs = list;
+    for (i = 0; i < list.length; i++) { after += list[i].id + (list[i].pending === true ? '*' : '') + ';'; }
+    return before !== after;
+  }
+
+  function chatRowData(roomId) {
+    var rec = chatLocal(roomId), msgs = [], i, m;
+    for (i = 0; i < rec.msgs.length; i++) {
+      m = normalizeChatMsg(rec.msgs[i]);
+      if (m) { msgs.push(m); }
+    }
+    if (msgs.length > CHAT_KEEP_SERVER) { msgs = msgs.slice(msgs.length - CHAT_KEEP_SERVER); }
+    return {
+      kind: 'chat',
+      members: chatRoomMembers(roomId),
+      msgs: msgs,
+      updatedAt: msgs.length ? msgs[msgs.length - 1].at : 0,
+      v: 1
+    };
+  }
+
+  function chatFetchRow(roomId) {
+    return cloudRequest('GET', '?select=id,data,created_at&id=eq.' + encodeURIComponent(roomId)).then(function (res) {
+      if (!res || !res.ok) { return { ok: false, row: null }; }
+      return { ok: true, row: (res.rows && res.rows[0]) ? res.rows[0] : null };
+    });
+  }
+
+  function chatPullRoom(roomId) {
+    if (cloudOff() || !currentUser || !chatInRoom(roomId, currentUser)) {
+      return Promise.resolve({ ok: false, changed: false });
+    }
+    return chatFetchRow(roomId).then(function (res) {
+      if (!res.ok) { return { ok: false, changed: false }; }
+      var changed = false;
+      if (res.row && res.row.data && res.row.data.msgs instanceof Array) {
+        changed = chatMergeInto(roomId, res.row.data.msgs);
+      }
+      chatLocal(roomId).pulledAt = Date.now();
+      return { ok: true, changed: changed };
+    });
+  }
+
+  /* 이 방의 메시지를 서버에 올린다. 올리기 직전에 서버 값을 한 번 합쳐 두 기기가 거의 동시에 써도 서로를 지우지 않게 한다. */
+  function chatPushRoom(roomId) {
+    if (cloudOff() || !currentUser || !isChatRowId(roomId)) { return Promise.resolve(false); }
+    if (chatState.pushBusy[roomId]) { chatState.pushAgain[roomId] = true; return Promise.resolve(false); }
+    chatState.pushBusy[roomId] = true;
+    return chatFetchRow(roomId).then(function (res) {
+      if (res && res.ok && res.row && res.row.data && res.row.data.msgs instanceof Array) {
+        chatMergeInto(roomId, res.row.data.msgs);
+      }
+      var body = [{ id: roomId, data: chatRowData(roomId), created_at: new Date().toISOString() }];
+      return cloudRequest('POST', '?on_conflict=id', body, 'resolution=merge-duplicates,return=minimal');
+    }).then(function (res) {
+      var ok = !!(res && res.ok);
+      chatState.pushBusy[roomId] = false;
+      if (ok) {
+        var rec = chatLocal(roomId), i;
+        for (i = 0; i < rec.msgs.length; i++) {
+          if (rec.msgs[i] && rec.msgs[i].pending === true) { delete rec.msgs[i].pending; }
+        }
+        rec.pulledAt = Date.now();
+        persistDb();
+      }
+      if (chatState.room === roomId) {
+        chatSetSync(ok ? 'ok' : 'off');
+        chatRenderBody(false);
+      }
+      if (chatState.pushAgain[roomId]) {
+        chatState.pushAgain[roomId] = false;
+        window.setTimeout(function () { chatPushRoom(roomId); }, 220);
+      }
+      return ok;
+    });
+  }
+
+  function chatPollOnce(force) {
+    var roomId = chatState.room;
+    if (!roomId || chatState.pollBusy) { return Promise.resolve(false); }
+    if (cloudOff()) { chatSetSync('off'); return Promise.resolve(false); }
+    if (document.hidden && force !== true) { return Promise.resolve(false); }
+    chatState.pollBusy = true;
+    return chatPullRoom(roomId).then(function (r) {
+      chatState.pollBusy = false;
+      chatSetSync(r.ok ? 'ok' : 'off');
+      if (r.changed) {
+        persistDb();
+        chatRenderBody(false);
+        chatMarkRead();
+      }
+      var rec = chatLocal(roomId), pending = false, i;
+      for (i = 0; i < rec.msgs.length; i++) {
+        if (rec.msgs[i] && rec.msgs[i].pending === true) { pending = true; break; }
+      }
+      if (pending && r.ok) { chatPushRoom(roomId); }
+      return r.changed;
+    });
+  }
+
+  function chatStartTimer() {
+    chatStopTimer();
+    if (!window.setInterval || cloudOff()) { return; }
+    chatState.timer = window.setInterval(function () { chatPollOnce(false); }, CHAT_POLL_MS);
+  }
+
+  function chatStopTimer() {
+    if (chatState.timer) { window.clearInterval(chatState.timer); chatState.timer = 0; }
+  }
+
+  function chatTimeLabel(at) {
+    var d = new Date(num(at, 0));
+    var h = d.getHours(), ampm = h < 12 ? '오전' : '오후', hh = h % 12;
+    if (hh === 0) { hh = 12; }
+    return ampm + ' ' + hh + ':' + pad2(d.getMinutes());
+  }
+
+  function chatDayLabel(iso) {
+    var today = todayISO();
+    if (iso === today) { return '오늘'; }
+    if (iso === addDaysISO(today, -1)) { return '어제'; }
+    return formatKoreanDate(iso);
+  }
+
+  function chatPreviewText(text, max) {
+    var s = String(text === undefined || text === null ? '' : text).replace(/\s+/g, ' ');
+    var n = max || 40;
+    if (s.length > n) { s = s.slice(0, n) + '…'; }
+    return s;
+  }
+
+  function chatSetSync(kind) {
+    chatState.sync = kind || 'idle';
+    var node = $('chat-sub');
+    if (!node) { return; }
+    var snap = friendSnapshot({ id: chatState.friendId, cheers: 0 });
+    var base = (snap && snap.status) ? snap.status : '1:1 대화';
+    if (kind === 'off') { node.textContent = '오프라인 · 이 기기에 저장 중'; return; }
+    if (kind === 'sync') { node.textContent = '보내는 중…'; return; }
+    node.textContent = base;
+  }
+
+  function chatRenderHead() {
+    var snap = friendSnapshot({ id: chatState.friendId, cheers: 0 });
+    setNodeText('chat-name', snap ? snap.name : chatState.friendId);
+    setNodeText('chat-av', (snap && snap.avatar) ? snap.avatar : '🙂');
+    chatSetSync(chatState.sync);
+  }
+
+  function chatNearBottom(host) {
+    if (!host) { return true; }
+    return (host.scrollHeight - host.scrollTop - host.clientHeight) < 60;
+  }
+
+  function chatScrollBottom() {
+    var host = $('chat-body');
+    if (!host) { return; }
+    host.scrollTop = host.scrollHeight;
+  }
+
+  function chatRenderBody(forceBottom) {
+    var host = $('chat-body');
+    if (!host || !chatState.room || !state) { return; }
+    var rec = chatLocal(chatState.room);
+    var atBottom = chatNearBottom(host);
+    var snap = friendSnapshot({ id: chatState.friendId, cheers: 0 });
+    var theirAvatar = (snap && snap.avatar) ? snap.avatar : '🙂';
+    clear(host);
+    if (!rec.msgs.length) {
+      var empty = el('div', 'chat-empty');
+      empty.appendChild(el('span', 'e-emoji', '💬'));
+      empty.appendChild(el('span', null, '아직 주고받은 이야기가 없어요.\n첫 인사를 건네 보세요!'));
+      host.appendChild(empty);
+      return;
+    }
+    var lastDay = '', i, m, dayKey, mine, row, wrap, meta;
+    for (i = 0; i < rec.msgs.length; i++) {
+      m = rec.msgs[i];
+      dayKey = isoOf(new Date(num(m.at, 0)));
+      if (dayKey !== lastDay) {
+        lastDay = dayKey;
+        host.appendChild(el('div', 'chat-day', chatDayLabel(dayKey)));
+      }
+      mine = m.from === currentUser;
+      row = el('div', 'chat-row' + (mine ? ' mine' : ''));
+      row.setAttribute('data-msg-id', m.id);
+      row.setAttribute('data-from', mine ? 'me' : 'friend');
+      if (!mine) { row.appendChild(el('div', 'chat-face', theirAvatar)); }
+      wrap = el('div', 'chat-wrap');
+      wrap.appendChild(el('div', 'chat-bubble', m.text));
+      meta = el('div', 'chat-meta');
+      if (m.pending === true) {
+        meta.appendChild(el('span', 'chat-pending', chatState.sync === 'off' ? '전송 대기' : '보내는 중…'));
+      }
+      meta.appendChild(el('span', 'chat-time', chatTimeLabel(m.at)));
+      wrap.appendChild(meta);
+      row.appendChild(wrap);
+      host.appendChild(row);
+    }
+    if (forceBottom || atBottom) { chatScrollBottom(); }
+  }
+
+  /* 방을 보고 있으면 마지막 메시지까지 읽은 것으로 친다(친구 목록의 새 메시지 표시가 사라진다). */
+  function chatMarkRead() {
+    if (!chatState.room) { return; }
+    var store = chatStore(), rec = store[chatState.room];
+    if (!rec || !(rec.msgs instanceof Array) || !rec.msgs.length) { return; }
+    var lastAt = num(rec.msgs[rec.msgs.length - 1].at, 0);
+    if (lastAt > num(rec.readAt, 0)) {
+      rec.readAt = lastAt;
+      persistDb();
+    }
+  }
+
+  function chatOpen(friendId) {
+    if (!state || !currentUser) { return false; }
+    var id = resolveAccountId(friendId);
+    var u = friendAccount(id);
+    if (!u) { showToast('친구 계정을 찾을 수 없어요'); return false; }
+    if (id === currentUser) { showToast('내 계정과는 대화할 수 없어요'); return false; }
+    if (isSuspendedUser(u)) { showToast('정지된 계정과는 대화할 수 없어요'); return false; }
+    chatState.room = chatRoomId(currentUser, id);
+    chatState.friendId = id;
+    chatState.sync = cloudOff() ? 'off' : 'idle';
+    chatLocal(chatState.room);
+    var node = $('chat-screen');
+    if (node) {
+      node.hidden = false;
+      node.setAttribute('aria-hidden', 'false');
+    }
+    if (document.body && document.body.classList) { document.body.classList.add('no-scroll'); }
+    chatRenderHead();
+    chatRenderBody(true);
+    chatMarkRead();
+    if ($('chat-input')) { $('chat-input').value = ''; }
+    chatStartTimer();
+    chatPollOnce(true);
+    return true;
+  }
+
+  function chatClose() {
+    if (!chatState.room) { return false; }
+    chatMarkRead();
+    chatStopTimer();
+    chatState.room = '';
+    chatState.friendId = '';
+    chatState.sync = 'idle';
+    var node = $('chat-screen');
+    if (node) {
+      node.hidden = true;
+      node.setAttribute('aria-hidden', 'true');
+    }
+    if (document.body && document.body.classList) { document.body.classList.remove('no-scroll'); }
+    persistDb();
+    renderFriends();
+    if (friendView === 'rank') { renderRank(); }
+    return true;
+  }
+
+  function chatSend() {
+    if (!chatState.room || !currentUser) { return false; }
+    var input = $('chat-input');
+    var text = trimText(input ? input.value : '').slice(0, CHAT_TEXT_MAX);
+    if (!text) { showToast('보낼 메시지를 입력해 주세요'); return false; }
+    var rec = chatLocal(chatState.room);
+    rec.msgs.push({ id: chatMsgId(), from: currentUser, text: text, at: Date.now(), pending: true });
+    if (rec.msgs.length > CHAT_KEEP_LOCAL) { rec.msgs = rec.msgs.slice(rec.msgs.length - CHAT_KEEP_LOCAL); }
+    if (input) { input.value = ''; }
+    persistDb();
+    chatRenderBody(true);
+    if (cloudOff()) { chatSetSync('off'); return true; }
+    chatSetSync('sync');
+    chatPushRoom(chatState.room);
+    return true;
+  }
+
+  function chatMsgId() {
+    return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* 친구 목록에 보여 줄 최근 메시지·안 읽은 수. 이 기기에 쌓인 대화만 본다(요청 없음). */
+  function chatPreviewFor(friendId) {
+    if (!currentUser) { return null; }
+    var roomId = chatRoomId(currentUser, friendId);
+    var store = chatStore(), rec = store[roomId];
+    if (!rec || !(rec.msgs instanceof Array) || !rec.msgs.length) { return null; }
+    var last = rec.msgs[rec.msgs.length - 1];
+    if (!last || typeof last.text !== 'string') { return null; }
+    var unread = 0, i, readAt = num(rec.readAt, 0);
+    for (i = rec.msgs.length - 1; i >= 0; i--) {
+      if (rec.msgs[i].from === currentUser) { break; }
+      if (num(rec.msgs[i].at, 0) > readAt) { unread++; } else { break; }
+    }
+    return { text: last.text, at: num(last.at, 0), mine: last.from === currentUser, unread: unread };
+  }
+
+  function makeFriendChatButton(snap) {
+    var btn = el('button', 'f-chat');
+    var preview = chatPreviewFor(snap.id);
+    btn.type = 'button';
+    btn.setAttribute('data-friend-id', snap.id);
+    btn.setAttribute('data-unread', preview && preview.unread ? String(preview.unread) : '0');
+    btn.setAttribute('aria-label', snap.name + ' 님과 대화하기' + (preview && preview.unread ? ' · 새 메시지 ' + preview.unread + '개' : ''));
+    btn.appendChild(el('span', 'f-chat-ico', '💬'));
+    btn.appendChild(el('span', 'f-chat-label', '대화'));
+    btn.appendChild(el('span', 'f-chat-preview', preview
+      ? ((preview.mine ? '나: ' : '') + chatPreviewText(preview.text, 34))
+      : '첫 인사를 건네 보세요'));
+    if (preview) { btn.appendChild(el('span', 'f-chat-time', chatTimeLabel(preview.at))); }
+    if (preview && preview.unread > 0) {
+      btn.appendChild(el('span', 'f-chat-new', preview.unread > 9 ? '9+' : String(preview.unread)));
+      if (btn.classList) { btn.classList.add('has-new'); }
+    }
+    btn.addEventListener('click', function () { chatOpen(snap.id); });
+    return btn;
+  }
+
+  /* 친구 탭을 보고 있는 동안에만 돌리는 미리보기 갱신 타이머 */
+  var chatPreviewTimer = 0;
+
+  function chatPreviewLoop(on) {
+    if (chatPreviewTimer) { window.clearInterval(chatPreviewTimer); chatPreviewTimer = 0; }
+    if (!on || !window.setInterval || cloudOff()) { return; }
+    chatPreviewTimer = window.setInterval(function () {
+      if (document.hidden || chatState.room) { return; }
+      if (activeTabName() !== 'friends') { return; }
+      chatRefreshPreviews(false);
+    }, CHAT_PREVIEW_GAP_MS);
+  }
+
+  /* 친구들의 대화방을 한 번에 받아 친구 목록의 최근 메시지·새 메시지 표시를 맞춘다. */
+  function chatRefreshPreviews(force) {
+    if (cloudOff() || !db || !currentUser || !state || !(state.friends instanceof Array)) { return Promise.resolve(false); }
+    var now = Date.now();
+    if (!force && now - chatState.previewAt < CHAT_PREVIEW_GAP_MS) { return Promise.resolve(false); }
+    chatState.previewAt = now;
+    var ids = [], seen = {}, i, fid, rid;
+    for (i = 0; i < state.friends.length; i++) {
+      fid = state.friends[i] && state.friends[i].id;
+      if (!fid || !db.users || !db.users[fid]) { continue; }
+      rid = chatRoomId(currentUser, fid);
+      if (!rid || seen[rid]) { continue; }
+      seen[rid] = true;
+      ids.push(rid);
+    }
+    if (!ids.length) { return Promise.resolve(false); }
+    var quoted = [], j;
+    for (j = 0; j < ids.length; j++) { quoted.push('%22' + encodeURIComponent(ids[j]) + '%22'); }
+    var query = '?select=id,data,created_at&id=in.(' + quoted.join(',') + ')';
+    return cloudRequest('GET', query).then(function (res) {
+      if (!res || !res.ok) { return false; }
+      var changed = false, k;
+      for (k = 0; k < res.rows.length; k++) {
+        var row = res.rows[k];
+        if (!row || !isChatRowId(row.id)) { continue; }
+        if (chatMergeInto(row.id, (row.data && row.data.msgs) || [])) { changed = true; }
+      }
+      if (changed) {
+        persistDb();
+        renderFriends();
+        if (friendView === 'rank') { renderRank(); }
+      }
+      return changed;
+    });
+  }
+
+  function bindChatEvents() {
+    bind('chat-back', 'click', chatClose);
+    bind('chat-refresh', 'click', function () { chatPollOnce(true); });
+    var form = $('chat-form');
+    if (form) {
+      form.addEventListener('submit', function (ev) {
+        if (ev && ev.preventDefault) { ev.preventDefault(); }
+        chatSend();
+      });
+    }
+    if (document.addEventListener) {
+      document.addEventListener('keydown', function (ev) {
+        if (ev && ev.key === 'Escape' && chatState.room) { chatClose(); }
+      });
+    }
   }
 
   function setFriendView(view) {
@@ -8069,10 +8698,12 @@
     } else if (tab === 'friends') {
       renderFriends();
       setFriendView(friendView);
+      chatRefreshPreviews(false);
     }
     try {
       if (window.scrollTo) { window.scrollTo(0, 0); }
     } catch (e) {}
+    chatPreviewLoop(tab === 'friends');
     cloudRefreshSoon();
   }
 
@@ -8151,6 +8782,7 @@
 
     bind('seg-list', 'click', function () { setFriendView('list'); });
     bind('seg-rank', 'click', function () { setFriendView('rank'); });
+    bindChatEvents();
 
     bind('btn-timer-toggle', 'click', onTimerToggle);
     bind('btn-timer-save', 'click', onTimerSave);
@@ -9863,6 +10495,21 @@
         renderFriendSearch: renderFriendSearch,
         friendSnapshot: friendSnapshot,
         pruneFriends: pruneFriends,
+        chat: {
+          open: chatOpen,
+          close: chatClose,
+          send: chatSend,
+          roomId: chatRoomId,
+          isRoomId: isChatRowId,
+          members: chatRoomMembers,
+          local: function (roomId) { return JSON.parse(JSON.stringify(chatLocal(roomId || chatState.room))); },
+          preview: function (fid) { return chatPreviewFor(fid); },
+          pull: chatPullRoom,
+          push: chatPushRoom,
+          poll: chatPollOnce,
+          refreshPreviews: chatRefreshPreviews,
+          state: function () { return { room: chatState.room, friend: chatState.friendId, sync: chatState.sync }; }
+        },
         quizSubjects: QUIZ_SUBJECTS,
         quizLevels: QUIZ_LEVELS,
         quizPick: function () { return { subject: quizPick.subject, level: quizPick.level }; },
