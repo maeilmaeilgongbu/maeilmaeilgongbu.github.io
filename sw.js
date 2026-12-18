@@ -1,9 +1,9 @@
-/* 매일매일 Service Worker (v2.3.2)
+/* 매일매일 Service Worker (v2.3.3)
  * - 앱 껍데기(index.html·manifest·아이콘)만 미리 저장해 두고,
  *   Supabase 같은 외부 API·POST 요청은 절대 캐시하지 않고 그대로 통과시킨다.
  *   (실시간 채팅·대국·로그인이 캐시에 가로막히면 안 됨)
  */
-var VERSION = '2.3.2';
+var VERSION = '2.3.3';
 var CACHE = 'maeilmaeil-v' + VERSION;
 var CORE = [
   './',
@@ -60,6 +60,12 @@ self.addEventListener('fetch', function (event) {
 
   /* 1) POST·PUT·DELETE 등 데이터 요청과 외부(Supabase) 요청은 캐시 없이 그대로 통과 */
   if (req.method !== 'GET' || url.origin !== self.location.origin) {
+    event.respondWith(fetch(req));
+    return;
+  }
+
+  /* 2.1) 앱 설치 파일(.apk)은 캐시하지 않고 네트워크로 직통 */
+  if (/\.apk$/i.test(url.pathname)) {
     event.respondWith(fetch(req));
     return;
   }
