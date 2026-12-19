@@ -509,6 +509,47 @@
   .ver-banner p{margin:0;flex:1;min-width:0;word-break:keep-all;line-height:1.4}
   .ver-banner a{flex:none;font-size:11.5px;font-weight:900;color:#fff;background:var(--primary-dark);padding:6px 10px;border-radius:9px;text-decoration:none;white-space:nowrap}
 
+  /* 🏦 포인트 입출금 (v2.3.7) */
+  .bank-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .bank-mini > div{display:flex;flex-direction:column;gap:2px;background:var(--soft-bg);border-radius:14px;padding:10px 12px;min-width:0}
+  .bank-mini span{font-size:10.5px;font-weight:800;color:var(--muted)}
+  .bank-mini b{font-size:14px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;word-break:break-all;line-height:1.3}
+  .bank-balance{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .bank-balance > div{display:flex;flex-direction:column;gap:2px;background:var(--primary-soft);border-radius:15px;padding:10px 13px;min-width:0}
+  .bank-balance span{font-size:10.5px;font-weight:800;color:var(--muted)}
+  .bank-balance b{font-size:16px;font-weight:900;color:var(--primary-dark);font-variant-numeric:tabular-nums;word-break:break-all;line-height:1.3}
+  .bank-mini b.is-big{font-size:11px;line-height:1.35}
+  .bank-balance b.is-big{font-size:12px;line-height:1.35}
+  .bank-tabs{grid-template-columns:repeat(4,1fr)}
+  .bank-tabs .seg{font-size:12px;padding:9px 2px}
+  .bank-panel[hidden]{display:none}
+  .bank-panel .field{margin-bottom:4px}
+  .bank-quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+  .bank-quick button{flex:1 1 auto;min-height:38px;padding:7px 10px;border-radius:11px;border:0;background:var(--soft-bg);color:var(--ghost-ink);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  .bank-quick button:active{transform:scale(.96)}
+  .bank-label{margin:0 2px 6px;font-size:12px;font-weight:800;color:var(--muted)}
+  .bank-friends{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;max-height:190px;overflow-y:auto}
+  .bank-friend{display:flex;align-items:center;gap:9px;width:100%;border:0;background:var(--soft-bg);border-radius:13px;padding:9px 11px;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer;text-align:left}
+  .bank-friend.is-on{background:var(--primary-soft);box-shadow:inset 0 0 0 1.5px var(--primary-line)}
+  .bank-friend[disabled]{opacity:.45;cursor:not-allowed}
+  .bank-friend .bf-av{flex:none;font-size:18px}
+  .bank-friend .bf-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bank-friend .bf-pts{flex:none;font-size:11px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+  .bank-friend .bf-on{flex:none;font-size:10.5px;font-weight:900;color:var(--primary-dark)}
+  .bank-log{display:flex;flex-direction:column;gap:6px}
+  .bank-log-row{display:flex;align-items:center;gap:9px;background:var(--soft-bg);border-radius:13px;padding:9px 11px}
+  .bank-log-row .bl-ico{flex:none;font-size:17px}
+  .bank-log-row .bl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .bank-log-row .bl-title{font-size:12.5px;font-weight:800;color:var(--ink)}
+  .bank-log-row .bl-time{font-size:10.5px;font-weight:700;color:var(--muted)}
+  .bank-log-row .bl-amt{flex:none;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;text-align:right;max-width:58%;word-break:break-all;line-height:1.3}
+  .bank-log-row .bl-amt.plus{color:var(--mint-ink)}
+  .bank-log-row .bl-amt.minus{color:var(--primary-dark)}
+  .bank-log-row.is-big{flex-wrap:wrap;align-items:flex-start}
+  .bank-log-row.is-big .bl-amt{flex:1 1 100%;max-width:none;text-align:left;padding-left:26px}
+  .bank-empty{text-align:center;padding:20px 10px;color:var(--muted);font-size:12.5px;font-weight:700}
+  .f-pay{width:26px;height:26px;border-radius:9px;border:0;background:var(--mint-soft);color:var(--mint-ink);font-size:12px;cursor:pointer;line-height:1;padding:0}
+
   /* 📲 앱 설치 파일(.apk) 다운로드 (v2.3.3) */
   .apk-card{margin:0 0 6px}
   .apk-dl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:56px;padding:13px 14px;border-radius:18px;background:linear-gradient(160deg,var(--primary-grad-a),var(--primary-grad-b));box-shadow:0 8px 18px var(--primary-shadow);color:#fff;text-decoration:none;text-align:center}
@@ -1525,6 +1566,18 @@
         <button class="btn-primary" id="btn-shop-profile" type="button">상점 열기</button>
       </div>
 
+      <div class="card bank-card" id="bank-card">
+        <div class="card-head">
+          <h2 class="card-title"><span aria-hidden="true">🏦</span>포인트 입출금</h2>
+          <span class="creator-chip" id="bank-chip">금고 0P</span>
+        </div>
+        <div class="bank-mini">
+          <div><span>💎 내 포인트</span><b id="bank-mini-wallet">0P</b></div>
+          <div><span>🏦 금고</span><b id="bank-mini-vault">0P</b></div>
+        </div>
+        <button class="btn-primary" id="btn-bank-open" type="button">입출금 열기</button>
+      </div>
+
       <div class="card">
         <div class="card-head">
           <h2 class="card-title"><span aria-hidden="true">🏅</span>달성 배지</h2>
@@ -1581,13 +1634,13 @@
             <div class="admin-row"><span class="admin-label">보유 포인트</span><b class="admin-now" id="admin-points-current">0P</b></div>
             <div class="admin-line">
               <label class="sr-only" for="admin-points-amount" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">조정할 포인트</label>
-              <input type="number" id="admin-points-amount" inputmode="numeric" min="1" value="100" autocomplete="off" placeholder="조정할 포인트">
+              <input type="text" id="admin-points-amount" inputmode="text" value="100" autocomplete="off" autocapitalize="none" placeholder="조정할 포인트 (예: 10^100)">
               <button class="btn-ghost" id="btn-points-minus" type="button" aria-label="입력한 만큼 포인트 빼기">−</button>
               <button class="btn-small" id="btn-points-plus" type="button" aria-label="입력한 만큼 포인트 더하기">＋</button>
             </div>
             <div class="admin-line">
               <label class="sr-only" for="admin-points-set" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">정확한 포인트 값</label>
-              <input type="number" id="admin-points-set" inputmode="numeric" min="0" autocomplete="off" placeholder="정확한 값으로 설정">
+              <input type="text" id="admin-points-set" inputmode="text" autocomplete="off" autocapitalize="none" placeholder="정확한 값으로 설정 (예: 10^100)">
               <button class="btn-ghost" id="btn-points-set" type="button">설정</button>
             </div>
           </div>
@@ -1852,7 +1905,7 @@
       <div class="card app-info">
         <div class="ai-head">
           <span class="logo" aria-hidden="true">🍀</span>
-          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.3.6</span></div>
+          <div><b id="info-app-name">매일매일</b><span class="ai-ver">v2.3.7</span></div>
         </div>
         <dl class="ai-list">
           <div><dt>저장 방식</dt><dd>공용 서버(Supabase)에 계정·기록을 함께 저장하고, 인터넷이 없으면 이 기기에 저장해 두었다가 연결되면 다시 맞춰요</dd></div>
@@ -1862,12 +1915,13 @@
           <div><dt>친구</dt><dd>공용 서버에 가입된 계정을 아이디·이름·이메일·전화번호로 찾아 친구 요청을 보내요. 상대가 수락하면 서로 친구가 되고, 그 계정의 실제 포인트·연속 출석을 함께 봐요</dd></div>
           <div><dt>친구 대화</dt><dd>친구 카드의 💬 대화를 누르면 그 친구와 1:1 대화를 나눠요. 보낸 메시지는 공용 서버에 저장돼 다른 기기에서도 이어지고, 대화방이 열려 있는 동안 2.5초마다 새 메시지를 확인해요</dd></div>
           <div><dt>상점</dt><dd>포인트로 특별 아바타·칭호·테마를 사서 장착하고, 출석 보호권으로 하루 결석을 막을 수 있어요</dd></div>
-          <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 제작자(geonho)는 모든 관리 도구를, 수정자(pickle-jjang)는 다른 계정 조정·정지·정지 해제와 탭 설정을 쓸 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
+          <div><dt>포인트 입출금</dt><dd>프로필의 🏦 포인트 입출금에서 내 포인트를 금고에 넣거나 금고에서 빼고, 수락된 친구에게 보낼 수 있어요. 10¹⁰⁰·1e100·긴 정수 같은 큰 숫자도 정확하게 계산하고, 피클(pickle-jjang) 계정은 회원 탈퇴·삭제에서 보호돼요</dd></div>
+          <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 제작자(geonho)는 모든 관리 도구를, 수정자(pickle-jjang)는 다른 계정 조정·정지·정지 해제와 탭 설정을 쓸 수 있고, 관리자(제작자·수정자) 계정은 조정·삭제와 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
           <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스·9×9 바둑(AI 대국)·집짓기·짝맞추기를 즐겨요. 체스 화면의 난이도 레버로 AI를 🐣 입문부터 👑 고수까지 5단계로 바꿔 가며 둘 수 있고, 고른 단계는 이 기기에 저장돼 다음 판에도 이어져요. ‘👥 친구랑 하기’로 친구에게 체스·9×9 바둑을 초대하면, 상대가 수락한 뒤 번갈아 두는 1:1 대결을 할 수 있어요. 체스는 기물이 부족해지거나 같은 국면이 3번 반복되면 자동으로 무승부가 돼요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
           <div><dt>홈 화면 설치</dt><dd>휴대폰 크롬에서 이 주소를 열고 오른쪽 위 ⋮ → ‘홈 화면에 추가’(또는 ‘앱 설치’)를 누르면 바탕화면에 아이콘이 생기고, 주소창 없이 앱처럼 열려요</dd></div>
-          <div><dt>버전</dt><dd>2.3.6</dd></div>
+          <div><dt>버전</dt><dd>2.3.7</dd></div>
         </dl>
         <button class="btn-danger" id="btn-reset" type="button">데이터 초기화</button>
       </div>
@@ -1875,12 +1929,19 @@
       <div class="card version-card" id="version-card">
         <h2 class="card-title"><span aria-hidden="true">📜</span>버전 기록</h2>
         <ul class="ver-list">
-          <li class="ver-item is-now" data-ver="2.3.6">
+          <li class="ver-item is-now" data-ver="2.3.7">
             <div class="ver-main">
-              <div class="ver-top"><b class="ver-tag">v2.3.6</b><span class="ver-chip">지금 버전</span></div>
+              <div class="ver-top"><b class="ver-tag">v2.3.7</b><span class="ver-chip">지금 버전</span></div>
+              <p class="ver-desc">포인트 입출금 — 프로필의 🏦 포인트 입출금에서 내 포인트를 금고에 넣고 빼며 최근 내역을 보고, 수락된 친구에게 포인트를 보낼 수 있는 버전이에요. 10¹⁰⁰ 같은 큰 숫자도 정확하게 계산하고, 피클(pickle-jjang) 계정은 회원 탈퇴·삭제에서 보호돼요.</p>
+            </div>
+            <a class="ver-go" id="ver-go-237" href="./index.html">이 버전으로 이동</a>
+          </li>
+          <li class="ver-item" data-ver="2.3.6">
+            <div class="ver-main">
+              <div class="ver-top"><b class="ver-tag">v2.3.6</b></div>
               <p class="ver-desc">체스 자동 무승부 복원 — 기물 부족·3회 반복 자동 무승부를 로컬 체스와 친구랑 체스에 다시 넣어, 🤝 무승부 버튼 없이 자동 무승부로 끝나는 버전이에요.</p>
             </div>
-            <a class="ver-go" id="ver-go-236" href="./index.html">이 버전으로 이동</a>
+            <a class="ver-go" id="ver-go-236" href="./versions/v2.3.6.html">이 버전으로 이동</a>
           </li>
           <li class="ver-item" data-ver="2.3.5">
             <div class="ver-main">
@@ -1946,13 +2007,13 @@
             <a class="ver-go" id="ver-go-213" href="./versions/v2.1.3.html">이 버전으로 이동</a>
           </li>
         </ul>
-        <p class="ver-note">v2.3.5·v2.3.4·v2.3.3·v2.3.2·v2.3.1·v2.3.0·v2.2.1·v2.2.0·v2.1.3은 지난 모습을 그대로 보관한 기록용 페이지예요. 가장 오래된 v2.1.2까지 열 페이지 맨 위에 최신 v2.3.6로 돌아오는 링크가 있어요.</p>
+        <p class="ver-note">v2.3.6·v2.3.5·v2.3.4·v2.3.3·v2.3.2·v2.3.1·v2.3.0·v2.2.1·v2.2.0·v2.1.3은 지난 모습을 그대로 보관한 기록용 페이지예요. 가장 오래된 v2.1.2까지 열한 페이지 맨 위에 최신 v2.3.7로 돌아오는 링크가 있어요.</p>
       </div>
 
       <div class="apk-card" id="apk-card">
         <a class="apk-dl" id="apk-download" href="https://maeilmaeilgongbu.github.io/maeilmaeil.apk" download="매일매일.apk">
           <span class="apk-dl-title"><span aria-hidden="true">📲</span> 앱 설치 파일(.apk) 다운로드</span>
-          <span class="apk-dl-sub">안드로이드 · v2.3.6 · 1.1MB</span>
+          <span class="apk-dl-sub">안드로이드 · v2.3.7 · 1.1MB</span>
         </a>
       </div>
     </section>
@@ -2183,6 +2244,77 @@
   </div>
 </div>
 
+<!-- 🏦 포인트 입출금 시트 (v2.3.7) -->
+<div class="backdrop" id="sheet-bank" hidden>
+  <div class="sheet bank-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-bank-title">
+    <div class="sheet-head">
+      <b id="sheet-bank-title">🏦 포인트 입출금</b>
+      <button class="sheet-close" id="sheet-bank-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="bank-balance">
+      <div><span>💎 내 포인트</span><b id="bank-wallet">0P</b></div>
+      <div><span>🏦 금고</span><b id="bank-vault">0P</b></div>
+    </div>
+    <div class="segmented bank-tabs" role="tablist" aria-label="포인트 입출금 메뉴">
+      <button class="seg active" id="bank-tab-in" type="button" role="tab" aria-selected="true">입금</button>
+      <button class="seg" id="bank-tab-out" type="button" role="tab" aria-selected="false">출금</button>
+      <button class="seg" id="bank-tab-send" type="button" role="tab" aria-selected="false">친구 송금</button>
+      <button class="seg" id="bank-tab-log" type="button" role="tab" aria-selected="false">내역</button>
+    </div>
+
+    <div class="bank-panel" id="bank-panel-in">
+      <div class="field">
+        <label for="bank-in-amount">금고에 넣을 포인트</label>
+        <input type="text" id="bank-in-amount" inputmode="text" autocomplete="off" autocapitalize="none" placeholder="예: 100, 10^100">
+      </div>
+      <div class="bank-quick" id="bank-quick-in">
+        <button type="button" data-amt="100">100</button>
+        <button type="button" data-amt="1000">1,000</button>
+        <button type="button" data-amt="10000">10,000</button>
+        <button type="button" data-amt="10^100">🎁 10¹⁰⁰</button>
+        <button type="button" data-amt="all">전액</button>
+      </div>
+      <button class="btn-primary" id="btn-bank-in" type="button">금고에 입금</button>
+    </div>
+
+    <div class="bank-panel" id="bank-panel-out" hidden>
+      <div class="field">
+        <label for="bank-out-amount">금고에서 꺼낼 포인트</label>
+        <input type="text" id="bank-out-amount" inputmode="text" autocomplete="off" autocapitalize="none" placeholder="예: 100, 10^100">
+      </div>
+      <div class="bank-quick" id="bank-quick-out">
+        <button type="button" data-amt="100">100</button>
+        <button type="button" data-amt="1000">1,000</button>
+        <button type="button" data-amt="10000">10,000</button>
+        <button type="button" data-amt="10^100">🎁 10¹⁰⁰</button>
+        <button type="button" data-amt="all">전액</button>
+      </div>
+      <button class="btn-primary" id="btn-bank-out" type="button">금고에서 출금</button>
+    </div>
+
+    <div class="bank-panel" id="bank-panel-send" hidden>
+      <p class="bank-label">받을 친구</p>
+      <div class="bank-friends" id="bank-friend-list" role="list"></div>
+      <div class="field">
+        <label for="bank-send-amount">보낼 포인트</label>
+        <input type="text" id="bank-send-amount" inputmode="text" autocomplete="off" autocapitalize="none" placeholder="예: 100, 10^100">
+      </div>
+      <div class="bank-quick" id="bank-quick-send">
+        <button type="button" data-amt="100">100</button>
+        <button type="button" data-amt="1000">1,000</button>
+        <button type="button" data-amt="10000">10,000</button>
+        <button type="button" data-amt="10^100">🎁 10¹⁰⁰</button>
+        <button type="button" data-amt="all">전액</button>
+      </div>
+      <button class="btn-primary" id="btn-bank-send" type="button">친구에게 보내기</button>
+    </div>
+
+    <div class="bank-panel" id="bank-panel-log" hidden>
+      <div class="bank-log" id="bank-log"></div>
+    </div>
+  </div>
+</div>
+
 <!-- 확인 다이얼로그 -->
 <div class="backdrop center" id="confirm" hidden>
   <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
@@ -2204,7 +2336,7 @@
   'use strict';
 
   var STORE_KEY = 'maeilmaeil.v1';
-  var APP_VERSION = '2.3.6';
+  var APP_VERSION = '2.3.7';
   var MAX_FRIENDS = 30;
   var AVATARS = ['🍀', '🐰', '🦊', '🐧', '🐻', '🐱', '🦄', '🌟', '🚀', '🍎', '⚽', '🎧', '🌻', '🐳', '🍩', '👑'];
   var WEEK_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
@@ -2239,6 +2371,9 @@
   var BADGE_TOTAL = 11;
   /* 관리 도구의 숫자에는 인위적인 상한을 두지 않는다. 안전한 정수 범위까지만 쓴다. */
   var FREE_MAX = 9007199254740991;
+  var PTS_MAX_DIGITS = 1001;          /* 포인트 최댓값: 10의 1000제곱 */
+  var BANK_LOG_MAX = 30;              /* 입출금 내역 최근 30건 */
+  var BANK_TYPES = ['deposit', 'withdraw', 'send', 'receive'];
   /* 주인(관리자) 계정은 저장 키 'geonho' 하나로 통합한다.
      로그인 화면의 기본 아이디인 이메일 cnrqhr2881@gmail.com 과 전화번호 010-3918-5091 을 기본 연동해
      geonho / cnrqhr2881@gmail.com / 01039185091 / 010-3918-5091 어느 것으로든 같은 계정으로 들어간다. */
@@ -2393,6 +2528,176 @@
   function formatNumber(n) {
     var s = String(Math.max(0, Math.floor(num(n, 0))));
     return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  /* ---------------- 큰 숫자 포인트 (v2.3.7) ----------------
+     포인트는 9,007,199,254,740,991 까지는 숫자로, 그보다 크면 10진 문자열로 저장한다.
+     10^100·1e100·10¹⁰⁰·수십 자리 정수도 BigInt 로 정확히 계산해 JSON 에서도 깨지지 않는다. */
+  var PTS_SUP = '\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076\u2077\u2078\u2079';
+  var PTS_MAX_BIG_CACHE = null;
+
+  function ptsMaxBig() {
+    if (PTS_MAX_BIG_CACHE === null) {
+      var s = '1', i;
+      for (i = 0; i < PTS_MAX_DIGITS - 1; i++) { s += '0'; }
+      PTS_MAX_BIG_CACHE = BigInt(s);
+    }
+    return PTS_MAX_BIG_CACHE;
+  }
+
+  function supDigits(n) {
+    var s = String(n), out = '', i;
+    for (i = 0; i < s.length; i++) { out += PTS_SUP.charAt(Number(s.charAt(i))); }
+    return out;
+  }
+
+  function ptsBig(v) {
+    if (typeof v === 'bigint') { return v < BigInt(0) ? BigInt(0) : v; }
+    if (typeof v === 'number') {
+      if (!isFinite(v) || v <= 0) { return BigInt(0); }
+      try { return BigInt(Math.floor(v)); } catch (e) { return BigInt(0); }
+    }
+    if (typeof v === 'string') {
+      var t = v.replace(/^\s+|\s+$/g, '');
+      if (/^\d+$/.test(t)) { return BigInt(t); }
+      var n = Number(t);
+      if (isFinite(n) && n > 0) {
+        try { return BigInt(Math.floor(n)); } catch (e2) { return BigInt(0); }
+      }
+    }
+    return BigInt(0);
+  }
+
+  /* 상태(state.points·금고)에 담을 값: 안전한 정수는 숫자, 크면 10진 문자열 */
+  function ptsToState(bi) {
+    if (typeof bi !== 'bigint') { bi = ptsBig(bi); }
+    if (bi < BigInt(0)) { bi = BigInt(0); }
+    if (bi <= BigInt(FREE_MAX)) { return Number(bi); }
+    return bi.toString();
+  }
+
+  function normalizePointsValue(v) {
+    if (typeof v === 'string') {
+      var t = v.replace(/^\s+|\s+$/g, '');
+      if (!/^\d+$/.test(t)) { return 0; }
+      var bi = BigInt(t);
+      if (bi > ptsMaxBig()) { bi = ptsMaxBig(); }
+      return ptsToState(bi);
+    }
+    if (typeof v === 'number' && isFinite(v) && v > 0) {
+      var n = Math.floor(v);
+      if (n <= FREE_MAX) { return n; }
+      var b2 = BigInt(n);
+      if (b2 > ptsMaxBig()) { b2 = ptsMaxBig(); }
+      return ptsToState(b2);
+    }
+    return 0;
+  }
+
+  function bigPow(base, exp) {
+    var b = BigInt(base), e = Number(exp), r = BigInt(1);
+    while (e > 0) {
+      if (e % 2 === 1) { r = r * b; }
+      e = Math.floor(e / 2);
+      if (e > 0) { b = b * b; }
+    }
+    return r;
+  }
+
+  /* 입력 문자열 → { ok:true, bi:BigInt } 또는 { ok:false, reason:'empty'|'format'|'big' }
+     허용: 100, 1,000, 10^100, 10**100, 10¹⁰⁰, 1e100, 1.5E+100, 1×10^100, 10의 100제곱, 구골, 끝의 P */
+  function parsePtsInput(raw) {
+    var s = String(raw === undefined || raw === null ? '' : raw).replace(/^\s+|\s+$/g, '');
+    if (!s) { return { ok: false, reason: 'empty' }; }
+    /* 전각 숫자 → 반각 */
+    s = s.replace(/[０-９]/g, function (ch) { return String(ch.charCodeAt(0) - 0xFF10); });
+    /* 위첨자 지수: 10¹⁰⁰ → 10^100 */
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (run) {
+      var out = '', i;
+      for (i = 0; i < run.length; i++) { out += String(PTS_SUP.indexOf(run.charAt(i))); }
+      return '^' + out;
+    });
+    s = s.replace(/\s+/g, '');
+    if (s === '구골' || s === 'googol') { s = '10^100'; }
+    s = s.replace(/^(\d+)의(\d+)제곱$/, '$1^$2');
+    s = s.replace(/^(\d+(?:\.\d+)?)[×xX]10\^(\d+)$/, '$1e$2');
+    s = s.replace(/(포인트|원|[Pp])$/, '');
+    s = s.replace(/[,_]/g, '');
+    if (!s) { return { ok: false, reason: 'empty' }; }
+    if (s.charAt(0) === '-') { return { ok: false, reason: 'format' }; }
+
+    var m;
+    /* 밑^지수 (10^100, 2^10) */
+    m = /^(\d+)\^(\d+)$/.exec(s) || /^(\d+)\*\*(\d+)$/.exec(s);
+    if (m) {
+      if (m[1].length > PTS_MAX_DIGITS) { return { ok: false, reason: 'big' }; }
+      var base = BigInt(m[1]);
+      var expRaw = m[2].replace(/^0+(?=\d)/, '');
+      if (expRaw.length > 6) {
+        if (base > BigInt(1)) { return { ok: false, reason: 'big' }; }
+        expRaw = '4000';
+      }
+      var exp = Number(expRaw);
+      if (base > BigInt(1)) {
+        if (exp > 4000) { return { ok: false, reason: 'big' }; }
+        /* 2^3322 가 1001자리쯤: 계산 전에 대략 걸러 낸다 */
+        if (base >= BigInt(2) && exp * Math.log10(Number(base > BigInt(1000000) ? BigInt(1000000) : base)) > PTS_MAX_DIGITS + 2) {
+          return { ok: false, reason: 'big' };
+        }
+      }
+      var pw = bigPow(base, exp);
+      if (pw > ptsMaxBig()) { return { ok: false, reason: 'big' }; }
+      return { ok: true, bi: pw };
+    }
+
+    /* 지수 표기: 1e100, 1.5E+100 */
+    m = /^(\d+)(?:\.(\d+))?[eE]\+?(\d+)$/.exec(s);
+    if (m) {
+      var intPart = m[1], frac = m[2] || '';
+      var expRaw10 = m[3].replace(/^0+(?=\d)/, '');
+      if (expRaw10.length > 5) { return { ok: false, reason: 'big' }; }
+      var exp10 = Number(expRaw10);
+      var digits = (intPart + frac).replace(/^0+/, '');
+      if (!digits) { return { ok: true, bi: BigInt(0) }; }
+      var shift = exp10 - frac.length;
+      if (shift >= 0) {
+        if (digits.length + shift > PTS_MAX_DIGITS) { return { ok: false, reason: 'big' }; }
+        var ten = bigPow(BigInt(10), shift);
+        return { ok: true, bi: BigInt(digits) * ten };
+      }
+      var drop = -shift;
+      if (drop >= digits.length) {
+        if (/^0*$/.test(digits)) { return { ok: true, bi: BigInt(0) }; }
+        return { ok: false, reason: 'format' };   /* 1보다 작은 소수 */
+      }
+      var tail = digits.slice(digits.length - drop);
+      if (!/^0*$/.test(tail)) { return { ok: false, reason: 'format' }; }
+      return { ok: true, bi: BigInt(digits.slice(0, digits.length - drop)) };
+    }
+
+    /* 보통 정수 */
+    if (/^\d+$/.test(s)) {
+      var plain = s.replace(/^0+(?=\d)/, '');
+      if (plain.length > PTS_MAX_DIGITS) { return { ok: false, reason: 'big' }; }
+      return { ok: true, bi: BigInt(plain) };
+    }
+    return { ok: false, reason: 'format' };
+  }
+
+  /* 콤마를 넣은 전체 숫자 (예: 1,234,567) */
+  function ptsFormat(v) {
+    var s = ptsBig(v).toString();
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  /* 작은 칸(칩·순위)용: 16자리까지는 콤마, 그보다 크면 1.23×10²⁹ 꼴 */
+  function ptsShort(v) {
+    var s = ptsBig(v).toString();
+    if (s.length <= 16) { return ptsFormat(s); }
+    var exp = s.length - 1;
+    var mant = s.charAt(0) + '.' + s.substr(1, 2);
+    mant = mant.replace(/\.?0+$/, '');
+    return mant + '\u00D710' + supDigits(exp);
   }
 
   function keyCount(obj) {
@@ -2558,6 +2863,7 @@
 
   function figText(key, real, suffix) {
     if (infOn()) { return '\u221E' + (suffix || ''); }
+    if (key === 'points') { return ptsShort(real) + (suffix || ''); }
     return formatNumber(ownerFig(key, real)) + (suffix || '');
   }
 
@@ -2574,7 +2880,7 @@
       total: stateCheckinTotal(state, today, owner),
       streak: currentStreak(today),
       longest: stateLongest(state, today, owner),
-      points: Math.max(0, Math.floor(num(state.points, 0))),
+      points: Number(ptsBig(state.points) > BigInt(FREE_MAX) ? BigInt(FREE_MAX) : ptsBig(state.points)),
       cheers: Math.max(0, Math.floor(num(state.cheersSent, 0))),
       quizPassed: qt.passed,
       quizPoints: qt.points
@@ -3024,7 +3330,8 @@
       timer: { running: false, startAt: 0, baseSec: 0, preset: 0 },
       creator: { streakOffset: 0 },
       boost: defaultBoost(),
-      shop: defaultShop()
+      shop: defaultShop(),
+      bank: defaultBank()
     };
   }
 
@@ -3149,6 +3456,57 @@
     return { streakOffset: off };
   }
 
+  function defaultBank() {
+    return { vault: 0, log: [] };
+  }
+
+  /* 🏦 포인트 금고: vault(금고 잔액)와 최근 입출금 내역 log(최신순, 최대 30건) */
+  function normalizeBank(raw) {
+    var out = defaultBank();
+    if (!raw || typeof raw !== 'object') { return out; }
+    out.vault = normalizePointsValue(raw.vault);
+    var list = raw.log instanceof Array ? raw.log : [], i, e, amt, type;
+    for (i = 0; i < list.length && out.log.length < BANK_LOG_MAX; i++) {
+      e = list[i];
+      if (!e || typeof e !== 'object') { continue; }
+      type = String(e.type || '');
+      if (BANK_TYPES.indexOf(type) < 0) { continue; }
+      amt = ptsBig((typeof e.amount === 'string' || typeof e.amount === 'number') ? e.amount : 0);
+      if (amt <= BigInt(0)) { continue; }
+      if (amt > ptsMaxBig()) { amt = ptsMaxBig(); }
+      out.log.push({
+        id: typeof e.id === 'string' ? e.id.slice(0, 40) : '',
+        type: type,
+        amount: amt.toString(),
+        at: num(e.at, 0),
+        peer: typeof e.peer === 'string' ? e.peer.slice(0, 40) : '',
+        peerName: typeof e.peerName === 'string' ? e.peerName.slice(0, 20) : ''
+      });
+    }
+    return out;
+  }
+
+  /* 계정을 합칠 때 금고: 잔액은 큰 쪽, 내역은 합쳐서 최신순 30건 */
+  function mergeBank(a, b) {
+    var out = defaultBank();
+    var va = ptsBig(a && a.vault), vb = ptsBig(b && b.vault);
+    out.vault = ptsToState(va > vb ? va : vb);
+    var la = (a && a.log instanceof Array) ? a.log : [], lb = (b && b.log instanceof Array) ? b.log : [];
+    var all = [], i, e, key, seen = {};
+    for (i = 0; i < la.length; i++) { all.push(la[i]); }
+    for (i = 0; i < lb.length; i++) { all.push(lb[i]); }
+    all.sort(function (x, y) { return num(y && y.at, 0) - num(x && x.at, 0); });
+    for (i = 0; i < all.length && out.log.length < BANK_LOG_MAX; i++) {
+      e = all[i];
+      if (!e || typeof e !== 'object') { continue; }
+      key = (e.id || '') + '|' + e.type + '|' + e.amount + '|' + num(e.at, 0);
+      if (seen[key]) { continue; }
+      seen[key] = true;
+      out.log.push(e);
+    }
+    return out;
+  }
+
   function normalizeState(raw, today) {
     var base = defaultState(today);
     if (!raw || typeof raw !== 'object') { return base; }
@@ -3172,7 +3530,8 @@
       timer: normalizeTimer(raw.timer),
       creator: normalizeCreator(raw.creator),
       boost: normalizeBoost(raw.boost),
-      shop: normalizeShop(raw.shop, today)
+      shop: normalizeShop(raw.shop, today),
+      bank: normalizeBank(raw.bank)
     };
 
     var k, sum = 0, hasPoints = false;
@@ -3186,7 +3545,10 @@
       }
     }
     if (typeof raw.points === 'number' && isFinite(raw.points)) {
-      s.points = Math.max(0, Math.floor(raw.points));
+      s.points = normalizePointsValue(raw.points);
+      hasPoints = true;
+    } else if (typeof raw.points === 'string' && /^\d+$/.test(raw.points)) {
+      s.points = normalizePointsValue(raw.points);
       hasPoints = true;
     }
     if (!hasPoints) { s.points = sum; }
@@ -3741,7 +4103,7 @@
         out.checkins[k] = { at: b.checkins[k].at || (out.checkins[k] ? out.checkins[k].at : 0), points: b.checkins[k].points };
       }
     }
-    out.points = Math.max(a.points, b.points);
+    out.points = ptsToState(ptsBig(a.points) > ptsBig(b.points) ? ptsBig(a.points) : ptsBig(b.points));
     if (b.longestStreak > out.longestStreak) {
       out.longestStreak = b.longestStreak;
       out.longestDate = b.longestDate;
@@ -3776,6 +4138,7 @@
     if (b.timer && b.timer.running && !(out.timer && out.timer.running)) { out.timer = b.timer; }
     if (profileScore(b) > profileScore(a)) { out.me = b.me; }
     out.shop = mergeShop(a.shop, b.shop, today);
+    out.bank = mergeBank(a.bank, b.bank);
     out.longestStreak = Math.max(out.longestStreak, computeLongestStreak(out.checkins));
     return out;
   }
@@ -4268,6 +4631,7 @@
       cloudState.known[id] = cloudStable(incoming);
       if (!local) {
         db.users[id] = incoming;
+        if (id === currentUser) { state = incoming.state; }
         db.syncAt[id] = cloudAt;
         db.pushedAt[id] = cloudAt;
         changed = true;
@@ -4284,10 +4648,12 @@
           /* 이 기기의 제작자 기록이 아직 서버에 올라간 적이 없으면 서버 값으로 덮지 않고 둘을 합친다. */
           mergedRec = mergeUserRecord(local, incoming, todayISO());
           if (cloudStable(mergedRec) !== cloudStable(db.users[id])) { db.users[id] = mergedRec; changed = true; }
+          if (id === currentUser) { state = db.users[id].state; }
           db.syncAt[id] = cloudAt;
           cloudQueue(id, 'push');
         } else {
           if (cloudStable(local) !== cloudStable(incoming)) { db.users[id] = incoming; changed = true; }
+          if (id === currentUser) { state = db.users[id].state; }
           db.syncAt[id] = cloudAt;
           db.pushedAt[id] = cloudAt;
         }
@@ -4572,6 +4938,11 @@
     return isOwnerId(id) || isEditorId(id);
   }
 
+  /* v2.3.7: 제작자(geonho)와 수정자(pickle-jjang) 계정은 회원 탈퇴·삭제에서 보호한다. */
+  function isProtectedAccountId(id) {
+    return isOwnerId(id) || isEditorId(id);
+  }
+
   function ownerExists() {
     var i;
     if (!db || !db.users) { return false; }
@@ -4736,6 +5107,7 @@
     profileDirty = false;
     closeSheet('sheet-avatar');
     closeSheet('sheet-shop');
+    closeSheet('sheet-bank');
     closeSheet('sheet-friend');
     closeSheet('sheet-social');
     closeSheet('sheet-find-id');
@@ -4945,7 +5317,7 @@
     var streak = currentStreak(today) + 1;
     var pts = pointsForStreak(streak);
     state.checkins[today] = { at: Date.now(), points: pts };
-    state.points += pts;
+    state.points = ptsToState(ptsBig(state.points) + BigInt(pts));
     if (streak > state.longestStreak) {
       state.longestStreak = streak;
       state.longestDate = today;
@@ -4978,7 +5350,7 @@
 
     $('stat-streak').textContent = infOn() ? '\u221E' : formatNumber(ownerFig('streak', streak));
     $('stat-total').textContent = infOn() ? '\u221E' : formatNumber(ownerFig('total', total));
-    $('stat-points').textContent = infOn() ? '\u221E' : formatNumber(ownerFig('points', state.points));
+    $('stat-points').textContent = figText('points', state.points, '');
 
     btn.classList.toggle('done', done);
     btn.setAttribute('aria-label', done ? '오늘 출석을 마쳤어요' : '오늘 출석 체크하기');
@@ -5194,25 +5566,27 @@
   }
 
   function shopBalance() {
-    return Math.max(0, Math.floor(num(state && state.points, 0)));
+    var bi = ptsBig(state && state.points);
+    return bi > BigInt(FREE_MAX) ? FREE_MAX : Number(bi);
   }
 
   /* 제작자 무한(∞) 계정은 늘 ∞ P 로 보이고, 값은 그대로 둔다. */
   function shopBalanceText() {
     if (infOn()) { return '\u221E P'; }
-    return formatNumber(shopBalance()) + 'P';
+    return ptsShort(state && state.points) + 'P';
   }
 
   function shopCanPay(price) {
     if (infOn()) { return true; }
-    return shopBalance() >= Math.max(0, Math.floor(num(price, 0)));
+    return ptsBig(state && state.points) >= ptsBig(Math.max(0, Math.floor(num(price, 0))));
   }
 
   function shopPay(price) {
     var p = Math.max(0, Math.floor(num(price, 0)));
     if (infOn()) { return 0; }
-    if (state.points < p) { return -1; }
-    state.points -= p;
+    var bal = ptsBig(state.points);
+    if (bal < BigInt(p)) { return -1; }
+    state.points = ptsToState(bal - BigInt(p));
     return p;
   }
 
@@ -5463,6 +5837,282 @@
   /* 친구는 이 기기에 실제로 가입된 계정(db.users)만 가리킨다. 이름·아바타·상태·포인트·연속 출석은
      저장해 두지 않고 화면을 그릴 때마다 그 계정의 상태에서 바로 읽어 온다.
      그래서 상대가 포인트를 모으거나 출석을 하면 친구 목록·순위에도 실제 값이 그대로 보인다. */
+  /* ---------------- 🏦 포인트 입출금 (v2.3.7) ----------------
+     내 지갑(state.points) ↔ 금고(state.bank.vault) 입금·출금과, 수락된 친구에게 포인트 보내기.
+     모든 계산은 BigInt 로 하고, 저장은 안전한 정수까지 숫자·그보다 크면 10진 문자열로 한다.
+     내역(state.bank.log)은 최신순 최대 30건. 친구에게 보내면 받는 사람 계정의 points·내역에도 바로 넣고
+     두 계정 모두 공용 서버에 올린다. 제작자 무한(∞) 계정은 보유 포인트 제한 없이 보내고 넣을 수 있다. */
+  var bankTab = 'in';
+  var bankSendTo = '';
+
+  function bankOf(st) {
+    if (!st) { return defaultBank(); }
+    if (!st.bank || typeof st.bank !== 'object') { st.bank = defaultBank(); }
+    if (!(st.bank.log instanceof Array)) { st.bank.log = []; }
+    return st.bank;
+  }
+
+  function bankLogAdd(st, type, amountBi, peer, peerName) {
+    var b = bankOf(st), list = b.log.slice();
+    list.unshift({
+      id: 'bk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      type: type,
+      amount: amountBi.toString(),
+      at: Date.now(),
+      peer: peer || '',
+      peerName: peerName || ''
+    });
+    b.log = list.slice(0, BANK_LOG_MAX);
+  }
+
+  function bankWalletBi() { return ptsBig(state && state.points); }
+  function bankVaultBi() { return ptsBig(state && state.bank && state.bank.vault); }
+
+  /* 제작자 무한(∞)·직접 입력 수치까지 반영한, 지금 내가 가진 포인트(BigInt) */
+  function myPointsBig() {
+    var b = myBoost(), f;
+    if (b && b.fig) {
+      f = normalizeFigNumber(b.fig.points);
+      if (f !== null) { return BigInt(f); }
+    }
+    return ptsBig(state && state.points);
+  }
+
+  function bankSayBadInput(p, what) {
+    if (p.reason === 'big') { showToast('너무 큰 숫자예요 (10의 1000제곱까지)'); }
+    else if (p.reason === 'empty') { showToast(what + ' 포인트를 입력해 주세요'); }
+    else { showToast('숫자를 입력해 주세요 (예: 100, 10^100)'); }
+  }
+
+  /* 화면 갱신: 내 state 저장 → (친구가 있으면) 친구 계정 저장 → 두 계정 서버에 올리기 */
+  function bankAfterChange(msg, peerId) {
+    if (peerId) {
+      var u = friendAccount(peerId);
+      if (u) { u.state = normalizeState(u.state, todayISO()); }
+      db.syncAt = (db.syncAt && typeof db.syncAt === 'object') ? db.syncAt : {};
+      db.syncAt[peerId] = Date.now();
+    }
+    saveState();
+    if (peerId) {
+      persistDb();
+      cloudQueue(peerId, 'push');
+    }
+    renderCheckin();
+    renderProfile();
+    renderBadges();
+    renderShopBalance();
+    renderFriends();
+    renderRank();
+    renderBankCard();
+    if ($('sheet-bank') && !$('sheet-bank').hidden) { renderBankSheet(); }
+    if (msg) { showToast(msg); }
+  }
+
+  /* 금고에 입금: 내 포인트 → 금고 */
+  function bankDeposit(raw) {
+    if (!state || !currentUser) { return false; }
+    var p = parsePtsInput(raw);
+    if (!p.ok) { bankSayBadInput(p, '입금할'); return false; }
+    if (p.bi <= BigInt(0)) { showToast('1 이상의 포인트를 입력해 주세요'); return false; }
+    var inf = infOn();
+    if (!inf && p.bi > bankWalletBi()) { showToast('보유 포인트가 부족해요'); return false; }
+    if (!inf) { state.points = ptsToState(bankWalletBi() - p.bi); }
+    var b = bankOf(state);
+    b.vault = ptsToState(ptsBig(b.vault) + p.bi);
+    bankLogAdd(state, 'deposit', p.bi, '', '');
+    bankAfterChange('금고에 ' + ptsShort(p.bi) + 'P 입금했어요 🏦');
+    return true;
+  }
+
+  /* 금고에서 출금: 금고 → 내 포인트 */
+  function bankWithdraw(raw) {
+    if (!state || !currentUser) { return false; }
+    var p = parsePtsInput(raw);
+    if (!p.ok) { bankSayBadInput(p, '출금할'); return false; }
+    if (p.bi <= BigInt(0)) { showToast('1 이상의 포인트를 입력해 주세요'); return false; }
+    var b = bankOf(state);
+    if (p.bi > ptsBig(b.vault)) { showToast('금고에 포인트가 부족해요'); return false; }
+    b.vault = ptsToState(ptsBig(b.vault) - p.bi);
+    state.points = ptsToState(bankWalletBi() + p.bi);
+    bankLogAdd(state, 'withdraw', p.bi, '', '');
+    bankAfterChange('금고에서 ' + ptsShort(p.bi) + 'P 출금했어요 💎');
+    return true;
+  }
+
+  /* 수락된 친구에게 포인트 보내기 */
+  function sendPointsToFriend(friendId, raw) {
+    if (!state || !currentUser) { return false; }
+    var snap = bankFriendById(friendId);
+    if (!snap) { showToast('포인트를 보낼 친구를 골라 주세요'); return false; }
+    if (snap.id === currentUser) { showToast('내 계정에는 보낼 수 없어요'); return false; }
+    if (snap.suspended) { showToast('정지된 계정에는 포인트를 보낼 수 없어요'); return false; }
+    var p = parsePtsInput(raw);
+    if (!p.ok) { bankSayBadInput(p, '보낼'); return false; }
+    if (p.bi <= BigInt(0)) { showToast('1 이상의 포인트를 입력해 주세요'); return false; }
+    var inf = infOn();
+    if (!inf && p.bi > bankWalletBi()) { showToast('보유 포인트가 부족해요'); return false; }
+    var u = friendAccount(snap.id);
+    if (!u || !u.state) { showToast('친구 계정을 찾을 수 없어요'); return false; }
+    if (!inf) { state.points = ptsToState(bankWalletBi() - p.bi); }
+    bankLogAdd(state, 'send', p.bi, snap.id, snap.name);
+    u.state = normalizeState(u.state, todayISO());
+    u.state.points = ptsToState(ptsBig(u.state.points) + p.bi);
+    bankLogAdd(u.state, 'receive', p.bi, currentUser, state.me.name || currentUser);
+    bankAfterChange(snap.name + ' 님에게 ' + ptsShort(p.bi) + 'P 보냈어요 💸', snap.id);
+    return true;
+  }
+
+  function bankFriendById(id) {
+    var list = liveFriends(), i;
+    for (i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
+    return null;
+  }
+
+  function bankSelectFriend(id) {
+    bankSendTo = id || '';
+    renderBankSendList();
+  }
+
+  function bankTimeText(at) {
+    if (!at) { return ''; }
+    var d = new Date(num(at, 0));
+    var now = nowDate();
+    var hm = pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    if (isoOf(d) === isoOf(now)) { return '오늘 ' + hm; }
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + hm;
+  }
+
+  function bankLogTitle(e) {
+    if (e.type === 'deposit') { return '금고에 입금'; }
+    if (e.type === 'withdraw') { return '금고에서 출금'; }
+    if (e.type === 'send') { return (e.peerName || e.peer || '친구') + '에게 보냄'; }
+    return (e.peerName || e.peer || '친구') + '에게서 받음';
+  }
+
+  function bankBigClass(node, text) {
+    if (node && node.classList) { node.classList.toggle('is-big', String(text || '').length > 18); }
+  }
+
+  function renderBankCard() {
+    if (!$('bank-mini-wallet') || !state) { return; }
+    var wt = infOn() ? '\u221E P' : ptsFormat(state.points) + 'P';
+    var vt = ptsFormat(bankVaultBi()) + 'P';
+    $('bank-mini-wallet').textContent = wt;
+    $('bank-mini-vault').textContent = vt;
+    bankBigClass($('bank-mini-wallet'), wt);
+    bankBigClass($('bank-mini-vault'), vt);
+    if ($('bank-chip')) { $('bank-chip').textContent = '금고 ' + ptsShort(bankVaultBi()) + 'P'; }
+  }
+
+  function renderBankSendList() {
+    var host = $('bank-friend-list');
+    if (!host) { return; }
+    var list = liveFriends(), i, btn, snap;
+    clear(host);
+    if (bankSendTo && !bankFriendById(bankSendTo)) { bankSendTo = ''; }
+    if (!list.length) {
+      host.appendChild(el('div', 'bank-empty', '친구를 수락하면 포인트를 보낼 수 있어요'));
+      renderBankSendButton();
+      return;
+    }
+    if (!bankSendTo) { bankSendTo = list[0].id; }
+    for (i = 0; i < list.length; i++) {
+      snap = list[i];
+      btn = el('button', 'bank-friend' + (snap.id === bankSendTo ? ' is-on' : ''));
+      btn.type = 'button';
+      btn.setAttribute('data-friend-id', snap.id);
+      btn.setAttribute('aria-pressed', snap.id === bankSendTo ? 'true' : 'false');
+      btn.disabled = !!snap.suspended;
+      btn.appendChild(el('span', 'bf-av', snap.avatar));
+      btn.appendChild(el('span', 'bf-name', snap.name));
+      btn.appendChild(el('span', 'bf-pts', snap.inf ? '∞P' : snap.pointsText + 'P'));
+      if (snap.id === bankSendTo) { btn.appendChild(el('span', 'bf-on', '선택')); }
+      btn.addEventListener('click', (function (fid) {
+        return function () { bankSendTo = fid; renderBankSendList(); };
+      })(snap.id));
+      host.appendChild(btn);
+    }
+    renderBankSendButton();
+  }
+
+  function renderBankSendButton() {
+    var snap = bankFriendById(bankSendTo);
+    if (!$('btn-bank-send')) { return; }
+    $('btn-bank-send').disabled = !snap || !!snap.suspended;
+    $('btn-bank-send').textContent = snap ? snap.name + '에게 보내기' : '친구에게 보내기';
+  }
+
+  function renderBankLog() {
+    var host = $('bank-log');
+    if (!host || !state) { return; }
+    clear(host);
+    var log = bankOf(state).log, i, e, row, amt, main, plus, ico;
+    if (!log.length) {
+      host.appendChild(el('div', 'bank-empty', '아직 입출금 내역이 없어요'));
+      return;
+    }
+    for (i = 0; i < log.length; i++) {
+      e = log[i];
+      plus = (e.type === 'withdraw' || e.type === 'receive');
+      ico = e.type === 'deposit' ? '🏦' : (e.type === 'withdraw' ? '💎' : (e.type === 'send' ? '📤' : '📥'));
+      row = el('div', 'bank-log-row');
+      row.setAttribute('data-type', e.type);
+      var amtText = (plus ? '+' : '\u2212') + ptsFormat(e.amount) + 'P';
+      if (amtText.length > 22) { row.className += ' is-big'; }
+      row.appendChild(el('span', 'bl-ico', ico));
+      main = el('div', 'bl-main');
+      main.appendChild(el('span', 'bl-title', bankLogTitle(e)));
+      main.appendChild(el('span', 'bl-time', bankTimeText(e.at)));
+      row.appendChild(main);
+      amt = el('span', 'bl-amt ' + (plus ? 'plus' : 'minus'), amtText);
+      amt.setAttribute('title', ptsFormat(e.amount) + 'P');
+      row.appendChild(amt);
+      host.appendChild(row);
+    }
+  }
+
+  function renderBankSheet() {
+    if (!state || !$('sheet-bank') || $('sheet-bank').hidden) { return; }
+    var wt = infOn() ? '\u221E P' : ptsFormat(state.points) + 'P';
+    var vt = ptsFormat(bankVaultBi()) + 'P';
+    $('bank-wallet').textContent = wt;
+    $('bank-vault').textContent = vt;
+    bankBigClass($('bank-wallet'), wt);
+    bankBigClass($('bank-vault'), vt);
+    var tabs = ['in', 'out', 'send', 'log'], i, t, on;
+    for (i = 0; i < tabs.length; i++) {
+      t = tabs[i];
+      on = (t === bankTab);
+      if ($('bank-tab-' + t)) {
+        $('bank-tab-' + t).classList.toggle('active', on);
+        $('bank-tab-' + t).setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      if ($('bank-panel-' + t)) { $('bank-panel-' + t).hidden = !on; }
+    }
+    renderBankSendList();
+    renderBankLog();
+  }
+
+  function setBankTab(tab) {
+    if (['in', 'out', 'send', 'log'].indexOf(tab) < 0) { tab = 'in'; }
+    bankTab = tab;
+    renderBankSheet();
+  }
+
+  function openBankSheet(opts) {
+    if (!state) { return; }
+    opts = opts || {};
+    if (opts.friend) { bankSendTo = opts.friend; }
+    if (opts.tab) { bankTab = opts.tab; }
+    if (['in', 'out', 'send', 'log'].indexOf(bankTab) < 0) { bankTab = 'in'; }
+    if ($('bank-in-amount')) { $('bank-in-amount').value = ''; }
+    if ($('bank-out-amount')) { $('bank-out-amount').value = ''; }
+    if ($('bank-send-amount')) { $('bank-send-amount').value = ''; }
+    renderBankCard();
+    openSheet('sheet-bank');
+    renderBankSheet();
+  }
+
   function friendAccount(id) {
     if (!db || !db.users || typeof id !== 'string' || !id) { return null; }
     return hasOwn(db.users, id) ? db.users[id] : null;
@@ -5481,7 +6131,9 @@
       avatar: stateAvatar(st),
       title: stateTitle(st),
       status: typeof me.status === 'string' ? me.status : '',
-      points: Math.max(0, Math.floor(num(st.points, 0))),
+      points: Number(ptsBig(st.points) > BigInt(FREE_MAX) ? BigInt(FREE_MAX) : ptsBig(st.points)),
+      pointsRaw: ptsBig(st.points).toString(),
+      pointsText: ptsShort(st.points),
       streak: stateStreak(st, today, u.id === OWNER_ACCOUNT),
       checkedToday: !!st.checkins[today] || (u.id === OWNER_ACCOUNT && ownerAttendedOn(today, today)),
       suspended: isSuspendedUser(u),
@@ -5543,7 +6195,7 @@
   function makeFriendCard(snap) {
     var card = el('div', 'friend-card');
     card.setAttribute('data-friend-id', snap.id);
-    card.setAttribute('data-points', String(snap.points));
+    card.setAttribute('data-points', snap.pointsRaw);
     card.setAttribute('data-streak', String(snap.streak));
 
     var av = el('div', 'f-avatar', snap.avatar);
@@ -5564,7 +6216,9 @@
 
     var meta = el('div', 'f-meta');
     meta.appendChild(el('span', 'chip' + (snap.streak > 0 ? ' streak' : ''), '🔥 ' + (snap.inf ? '∞일' : formatNumber(snap.streak) + '일') + ' 연속'));
-    meta.appendChild(el('span', 'chip pts', snap.inf ? '∞P' : formatNumber(snap.points) + 'P'));
+    var ptsChip = el('span', 'chip pts', snap.inf ? '∞P' : snap.pointsText + 'P');
+    if (!snap.inf) { ptsChip.setAttribute('title', ptsFormat(snap.pointsRaw) + 'P'); }
+    meta.appendChild(ptsChip);
     meta.appendChild(el('span', 'chip ' + (snap.checkedToday ? 'ok' : 'wait'), snap.checkedToday ? '오늘 출석' : '오늘 아직'));
     main.appendChild(meta);
 
@@ -5584,6 +6238,12 @@
     gameBtn.setAttribute('aria-label', snap.name + ' 님에게 게임 초대');
     gameBtn.addEventListener('click', function () { openGameSheet(snap.id); });
     actions.appendChild(gameBtn);
+
+    var payBtn = el('button', 'f-pay', '💸');
+    payBtn.type = 'button';
+    payBtn.setAttribute('aria-label', snap.name + ' 님에게 포인트 보내기');
+    payBtn.addEventListener('click', function () { openBankSheet({ friend: snap.id, tab: 'send' }); });
+    actions.appendChild(payBtn);
 
     var delBtn = el('button', 'f-del', '✕');
     delBtn.type = 'button';
@@ -5621,28 +6281,31 @@
     var today = todayISO();
     var entries = [], list = liveFriends(), i;
     var myStreak = currentStreak(today);
-    var myPoints = Math.max(0, Math.floor(num(state.points, 0)));
+    var myPts = infOn() ? ptsMaxBig() : myPointsBig();
     entries.push({
       name: state.me.name,
       avatar: stateAvatar(state),
       title: stateTitle(state),
       streak: infOn() ? FREE_MAX : ownerFig('streak', myStreak),
-      points: infOn() ? FREE_MAX : ownerFig('points', myPoints),
+      points: infOn() ? FREE_MAX : Number(myPts > BigInt(FREE_MAX) ? BigInt(FREE_MAX) : myPts),
+      pointsSort: myPts.toString(),
       streakText: infOn() ? '∞일' : formatNumber(ownerFig('streak', myStreak)) + '일',
-      pointsText: infOn() ? '∞P' : formatNumber(ownerFig('points', myPoints)) + 'P',
+      pointsText: infOn() ? '∞P' : ptsShort(myPts) + 'P',
       checkedToday: !!state.checkins[today],
       suspended: false,
       isMe: true
     });
     for (i = 0; i < list.length; i++) {
+      var fp = list[i].inf ? ptsMaxBig() : ptsBig(list[i].pointsRaw);
       entries.push({
         name: list[i].name,
         avatar: list[i].avatar,
         title: list[i].title,
         streak: list[i].inf ? FREE_MAX : list[i].streak,
         points: list[i].inf ? FREE_MAX : list[i].points,
+        pointsSort: fp.toString(),
         streakText: list[i].inf ? '∞일' : formatNumber(list[i].streak) + '일',
-        pointsText: list[i].inf ? '∞P' : formatNumber(list[i].points) + 'P',
+        pointsText: list[i].inf ? '∞P' : ptsShort(list[i].pointsRaw) + 'P',
         checkedToday: list[i].checkedToday,
         suspended: list[i].suspended,
         isMe: false
@@ -5650,7 +6313,8 @@
     }
     entries.sort(function (a, b) {
       if (b.streak !== a.streak) { return b.streak - a.streak; }
-      if (b.points !== a.points) { return b.points - a.points; }
+      var pa = ptsBig(a.pointsSort), pb = ptsBig(b.pointsSort);
+      if (pa !== pb) { return pa < pb ? 1 : -1; }
       if (a.isMe !== b.isMe) { return a.isMe ? -1 : 1; }
       return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
     });
@@ -5659,7 +6323,7 @@
       var e = entries[i];
       var row = el('div', 'rank-row' + (e.isMe ? ' me' : ''));
       row.setAttribute('data-rank-name', e.name);
-      row.setAttribute('data-points', String(e.points));
+      row.setAttribute('data-points', e.pointsSort);
       row.setAttribute('data-streak', String(e.streak));
       row.appendChild(el('div', 'rank-no', i < 3 ? MEDALS[i] : String(i + 1)));
       var av = el('div', 'rank-av', e.avatar);
@@ -6639,7 +7303,7 @@
       box.appendChild(el('span', 'acct-sub',
         u.id + (u.email ? ' · ' + u.email : '') + (u.phone ? ' · ' + formatPhone(u.phone) : '')));
       box.appendChild(el('span', 'acct-meta',
-        '🔥 ' + stateStreak(st, todayISO()) + '일 연속 · ' + formatNumber(Math.max(0, Math.floor(num(st.points, 0)))) + 'P'));
+        '🔥 ' + stateStreak(st, todayISO()) + '일 연속 · ' + ptsShort(st.points) + 'P'));
       row.appendChild(box);
       if (suspended) { row.appendChild(el('span', 'suspend-badge', '⛔ 정지됨')); }
       row.appendChild(el('span', 'acct-act', suspended ? '요청 불가' : (isFriend ? '친구' : (inIds[u.id] ? '수락' : (outIds[u.id] ? '요청함' : '요청')))));
@@ -6869,7 +7533,7 @@
     day.seconds += sec;
     if (pts > 0) {
       day.addedPts += pts;
-      state.points += pts;
+      state.points = ptsToState(ptsBig(state.points) + BigInt(pts));
     }
     t.running = false;
     t.startAt = 0;
@@ -7956,7 +8620,7 @@
     rec.at = Date.now();
     var day = ensureStudyDay(date);
     if (gain > 0) {
-      state.points += gain;
+      state.points = ptsToState(ptsBig(state.points) + BigInt(gain));
       day.addedPts = positiveInt(day.addedPts, 0) + gain;
     }
     saveState();
@@ -8209,8 +8873,9 @@
         ? '출석 기간 1948.08.15 ~ 오늘 · ' + formatNumber(ownerDaysUntil(todayKey)) + '일'
         : '';
     }
-    /* 관리자 본인 계정에서는 회원 탈퇴 버튼을 숨기고, 일반 계정에서는 그대로 보여 준다. */
-    if ($('withdraw-zone')) { $('withdraw-zone').hidden = isOwnerAccount(); }
+    /* 관리자(제작자·수정자) 계정에서는 회원 탈퇴 버튼을 숨기고, 일반 계정에서는 그대로 보여 준다. */
+    if ($('withdraw-zone')) { $('withdraw-zone').hidden = isOwnerAccount() || isEditorId(currentUser); }
+    renderBankCard();
     renderAdminValues();
     refreshBackupSummary();
   }
@@ -8344,9 +9009,9 @@
   /* 프로필 탭 · 회원 탈퇴: 이 계정과 기록을 localStorage에서 지우고 로그인 화면으로 돌아간다.
      관리자 본인 계정(geonho)은 탈퇴할 수 없다. 일반 계정은 지금까지와 같다. */
   function deleteAccount() {
-    if (isOwnerAccount() || isOwnerId(currentUser)) {
+    if (isOwnerAccount() || isProtectedAccountId(currentUser)) {
       if ($('withdraw-zone')) { $('withdraw-zone').hidden = true; }
-      showToast('관리자 계정은 회원 탈퇴를 할 수 없어요');
+      showToast('관리자·수정자 계정은 회원 탈퇴를 할 수 없어요');
       return;
     }
     if (!currentUser || !db || !db.users[currentUser]) { return; }
@@ -8369,6 +9034,7 @@
       timerTargetHit = false;
       closeSheet('sheet-avatar');
       closeSheet('sheet-shop');
+    closeSheet('sheet-bank');
       closeSheet('sheet-friend');
       closeSheet('sheet-social');
       closeSheet('confirm');
@@ -8410,7 +9076,7 @@
     var sel = $('admin-target');
     var id = sel ? String(sel.value || '') : '';
     if (!id) { return ''; }
-    if (isOwnerId(id)) { return ''; }
+    if (isProtectedAccountId(id)) { return ''; }
     if (db && db.users && hasOwn(db.users, id)) { return id; }
     return '';
   }
@@ -8480,7 +9146,7 @@
     var ids = [], k, i, u, opt, name, label;
     for (k in db.users) {
       if (!hasOwn(db.users, k)) { continue; }
-      if (isOwnerId(k) || k === currentUser) { continue; }
+      if (isProtectedAccountId(k) || k === currentUser) { continue; }
       ids.push(k);
     }
     ids.sort(function (a, b) { return a < b ? -1 : (a > b ? 1 : 0); });
@@ -8549,7 +9215,7 @@
     if (u.phone) { idLine += ' · ' + formatPhone(u.phone); }
     if (u.provider) { idLine += ' · ' + u.provider + ' 간편 로그인'; }
     setNodeText('admin-target-id', idLine);
-    setNodeText('admin-target-points', formatNumber(ts.points) + 'P');
+    setNodeText('admin-target-points', ptsShort(ts.points) + 'P');
     setNodeText('admin-target-streak', formatNumber(adminTargetStreak(ts)) + '일');
     setNodeText('admin-target-longest', formatNumber(ts.longestStreak) + '일');
     if ($('admin-target-chip')) {
@@ -8588,7 +9254,7 @@
     if (!state || !isAdminAccount()) { return; }
     var ts = adminTargetState();
     if (ts) {
-      if ($('admin-points-current')) { $('admin-points-current').textContent = formatNumber(ts.points) + 'P'; }
+      if ($('admin-points-current')) { $('admin-points-current').textContent = ptsShort(ts.points) + 'P'; }
       if ($('admin-streak-current')) { $('admin-streak-current').textContent = formatNumber(adminTargetStreak(ts)) + '일'; }
       if ($('admin-longest-current')) { $('admin-longest-current').textContent = formatNumber(ts.longestStreak) + '일'; }
     } else {
@@ -8696,8 +9362,8 @@
     if ($('creator-panel')) { $('creator-panel').hidden = !admin; }
     if ($('owner-boost-block')) { $('owner-boost-block').hidden = !owner; }
     if ($('admin-purge-block')) { $('admin-purge-block').hidden = !owner; }
-    /* 제작자 본인 계정에서만 회원 탈퇴 영역을 숨긴다. 수정자는 일반 계정과 같다. */
-    if ($('withdraw-zone')) { $('withdraw-zone').hidden = owner; }
+    /* 제작자·수정자 계정에서는 회원 탈퇴 영역을 숨긴다(pickle-jjang 도 보호 계정). */
+    if ($('withdraw-zone')) { $('withdraw-zone').hidden = owner || editor; }
     if ($('creator-state-chip')) {
       $('creator-state-chip').textContent = owner ? '관리자 전용' : (editor ? '수정자 권한' : '숨김');
       $('creator-state-chip').classList.toggle('on', admin);
@@ -8716,8 +9382,8 @@
       showToast('조정할 다른 계정이 없어요. 다른 기기에서 가입해도 목록에 나타나요');
       return true;
     }
-    if (id === OWNER_ACCOUNT || isOwnerId(id) || (!!currentUser && id === currentUser)) {
-      showToast('관리자 본인 계정은 조정할 수 없어요');
+    if (id === OWNER_ACCOUNT || isProtectedAccountId(id) || (!!currentUser && id === currentUser)) {
+      showToast('관리자·수정자 계정은 조정하거나 삭제할 수 없어요');
       return true;
     }
     return false;
@@ -8729,18 +9395,18 @@
     var ts = adminTargetState();
     if (!ts) { return; }
     var raw = $('admin-points-amount') ? trimText($('admin-points-amount').value) : '';
-    var n = Number(raw);
-    if (raw === '' || !isFinite(n) || n <= 0) {
-      showToast('더하거나 뺄 포인트를 1 이상 입력해 주세요');
+    var p = parsePtsInput(raw);
+    if (!p.ok || p.bi <= BigInt(0)) {
+      showToast(p.reason === 'big' ? '너무 큰 숫자예요 (10의 1000제곱까지)' : '더하거나 뺄 포인트를 1 이상 입력해 주세요');
       return;
     }
-    var before = Math.max(0, Math.floor(num(ts.points, 0)));
-    var after = before + Math.floor(n) * (dir < 0 ? -1 : 1);
-    if (after < 0) { after = 0; }
-    ts.points = Math.floor(after);
+    var before = ptsBig(ts.points);
+    var after = dir < 0 ? (before > p.bi ? before - p.bi : BigInt(0)) : (before + p.bi);
+    if (after > ptsMaxBig()) { showToast('너무 큰 숫자예요 (10의 1000제곱까지)'); return; }
+    ts.points = ptsToState(after);
     saveAdminTarget(ts);
     afterAdminChange();
-    showToast(adminTargetLabel() + ' 포인트 ' + formatNumber(before) + 'P → ' + formatNumber(after) + 'P');
+    showToast(adminTargetLabel() + ' 포인트 ' + ptsShort(before) + 'P → ' + ptsShort(after) + 'P');
   }
 
   function onPointsSet() {
@@ -8749,16 +9415,16 @@
     var ts = adminTargetState();
     if (!ts) { return; }
     var raw = $('admin-points-set') ? trimText($('admin-points-set').value) : '';
-    var n = Number(raw);
-    if (raw === '' || !isFinite(n) || n < 0) {
-      showToast('0 이상의 숫자를 입력해 주세요');
+    var p = parsePtsInput(raw);
+    if (!p.ok) {
+      showToast(p.reason === 'big' ? '너무 큰 숫자예요 (10의 1000제곱까지)' : '0 이상의 숫자를 입력해 주세요');
       return;
     }
-    var after = Math.floor(n);
-    ts.points = after;
+    var after = p.bi;
+    ts.points = ptsToState(after);
     saveAdminTarget(ts);
     afterAdminChange();
-    showToast(adminTargetLabel() + ' 보유 포인트를 ' + formatNumber(after) + 'P로 설정했어요');
+    showToast(adminTargetLabel() + ' 보유 포인트를 ' + ptsShort(after) + 'P로 설정했어요');
   }
 
   function readAdminInt(id) {
@@ -8893,6 +9559,10 @@
     if (adminTargetBlocked()) { return; }
     var u = adminTargetUser();
     if (!u) { return; }
+    if (isProtectedAccountId(u.id)) {
+      showToast('관리자·수정자 계정은 삭제할 수 없어요');
+      return;
+    }
     if (u.id === currentUser) {
       showToast('지금 로그인한 계정은 여기서 지울 수 없어요');
       return;
@@ -8921,7 +9591,7 @@
     var ids = [], k;
     if (!db || !db.users) { return ids; }
     for (k in db.users) {
-      if (!hasOwn(db.users, k) || resolveAccountId(k) === OWNER_ACCOUNT || k === currentUser) { continue; }
+      if (!hasOwn(db.users, k) || resolveAccountId(k) === OWNER_ACCOUNT || isProtectedAccountId(k) || k === currentUser) { continue; }
       ids.push(k);
     }
     ids.sort();
@@ -8950,7 +9620,7 @@
         var j, id, done = 0;
         for (j = 0; j < ids.length; j++) {
           id = ids[j];
-          if (!db.users[id] || resolveAccountId(id) === OWNER_ACCOUNT || id === currentUser) { continue; }
+          if (!db.users[id] || resolveAccountId(id) === OWNER_ACCOUNT || isProtectedAccountId(id) || id === currentUser) { continue; }
           delete db.users[id];
           cloudAddDelete(id);
           done += 1;
@@ -9220,6 +9890,7 @@
   function closeTransientSheets() {
     closeSheet('sheet-avatar');
     closeSheet('sheet-shop');
+    closeSheet('sheet-bank');
     closeSheet('sheet-friend');
     closeSheet('sheet-social');
     closeSheet('sheet-find-id');
@@ -9561,6 +10232,8 @@
     renderProfile();
     renderBadges();
     renderShop();
+    renderBankCard();
+    renderBankSheet();
     renderRest();
   }
 
@@ -9733,6 +10406,54 @@
         })(kinds[i]);
       }
     })();
+
+    bind('btn-bank-open', 'click', function () { openBankSheet({}); });
+    bind('sheet-bank-close', 'click', function () { closeSheet('sheet-bank'); });
+    bind('sheet-bank', 'click', function (ev) {
+      if (ev && ev.target === this) { closeSheet('sheet-bank'); }
+    });
+    (function () {
+      var btabs = ['in', 'out', 'send', 'log'], bi;
+      for (bi = 0; bi < btabs.length; bi++) {
+        (function (t) {
+          bind('bank-tab-' + t, 'click', function () { setBankTab(t); });
+        })(btabs[bi]);
+      }
+      var q = [['bank-quick-in', 'bank-in-amount'], ['bank-quick-out', 'bank-out-amount'], ['bank-quick-send', 'bank-send-amount']], qi;
+      for (qi = 0; qi < q.length; qi++) {
+        (function (hostId, inputId) {
+          var host = $(hostId);
+          if (!host) { return; }
+          host.addEventListener('click', function (ev) {
+            var node = ev && ev.target;
+            while (node && node !== host && !(node.getAttribute && node.getAttribute('data-amt'))) { node = node.parentNode; }
+            if (!node || node === host) { return; }
+            var amt = node.getAttribute('data-amt'), input = $(inputId);
+            if (!input) { return; }
+            if (amt === 'all') {
+              if (hostId === 'bank-quick-out') { input.value = bankVaultBi().toString(); }
+              else if (infOn()) { showToast('\u221E 포인트는 금액을 직접 입력해 주세요'); return; }
+              else { input.value = bankWalletBi().toString(); }
+            } else {
+              input.value = amt;
+            }
+            try { input.focus(); } catch (e) {}
+          });
+        })(q[qi][0], q[qi][1]);
+      }
+    })();
+    bind('btn-bank-in', 'click', function () {
+      var inp = $('bank-in-amount');
+      if (bankDeposit(inp ? inp.value : '') && inp) { inp.value = ''; }
+    });
+    bind('btn-bank-out', 'click', function () {
+      var inp = $('bank-out-amount');
+      if (bankWithdraw(inp ? inp.value : '') && inp) { inp.value = ''; }
+    });
+    bind('btn-bank-send', 'click', function () {
+      var inp = $('bank-send-amount');
+      if (sendPointsToFriend(bankSendTo, inp ? inp.value : '') && inp) { inp.value = ''; }
+    });
 
     bind('profile-avatar', 'click', function () {
       renderAvatarGrids();
@@ -9937,6 +10658,7 @@
     profileDirty = false;
     closeSheet('sheet-avatar');
     closeSheet('sheet-shop');
+    closeSheet('sheet-bank');
     closeSheet('sheet-friend');
     closeSheet('sheet-social');
     closeSheet('sheet-find-id');
@@ -12775,6 +13497,7 @@
         addFriendById: addFriendById,
         isEditor: isEditorId,
         isPrivileged: isPrivilegedId,
+        isProtected: isProtectedAccountId,
         canAdmin: isAdminAccount,
         freq: {
           send: sendFriendRequest,
@@ -12888,6 +13611,23 @@
           item: shopItemByKey,
           avatar: function (st) { return stateAvatar(st || state); },
           title: function (st) { return stateTitle(st || state); }
+        },
+        bank: {
+          open: openBankSheet,
+          close: function () { closeSheet('sheet-bank'); },
+          tab: setBankTab,
+          currentTab: function () { return bankTab; },
+          selectFriend: bankSelectFriend,
+          deposit: bankDeposit,
+          withdraw: bankWithdraw,
+          send: sendPointsToFriend,
+          parse: function (raw) { var r = parsePtsInput(raw); return r.ok ? r.bi.toString() : null; },
+          parseReason: function (raw) { var r = parsePtsInput(raw); return r.ok ? 'ok' : r.reason; },
+          format: ptsFormat,
+          short: ptsShort,
+          wallet: function () { return state ? ptsBig(state.points).toString() : '0'; },
+          vault: function () { return state ? ptsBig(state.bank && state.bank.vault).toString() : '0'; },
+          state: function () { return state && state.bank ? JSON.parse(JSON.stringify(state.bank)) : null; }
         },
         boost: {
           on: infOn,
