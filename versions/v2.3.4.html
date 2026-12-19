@@ -1018,7 +1018,7 @@
   #owner-boost-block,
   #owner-boost-block + .admin-sep{display:none !important}
 
-  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 잠금·체스판 수정, v2.1.3 체스 무승부 제거) ===== */
+  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 잠금·체스판 수정, v2.1.3 체스 무승부 정리, v2.3.6 자동 무승부 복원) ===== */
   /* 하단 메뉴 5개(출석 · 공부 · 휴식 게임 · 친구 · 프로필) */
   .tabbar-inner.five .tab{padding:6px 0 4px;gap:1px;font-size:10px;min-width:0}
   .tabbar-inner.five .tab svg{width:21px;height:21px}
@@ -1075,13 +1075,6 @@
   html[data-dark="1"] .chess-sq.dark{background:#3E3226}
   html[data-dark="1"] .chess-piece.w{color:#FFF7EA;text-shadow:0 0 1px #241708,0 1px 0 #241708,0 -1px 0 #241708,1px 0 0 #241708,-1px 0 0 #241708}
   html[data-dark="1"] .chess-piece.b{color:#171009;text-shadow:0 1px 1px rgba(255,255,255,.18)}
-  /* 🤝 체스 무승부 버튼 (v2.3.4 복원) */
-  .chess-ctrl{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 0}
-  .chess-ctrl[hidden]{display:none !important}
-  .chess-draw{border:0;background:var(--primary-soft);color:var(--primary-dark);font-size:13px;font-weight:900;padding:10px 18px;border-radius:12px;cursor:pointer;min-height:44px;white-space:nowrap}
-  .chess-draw:active{transform:scale(.97)}
-  .chess-draw[disabled]{opacity:.45;cursor:default;transform:none}
-  html[data-dark="1"] .chess-draw{background:rgba(245,165,36,.18);color:#FFD79A}
 
   /* 체스 난이도 레버 (v2.3.1) */
   .chess-diff{margin:0 0 10px;padding:9px 11px 8px;border-radius:16px;background:var(--soft-bg);border:1.5px solid var(--line)}
@@ -1242,8 +1235,8 @@
   </header>
 
   <div class="ver-banner" id="ver-banner">
-    <p>📜 v2.3.4 기록용 페이지 — 체스 무승부(🤝 무승부 버튼·기물 부족·3회 반복, 친구랑 하는 체스의 합의·자동 무승부)가 다시 살아 있던 버전이에요.</p>
-    <a href="../index.html" id="ver-back-top">최신 v2.3.5로</a>
+    <p>📜 v2.3.4 기록용 페이지 — 체스에 기물 부족·3회 반복 자동 무승부가 있고 🤝 무승부 버튼은 없는 버전이에요.</p>
+    <a href="../index.html" id="ver-back-top">최신 v2.3.6로</a>
   </div>
 
   <div class="notice-bar" id="notice-bar" hidden>
@@ -1872,7 +1865,7 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 제작자(geonho)는 모든 관리 도구를, 수정자(pickle-jjang)는 다른 계정 조정·정지·정지 해제와 탭 설정을 쓸 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스·9×9 바둑(AI 대국)·집짓기·짝맞추기를 즐겨요. 체스 화면의 난이도 레버로 AI를 🐣 입문부터 👑 고수까지 5단계로 바꿔 가며 둘 수 있고, 고른 단계는 이 기기에 저장돼 다음 판에도 이어져요. ‘👥 친구랑 하기’로 친구에게 체스·9×9 바둑을 초대하면, 상대가 수락한 뒤 번갈아 두는 1:1 대결을 할 수 있어요. 체스는 중간에 🤝 무승부를 누르거나 기물이 부족해지거나 같은 국면이 3번 반복되면 비길 수 있어요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
+          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스·9×9 바둑(AI 대국)·집짓기·짝맞추기를 즐겨요. 체스 화면의 난이도 레버로 AI를 🐣 입문부터 👑 고수까지 5단계로 바꿔 가며 둘 수 있고, 고른 단계는 이 기기에 저장돼 다음 판에도 이어져요. ‘👥 친구랑 하기’로 친구에게 체스·9×9 바둑을 초대하면, 상대가 수락한 뒤 번갈아 두는 1:1 대결을 할 수 있어요. 체스는 기물이 부족해지거나 같은 국면이 3번 반복되면 자동으로 무승부가 돼요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
           <div><dt>홈 화면 설치</dt><dd>휴대폰 크롬에서 이 주소를 열고 오른쪽 위 ⋮ → ‘홈 화면에 추가’(또는 ‘앱 설치’)를 누르면 바탕화면에 아이콘이 생기고, 주소창 없이 앱처럼 열려요</dd></div>
           <div><dt>버전</dt><dd>2.3.4</dd></div>
         </dl>
@@ -1882,17 +1875,24 @@
       <div class="card version-card" id="version-card">
         <h2 class="card-title"><span aria-hidden="true">📜</span>버전 기록</h2>
         <ul class="ver-list">
+          <li class="ver-item" data-ver="2.3.6">
+            <div class="ver-main">
+              <div class="ver-top"><b class="ver-tag">v2.3.6</b></div>
+              <p class="ver-desc">체스 자동 무승부 복원 — 기물 부족·3회 반복 자동 무승부를 로컬 체스와 친구랑 체스에 다시 넣어, 🤝 무승부 버튼 없이 자동 무승부로 끝나는 버전이에요.</p>
+            </div>
+            <a class="ver-go" id="ver-go-236" href="../index.html">이 버전으로 이동</a>
+          </li>
           <li class="ver-item" data-ver="2.3.5">
             <div class="ver-main">
               <div class="ver-top"><b class="ver-tag">v2.3.5</b></div>
-              <p class="ver-desc">체스 무승부 다시 제거 — v2.3.4에서 되살린 🤝 무승부 버튼·기물 부족·3회 반복 자동 무승부와 친구랑 하는 체스의 무승부 제안·수락·자동 무승부를 모두 없앤 버전이에요.</p>
+              <p class="ver-desc">퀴즈 15과목 — 국어·과학·사회·역사 4과목을 더해 15과목 퀴즈가 된 버전이에요. 체스는 🤝 무승부 버튼 없이 기물 부족·3회 반복 자동 무승부만 동작해요.</p>
             </div>
-            <a class="ver-go" id="ver-go-235" href="../index.html">이 버전으로 이동</a>
+            <a class="ver-go" id="ver-go-235" href="./v2.3.5.html">이 버전으로 이동</a>
           </li>
           <li class="ver-item is-now" data-ver="2.3.4">
             <div class="ver-main">
               <div class="ver-top"><b class="ver-tag">v2.3.4</b><span class="ver-chip">지금 보는 버전</span></div>
-              <p class="ver-desc">체스 무승부 복원 — 🤝 무승부 버튼과 기물 부족·3회 반복 자동 무승부를 다시 넣고, 친구랑 하는 체스에도 합의 무승부를 더한 버전이에요.</p>
+              <p class="ver-desc">체스 자동 무승부 — 🤝 무승부 버튼 없이 기물 부족·3회 반복 자동 무승부가 로컬 체스와 친구랑 체스에 들어간 버전이에요.</p>
             </div>
             <a class="ver-go" id="ver-go-234" href="./v2.3.4.html">이 버전으로 이동</a>
           </li>
@@ -1941,12 +1941,12 @@
           <li class="ver-item" data-ver="2.1.3">
             <div class="ver-main">
               <div class="ver-top"><b class="ver-tag">v2.1.3</b></div>
-              <p class="ver-desc">체스 무승부 제거 — 🤝 무승부 버튼과 기물 부족·3회 반복 자동 무승부를 없앤 버전이에요.</p>
+              <p class="ver-desc">체스 자동 무승부 정리 — 🤝 무승부 버튼 없이 기물 부족·3회 반복 자동 무승부만으로 체스를 마무리하는 버전이에요.</p>
             </div>
             <a class="ver-go" id="ver-go-213" href="./v2.1.3.html">이 버전으로 이동</a>
           </li>
         </ul>
-        <p class="ver-note">지금 보고 있는 건 지난 모습을 그대로 보관한 v2.3.4 기록 페이지예요. 맨 위의 ‘최신 v2.3.5로’를 누르면 현재 버전으로 돌아가요.</p>
+        <p class="ver-note">지금 보고 있는 건 지난 모습을 그대로 보관한 v2.3.4 기록 페이지예요. 맨 위의 ‘최신 v2.3.6으로’를 누르면 현재 버전으로 돌아가요.</p>
       </div>
 
       <div class="apk-card" id="apk-card">
@@ -10118,19 +10118,6 @@
     return false;
   }
 
-  /* 🤝 무승부 버튼: 누르면 바로 합의 무승부로 대국을 끝낸다. */
-  function chessDeclareDraw() {
-    var st = chessState;
-    if (!st || st.over) { return false; }
-    chessClearTimers();
-    chessBusy = false;
-    chessSel = -1;
-    chessLegal = [];
-    chessEndGame(st, '무승부! 합의 무승부', false);
-    chessRender();
-    return true;
-  }
-
   /* 테스트·디버그용: 지정한 기물 배치로 대국을 시작한다(map = {칸번호: 기물}). */
   function chessSetupPosition(map, turn) {
     var b = [], i, k;
@@ -10637,11 +10624,6 @@
       board.appendChild(sq);
     }
     setNodeText('chess-status', chessStatusText());
-    var dbtn = $('chess-draw');
-    if (dbtn) {
-      dbtn.disabled = !!st.over;
-      dbtn.setAttribute('aria-disabled', st.over ? 'true' : 'false');
-    }
   }
 
   function chessSelect(i) {
@@ -10760,11 +10742,9 @@
       '</div>' +
       '<div class="chess-status" id="chess-status">내 차례 · 흰색</div>' +
       '<div class="chess-board" id="chess-board" role="grid" aria-label="체스판"></div>' +
-      '<div class="chess-ctrl"><button class="chess-draw" id="chess-draw" type="button" aria-label="무승부 선언">🤝 무승부</button></div>' +
-      '<p class="rest-hint">♟️ 흰색이 나, 검은색이 AI예요. 위 레버를 밀거나 단계를 눌러 AI 실력을 바꾸고, 기물을 누른 뒤 갈 곳을 누르세요. 폰이 끝줄에 닿으면 퀸으로 승격해요. 중간에 🤝 무승부를 누르면 비길 수 있어요.</p>';
+      '<p class="rest-hint">♟️ 흰색이 나, 검은색이 AI예요. 위 레버를 밀거나 단계를 눌러 AI 실력을 바꾸고, 기물을 누른 뒤 갈 곳을 누르세요. 폰이 끝줄에 닿으면 퀸으로 승격해요. 기물이 부족해지거나 같은 국면이 3번 반복되면 자동으로 무승부가 돼요.</p>';
     var board = $('chess-board');
     board.addEventListener('click', chessOnBoardClick);
-    $('chess-draw').addEventListener('click', chessDeclareDraw);
     chessDiffLevel = chessDiffLoad();
     chessDiffPaint();
     var dr = $('chess-diff-range');
@@ -11433,7 +11413,6 @@
       passes: positiveInt(data.passes, 0),
       capH: positiveInt(data.capH, 0), capG: positiveInt(data.capG, 0),
       posKeys: [],
-      drawOffer: data.drawOffer === 'w' ? 'w' : (data.drawOffer === 'b' ? 'b' : ''),
       winner: data.winner === 'w' ? 'w' : (data.winner === 'b' ? 'b' : ''),
       endType: typeof data.endType === 'string' ? data.endType.slice(0, 20) : '',
       result: typeof data.result === 'string' ? data.result.slice(0, 80) : '',
@@ -11456,7 +11435,6 @@
       if (rec.posKeys.length > pkKeep) { rec.posKeys = rec.posKeys.slice(rec.posKeys.length - pkKeep); }
     }
     if (rec.board.length !== (type === 'go' ? 81 : 64)) { rec.board = gameInitialBoard(type); rec.posKeys = []; }
-    if (rec.status !== 'playing') { rec.drawOffer = ''; }
     return rec;
   }
 
@@ -11536,7 +11514,6 @@
       last: num(rec.last, -1), lastTo: num(rec.lastTo, -1), passes: positiveInt(rec.passes, 0),
       capH: positiveInt(rec.capH, 0), capG: positiveInt(rec.capG, 0),
       posKeys: rec.posKeys.slice(Math.max(0, rec.posKeys.length - (rec.gameType === 'go' ? GAME_POS_KEEP : GAME_CHESS_POS_KEEP))),
-      drawOffer: rec.drawOffer === 'w' || rec.drawOffer === 'b' ? rec.drawOffer : '',
       seq: positiveInt(rec.seq, 0), winner: rec.winner || '', endType: rec.endType || '',
       result: rec.result || '', updatedAt: num(rec.updatedAt, 0) || Date.now()
     };
@@ -11605,7 +11582,6 @@
   function gameDrawLabel(endType) {
     if (endType === 'stalemate') { return '무승부 · 스테일메이트'; }
     if (endType === 'score') { return '무승부 · 계가'; }
-    if (endType === 'agreed') { return '무승부 · 합의 무승부'; }
     if (endType === 'insufficient') { return '무승부 · 기물 부족'; }
     if (endType === 'threefold') { return '무승부 · 3회 반복'; }
     return '무승부';
@@ -11679,7 +11655,7 @@
       id: gameNewRowId(currentUser, friendId, t), kind: 'game', gameType: t,
       host: currentUser, guest: friendId, status: 'invited', turn: gameHostColor(t),
       board: gameInitialBoard(t), moved: [], last: -1, lastTo: -1, passes: 0, capH: 0, capG: 0,
-      posKeys: [], drawOffer: '', winner: '', endType: '', result: '', seq: 1, updatedAt: Date.now(), localOnly: true
+      posKeys: [], winner: '', endType: '', result: '', seq: 1, updatedAt: Date.now(), localOnly: true
     };
     gameStore()[rec.id] = rec;
     persistDb();
@@ -11705,7 +11681,6 @@
     rec.capH = 0;
     rec.capG = 0;
     rec.posKeys = [];
-    rec.drawOffer = '';
     rec.winner = '';
     rec.endType = '';
     rec.result = '';
@@ -11755,7 +11730,6 @@
     rec.winner = (winner === 'w' || winner === 'b') ? winner : '';
     rec.endType = endType || '';
     rec.passes = 0;
-    rec.drawOffer = '';
     rec.updatedAt = Date.now();
     return true;
   }
@@ -11773,7 +11747,6 @@
     rec.capH = 0;
     rec.capG = 0;
     rec.posKeys = [];
-    rec.drawOffer = '';
     rec.winner = '';
     rec.endType = '';
     rec.result = '';
@@ -12067,52 +12040,6 @@
     return n;
   }
 
-  /* 🤝 무승부 제안: 상대가 수락하면 합의 무승부. 내가 다시 누르면 제안을 취소한다. */
-  function netChessOfferDraw() {
-    var rec = net.game, my;
-    if (!rec || rec.gameType !== 'chess' || rec.status !== 'playing') { return false; }
-    my = gameMyColor(rec);
-    if (rec.drawOffer === my) {
-      rec.drawOffer = '';
-      showToast('무승부 제안을 취소했어요');
-    } else if (rec.drawOffer) {
-      showToast('상대의 무승부 제안에 먼저 답해 주세요');
-      return false;
-    } else {
-      rec.drawOffer = my;
-      showToast('🤝 무승부를 제안했어요 · 상대가 수락하면 비겨요');
-    }
-    rec.seq = positiveInt(rec.seq, 0) + 1;
-    rec.updatedAt = Date.now();
-    persistDb();
-    netRender();
-    renderGameZone();
-    gamePush(rec);
-    return true;
-  }
-
-  /* 상대의 무승부 제안에 답한다(수락 → 합의 무승부 종료, 거절 → 제안만 거둠). */
-  function netChessAnswerDraw(yes) {
-    var rec = net.game, my;
-    if (!rec || rec.gameType !== 'chess' || rec.status !== 'playing') { return false; }
-    my = gameMyColor(rec);
-    if (!rec.drawOffer || rec.drawOffer === my) { return false; }
-    if (yes) {
-      gameFinish(rec, '', 'agreed');
-      showToast('🤝 합의 무승부예요');
-    } else {
-      rec.drawOffer = '';
-      showToast('무승부 제안을 거절했어요');
-    }
-    rec.seq = positiveInt(rec.seq, 0) + 1;
-    rec.updatedAt = Date.now();
-    persistDb();
-    netRender();
-    renderGameZone();
-    gamePush(rec);
-    return true;
-  }
-
   function netChessRender() {
     var board = $('net-chess-board'), rec = net.game;
     if (!board || !rec) { return; }
@@ -12146,21 +12073,9 @@
     setNodeText('net-status', rec.status === 'finished' ? gameResultText(rec)
       : (rec.status === 'invited' ? '상대가 수락하면 시작해요'
         : ((chk ? '체크! ' : '') + (mine ? '내 차례 · 수를 두세요' : '상대 수를 기다리는 중'))));
-    var my = gameMyColor(rec), offering = rec.drawOffer && rec.drawOffer === my;
-    var incoming = rec.drawOffer && rec.drawOffer !== my, dbtn = $('net-draw');
-    if (dbtn) {
-      dbtn.disabled = rec.status !== 'playing' || !!incoming;
-      dbtn.setAttribute('aria-disabled', dbtn.disabled ? 'true' : 'false');
-      dbtn.textContent = offering ? '↩️ 무승부 제안 취소' : '🤝 무승부';
-      dbtn.setAttribute('aria-label', offering ? '무승부 제안 취소' : '무승부 제안');
-    }
-    if ($('net-draw-ctrl')) { $('net-draw-ctrl').hidden = rec.status !== 'playing'; }
-    if ($('net-draw-box')) { $('net-draw-box').hidden = !(rec.status === 'playing' && incoming); }
     setNodeText('net-hint', rec.status === 'finished' ? '대국이 끝났어요 · 다시 하기로 새 판을 시작할 수 있어요.'
       : (rec.status === 'invited' ? '상대가 수락하면 시작해요.'
-        : (incoming ? '상대가 무승부를 제안했어요 · 수락하거나 거절할 수 있어요.'
-          : (offering ? '무승부를 제안했어요 · 상대가 수락하면 비겨요.'
-            : (mine ? '기물을 누르고 갈 곳을 누르면 상대 화면에 바로 전해져요.' : '상대가 두면 2초 안에 이 화면에 나타나요.')))));
+        : (mine ? '기물을 누르고 갈 곳을 누르면 상대 화면에 바로 전해져요.' : '상대가 두면 2초 안에 이 화면에 나타나요.')));
   }
 
   function netChessClick(ev) {
@@ -12216,7 +12131,6 @@
     pkey = rec.board + rec.turn;
     rec.posKeys = rec.posKeys.slice(Math.max(0, rec.posKeys.length - GAME_CHESS_POS_KEEP + 1));
     rec.posKeys.push(pkey);
-    rec.drawOffer = '';
     rec.seq = positiveInt(rec.seq, 0) + 1;
     rec.updatedAt = Date.now();
     net.sel = -1;
@@ -12247,14 +12161,6 @@
     stage.innerHTML = netHeadHtml() +
       '<div class="chess-status" id="net-status">내 차례</div>' +
       '<div class="chess-board" id="net-chess-board" role="grid" aria-label="친구와 함께 두는 체스판"></div>' +
-      '<div class="chess-ctrl" id="net-draw-ctrl"><button class="chess-draw" id="net-draw" type="button" aria-label="무승부 제안">🤝 무승부</button></div>' +
-      '<div class="pg-over pg-draw" id="net-draw-box" hidden>' +
-        '<p class="pg-over-text" id="net-draw-text">🤝 상대가 무승부를 제안했어요</p>' +
-        '<div class="pg-over-actions">' +
-          '<button class="btn-primary" id="net-draw-accept" type="button">수락</button>' +
-          '<button class="btn-ghost" id="net-draw-decline" type="button">거절</button>' +
-        '</div>' +
-      '</div>' +
       '<div class="rest-actions" id="net-actions">' +
         '<button class="btn-ghost" id="net-refresh" type="button">⟳ 상대 수 확인</button>' +
         '<button class="btn-ghost" id="net-resign" type="button">🏳️ 기권</button>' +
@@ -12280,9 +12186,6 @@
       });
     }
     if ($('net-resign')) { $('net-resign').addEventListener('click', netResign); }
-    if ($('net-draw')) { $('net-draw').addEventListener('click', netChessOfferDraw); }
-    if ($('net-draw-accept')) { $('net-draw-accept').addEventListener('click', function () { netChessAnswerDraw(true); }); }
-    if ($('net-draw-decline')) { $('net-draw-decline').addEventListener('click', function () { netChessAnswerDraw(false); }); }
     if ($('net-pass')) { $('net-pass').addEventListener('click', netGoPass); }
     if ($('net-again')) {
       $('net-again').addEventListener('click', function () {
@@ -12577,7 +12480,6 @@
           },
           chessState: function () { return chessState; },
           chessEndGame: chessEndGame,
-          chessDraw: chessDeclareDraw,
           chessCheckDraw: chessCheckDraw,
           chessInsufficientMaterial: chessInsufficientMaterial,
           chessDiff: function () { return chessDiffLevel || chessDiffLoad(); },
@@ -12724,9 +12626,6 @@
           go: function (i) { return netGoPlay(i); },
           pass: netGoPass,
           resign: netResign,
-          draw: netChessOfferDraw,
-          drawAccept: function () { return netChessAnswerDraw(true); },
-          drawDecline: function () { return netChessAnswerDraw(false); },
           poll: netPoll,
           mode: setGameMode,
           sheet: openGameSheet,

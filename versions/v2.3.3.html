@@ -1018,7 +1018,7 @@
   #owner-boost-block,
   #owner-boost-block + .admin-sep{display:none !important}
 
-  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 잠금·체스판 수정, v2.1.3 체스 무승부 제거) ===== */
+  /* ===== 휴식 게임 (v2.1.0 · 2026-12-06, v2.1.1 잠금·체스판 수정, v2.1.3 체스 무승부 정리, v2.3.6 자동 무승부 복원) ===== */
   /* 하단 메뉴 5개(출석 · 공부 · 휴식 게임 · 친구 · 프로필) */
   .tabbar-inner.five .tab{padding:6px 0 4px;gap:1px;font-size:10px;min-width:0}
   .tabbar-inner.five .tab svg{width:21px;height:21px}
@@ -1235,8 +1235,8 @@
   </header>
 
   <div class="ver-banner" id="ver-banner">
-    <p>📜 v2.3.3 기록용 페이지 — 체스 무승부(🤝 무승부 버튼·기물 부족·3회 반복)가 다시 생기기 전, 프로필 맨 아래 앱 설치 파일(.apk) 다운로드 버튼이 있던 버전이에요.</p>
-    <a href="../index.html" id="ver-back-top">최신 v2.3.5로</a>
+    <p>📜 v2.3.3 기록용 페이지 — 프로필 맨 아래 앱 설치 파일(.apk) 다운로드 버튼이 있던 버전이에요.</p>
+    <a href="../index.html" id="ver-back-top">최신 v2.3.6로</a>
   </div>
 
   <div class="notice-bar" id="notice-bar" hidden>
@@ -1865,7 +1865,7 @@
           <div><dt>계정 관리</dt><dd>geonho 계정은 이메일 cnrqhr2881@gmail.com·전화번호 010-3918-5091 과 연동돼 어느 것으로든 같은 계정으로 로그인할 수 있고, 다른 계정은 아이디·이메일·전화번호로 로그인할 수 있어요. 제작자(geonho)는 모든 관리 도구를, 수정자(pickle-jjang)는 다른 계정 조정·정지·정지 해제와 탭 설정을 쓸 수 있고, 관리자 본인 계정은 조정과 회원 탈퇴 대상에서 빠져 있어요</dd></div>
           <div><dt>계정 찾기</dt><dd>로그인 화면의 아이디 찾기·비밀번호 찾기로 이름·이메일·전화번호를 통해 아이디를 찾고, 본인 확인 뒤 새 비밀번호(4~20자)를 정할 수 있어요. 관리자 계정은 연동된 이메일·전화번호가 일치해야 비밀번호를 바꿀 수 있고, 정지된 계정은 로그인과 비밀번호 변경을 할 수 없어요</dd></div>
           <div><dt>백업·복원</dt><dd>프로필·관리자 패널·로그인 화면의 ‘데이터 백업·복원’에서 이 기기 데이터를 JSON으로 복사·저장하거나, 백업 파일·붙여넣은 JSON으로 되돌릴 수 있어요</dd></div>
-          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스·9×9 바둑(AI 대국)·집짓기·짝맞추기를 즐겨요. 체스 화면의 난이도 레버로 AI를 🐣 입문부터 👑 고수까지 5단계로 바꿔 가며 둘 수 있고, 고른 단계는 이 기기에 저장돼 다음 판에도 이어져요. ‘👥 친구랑 하기’로 친구에게 체스·9×9 바둑을 초대하면, 상대가 수락한 뒤 번갈아 두는 1:1 대결을 할 수 있어요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
+          <div><dt>휴식 게임</dt><dd>하단 메뉴 가운데의 휴식 게임 탭에서 체스·9×9 바둑(AI 대국)·집짓기·짝맞추기를 즐겨요. 체스 화면의 난이도 레버로 AI를 🐣 입문부터 👑 고수까지 5단계로 바꿔 가며 둘 수 있고, 고른 단계는 이 기기에 저장돼 다음 판에도 이어져요. ‘👥 친구랑 하기’로 친구에게 체스·9×9 바둑을 초대하면, 상대가 수락한 뒤 번갈아 두는 1:1 대결을 할 수 있어요. 체스는 기물이 부족해지거나 같은 국면이 3번 반복되면 자동으로 무승부가 돼요. 공부 5개(퀴즈 5문제 또는 집중 공부 기록) 이상이면 잠금이 풀리고, 제작자 ∞ 계정은 자동으로 열려요</dd></div>
           <div><dt>홈 화면 설치</dt><dd>휴대폰 크롬에서 이 주소를 열고 오른쪽 위 ⋮ → ‘홈 화면에 추가’(또는 ‘앱 설치’)를 누르면 바탕화면에 아이콘이 생기고, 주소창 없이 앱처럼 열려요</dd></div>
           <div><dt>버전</dt><dd>2.3.3</dd></div>
         </dl>
@@ -1875,17 +1875,24 @@
       <div class="card version-card" id="version-card">
         <h2 class="card-title"><span aria-hidden="true">📜</span>버전 기록</h2>
         <ul class="ver-list">
+          <li class="ver-item" data-ver="2.3.6">
+            <div class="ver-main">
+              <div class="ver-top"><b class="ver-tag">v2.3.6</b></div>
+              <p class="ver-desc">체스 자동 무승부 복원 — 기물 부족·3회 반복 자동 무승부를 로컬 체스와 친구랑 체스에 다시 넣어, 🤝 무승부 버튼 없이 자동 무승부로 끝나는 버전이에요.</p>
+            </div>
+            <a class="ver-go" id="ver-go-236" href="../index.html">이 버전으로 이동</a>
+          </li>
           <li class="ver-item" data-ver="2.3.5">
             <div class="ver-main">
               <div class="ver-top"><b class="ver-tag">v2.3.5</b></div>
-              <p class="ver-desc">체스 무승부 다시 제거 — v2.3.4에서 되살린 🤝 무승부 버튼·기물 부족·3회 반복 자동 무승부와 친구랑 하는 체스의 무승부 제안·수락·자동 무승부를 모두 없앤 버전이에요.</p>
+              <p class="ver-desc">퀴즈 15과목 — 국어·과학·사회·역사 4과목을 더해 15과목 퀴즈가 된 버전이에요. 체스는 🤝 무승부 버튼 없이 기물 부족·3회 반복 자동 무승부만 동작해요.</p>
             </div>
-            <a class="ver-go" id="ver-go-235" href="../index.html">이 버전으로 이동</a>
+            <a class="ver-go" id="ver-go-235" href="./v2.3.5.html">이 버전으로 이동</a>
           </li>
           <li class="ver-item" data-ver="2.3.4">
             <div class="ver-main">
               <div class="ver-top"><b class="ver-tag">v2.3.4</b></div>
-              <p class="ver-desc">체스 무승부 복원 — 🤝 무승부 버튼과 기물 부족·3회 반복 자동 무승부를 다시 넣고, 친구랑 하는 체스에도 합의 무승부를 더한 버전이에요.</p>
+              <p class="ver-desc">체스 자동 무승부 — 🤝 무승부 버튼 없이 기물 부족·3회 반복 자동 무승부가 로컬 체스와 친구랑 체스에 들어간 버전이에요.</p>
             </div>
             <a class="ver-go" id="ver-go-234" href="./v2.3.4.html">이 버전으로 이동</a>
           </li>
@@ -1934,12 +1941,12 @@
           <li class="ver-item" data-ver="2.1.3">
             <div class="ver-main">
               <div class="ver-top"><b class="ver-tag">v2.1.3</b></div>
-              <p class="ver-desc">체스 무승부 제거 — 🤝 무승부 버튼과 기물 부족·3회 반복 자동 무승부를 없앤 버전이에요.</p>
+              <p class="ver-desc">체스 자동 무승부 정리 — 🤝 무승부 버튼 없이 기물 부족·3회 반복 자동 무승부만으로 체스를 마무리하는 버전이에요.</p>
             </div>
             <a class="ver-go" id="ver-go-213" href="./v2.1.3.html">이 버전으로 이동</a>
           </li>
         </ul>
-        <p class="ver-note">지금 보고 있는 건 지난 모습을 그대로 보관한 v2.3.3 기록 페이지예요. 맨 위의 ‘최신 v2.3.5로’를 누르면 현재 버전으로 돌아가요.</p>
+        <p class="ver-note">지금 보고 있는 건 지난 모습을 그대로 보관한 v2.3.3 기록 페이지예요. 맨 위의 ‘최신 v2.3.6으로’를 누르면 현재 버전으로 돌아가요.</p>
       </div>
 
       <div class="apk-card" id="apk-card">
@@ -10052,7 +10059,45 @@
       b[56 + c] = back[c].toUpperCase();
     }
     for (i = 16; i < 48; i++) { b[i] = null; }
-    return { b: b, turn: 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '' };
+    var st = { b: b, turn: 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '', rep: {} };
+    st.rep[chessPosKey(st)] = 1;
+    return st;
+  }
+
+  /* 보드 + 차례를 문자열로 만들어 같은 국면이 몇 번 나왔는지 센다(3회 동형 반복). */
+  function chessPosKey(st) {
+    var i, out = '';
+    for (i = 0; i < 64; i++) { out += st.b[i] || '.'; }
+    return out + '|' + st.turn;
+  }
+
+  function chessNotePosition(st) {
+    var k = chessPosKey(st);
+    if (!st.rep) { st.rep = {}; }
+    st.rep[k] = (st.rep[k] || 0) + 1;
+    return st.rep[k];
+  }
+
+  /* 체크메이트가 불가능한 기물 구성: K vs K, K+비숍/나이트 vs K, K+B vs K+B(같은 색 칸) */
+  function chessInsufficientMaterial(st) {
+    var i, p, t, col, w = [], b = [];
+    for (i = 0; i < 64; i++) {
+      p = st.b[i];
+      if (!p) { continue; }
+      t = p.toUpperCase();
+      if (t === 'P' || t === 'R' || t === 'Q') { return false; }
+      if (t === 'N' || t === 'B') {
+        col = chessColor(p);
+        if (col === 'w') { w.push({ t: t, sq: i }); } else { b.push({ t: t, sq: i }); }
+      }
+    }
+    if (w.length + b.length === 0) { return true; }
+    if (w.length === 1 && b.length === 0) { return true; }
+    if (b.length === 1 && w.length === 0) { return true; }
+    if (w.length === 1 && b.length === 1 && w[0].t === 'B' && b[0].t === 'B') {
+      return (Math.floor(w[0].sq / 8) + w[0].sq % 8) % 2 === (Math.floor(b[0].sq / 8) + b[0].sq % 8) % 2;
+    }
+    return false;
   }
 
   function chessEndGame(st, result, isWin) {
@@ -10064,6 +10109,15 @@
     restBestSave();
   }
 
+  /* 착수 뒤 자동 무승부(기물 부족·3회 반복)를 확인한다. */
+  function chessCheckDraw() {
+    var st = chessState;
+    if (!st || st.over) { return false; }
+    if (chessInsufficientMaterial(st)) { chessEndGame(st, '무승부! 기물 부족', false); return true; }
+    if (chessNotePosition(st) >= 3) { chessEndGame(st, '무승부! 3회 반복', false); return true; }
+    return false;
+  }
+
   /* 테스트·디버그용: 지정한 기물 배치로 대국을 시작한다(map = {칸번호: 기물}). */
   function chessSetupPosition(map, turn) {
     var b = [], i, k;
@@ -10072,7 +10126,8 @@
       for (k in map) { if (hasOwn(map, k)) { b[Number(k)] = map[k] || null; } }
     }
     chessClearTimers();
-    chessState = { b: b, turn: turn === 'b' ? 'b' : 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '' };
+    chessState = { b: b, turn: turn === 'b' ? 'b' : 'w', moved: {}, last: -1, lastTo: -1, over: false, result: '', rep: {} };
+    chessState.rep[chessPosKey(chessState)] = 1;
     chessSel = -1;
     chessLegal = [];
     chessBusy = false;
@@ -10614,6 +10669,7 @@
     else if (cap) { showToast(chessNameOf(cap) + '을(를) 잡았어요!'); }
     chessRender();
     if (chessCheckEnd()) { chessRender(); return true; }
+    if (chessCheckDraw()) { chessRender(); return true; }
     chessBusy = true;
     chessRender();
     var t = window.setTimeout(function () { chessAiTurn(); }, 220);
@@ -10634,7 +10690,7 @@
     chessApply(st, mv);
     chessBusy = false;
     chessRender();
-    if (chessCheckEnd()) { chessRender(); }
+    if (chessCheckEnd() || chessCheckDraw()) { chessRender(); }
   }
 
   function chessOnBoardClick(ev) {
@@ -11291,6 +11347,7 @@
   var GAME_POLL_MS = 2200;
   var GAME_KEEP = 30;
   var GAME_POS_KEEP = 8;
+  var GAME_CHESS_POS_KEEP = 32;   /* 체스 3회 반복 확인용 최근 국면 키 개수 */
   var GAME_TYPES = {
     chess: { emoji: '♟️', name: '체스' },
     go: { emoji: '⚫', name: '9×9 바둑' }
@@ -11369,13 +11426,15 @@
         if (mv >= 0 && mv < 64) { rec.moved.push(mv); }
       }
     }
+    /* 바둑은 81칸 판, 체스는 64칸 판+차례(65자)를 국면 키로 최근 것부터 기억한다. */
+    var pkLen = type === 'go' ? 81 : 65, pkKeep = type === 'go' ? GAME_POS_KEEP : GAME_CHESS_POS_KEEP;
     if (data.posKeys instanceof Array) {
       for (i = 0; i < data.posKeys.length; i++) {
-        if (typeof data.posKeys[i] === 'string' && data.posKeys[i].length === 81) { rec.posKeys.push(data.posKeys[i]); }
+        if (typeof data.posKeys[i] === 'string' && data.posKeys[i].length === pkLen) { rec.posKeys.push(data.posKeys[i]); }
       }
-      if (rec.posKeys.length > GAME_POS_KEEP) { rec.posKeys = rec.posKeys.slice(rec.posKeys.length - GAME_POS_KEEP); }
+      if (rec.posKeys.length > pkKeep) { rec.posKeys = rec.posKeys.slice(rec.posKeys.length - pkKeep); }
     }
-    if (rec.board.length !== (type === 'go' ? 81 : 64)) { rec.board = gameInitialBoard(type); }
+    if (rec.board.length !== (type === 'go' ? 81 : 64)) { rec.board = gameInitialBoard(type); rec.posKeys = []; }
     return rec;
   }
 
@@ -11454,7 +11513,7 @@
       status: rec.status, turn: rec.turn, board: rec.board, moved: rec.moved.slice(0, 64),
       last: num(rec.last, -1), lastTo: num(rec.lastTo, -1), passes: positiveInt(rec.passes, 0),
       capH: positiveInt(rec.capH, 0), capG: positiveInt(rec.capG, 0),
-      posKeys: rec.posKeys.slice(Math.max(0, rec.posKeys.length - GAME_POS_KEEP)),
+      posKeys: rec.posKeys.slice(Math.max(0, rec.posKeys.length - (rec.gameType === 'go' ? GAME_POS_KEEP : GAME_CHESS_POS_KEEP))),
       seq: positiveInt(rec.seq, 0), winner: rec.winner || '', endType: rec.endType || '',
       result: rec.result || '', updatedAt: num(rec.updatedAt, 0) || Date.now()
     };
@@ -11520,12 +11579,18 @@
     return rec.host === currentUser ? host : gameOtherColor(host);
   }
 
+  function gameDrawLabel(endType) {
+    if (endType === 'stalemate') { return '무승부 · 스테일메이트'; }
+    if (endType === 'score') { return '무승부 · 계가'; }
+    if (endType === 'insufficient') { return '무승부 · 기물 부족'; }
+    if (endType === 'threefold') { return '무승부 · 3회 반복'; }
+    return '무승부';
+  }
+
   function gameResultText(rec) {
     if (!rec) { return ''; }
     var my = gameMyColor(rec), how;
-    if (!rec.winner) {
-      return rec.endType === 'stalemate' ? '무승부 · 스테일메이트' : (rec.endType === 'score' ? '무승부 · 계가' : '무승부');
-    }
+    if (!rec.winner) { return gameDrawLabel(rec.endType); }
     how = rec.endType === 'checkmate' ? '체크메이트' : (rec.endType === 'resign' ? '기권' : (rec.endType === 'score' ? '계가' : ''));
     return (rec.winner === my ? '🎉 네가 이겼어' : '😢 상대가 이겼어') + (how ? ' · ' + how : '') +
       (rec.result ? ' (' + rec.result + ')' : '');
@@ -11533,7 +11598,7 @@
 
   function gameResultShort(rec) {
     if (!rec) { return ''; }
-    if (!rec.winner) { return rec.endType === 'stalemate' ? '무승부 · 스테일메이트' : '무승부'; }
+    if (!rec.winner) { return gameDrawLabel(rec.endType); }
     return rec.winner === gameMyColor(rec) ? '🎉 네가 이겼어' : '😢 상대가 이겼어';
   }
 
@@ -11968,6 +12033,13 @@
     return out;
   }
 
+  /* 같은 국면(판 64자+차례)이 이 대국에서 몇 번째인지 센다. 첫 수 전 초기 국면도 한 번으로 센다. */
+  function netChessRepCount(rec, key) {
+    var i, n = key === (gameInitialBoard('chess') + 'w') ? 1 : 0;
+    for (i = 0; i < rec.posKeys.length; i++) { if (rec.posKeys[i] === key) { n += 1; } }
+    return n;
+  }
+
   function netChessRender() {
     var board = $('net-chess-board'), rec = net.game;
     if (!board || !rec) { return; }
@@ -12035,7 +12107,7 @@
   }
 
   function netChessMove(from, to) {
-    var rec = net.game, st, legal, mv = null, i, k, cap, moves, inCheck;
+    var rec = net.game, st, legal, mv = null, i, k, cap, moves, inCheck, pkey, repN;
     if (!rec || rec.status !== 'playing') { return false; }
     var my = gameMyColor(rec);
     if (rec.turn !== my) { showToast('상대 차례예요'); return false; }
@@ -12055,6 +12127,10 @@
     rec.last = st.last;
     rec.lastTo = st.lastTo;
     rec.turn = st.turn;
+    /* 3회 반복 확인용 국면 키(판 64자+차례)를 최근 것부터 최대 GAME_CHESS_POS_KEEP 개 기억한다. */
+    pkey = rec.board + rec.turn;
+    rec.posKeys = rec.posKeys.slice(Math.max(0, rec.posKeys.length - GAME_CHESS_POS_KEEP + 1));
+    rec.posKeys.push(pkey);
     rec.seq = positiveInt(rec.seq, 0) + 1;
     rec.updatedAt = Date.now();
     net.sel = -1;
@@ -12064,6 +12140,11 @@
       inCheck = chessAttacked(st, chessKingSquare(st, st.turn), chessOther(st.turn));
       if (inCheck) { gameFinish(rec, gameOtherColor(st.turn), 'checkmate'); }
       else { gameFinish(rec, '', 'stalemate'); }
+    } else if (chessInsufficientMaterial(st)) {
+      gameFinish(rec, '', 'insufficient');
+    } else {
+      repN = netChessRepCount(rec, pkey);
+      if (repN >= 3) { gameFinish(rec, '', 'threefold'); }
     }
     persistDb();
     netRender();
@@ -12399,6 +12480,8 @@
           },
           chessState: function () { return chessState; },
           chessEndGame: chessEndGame,
+          chessCheckDraw: chessCheckDraw,
+          chessInsufficientMaterial: chessInsufficientMaterial,
           chessDiff: function () { return chessDiffLevel || chessDiffLoad(); },
           chessDiffSet: chessDiffSet,
           chessDiffLoad: chessDiffLoad,

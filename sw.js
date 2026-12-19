@@ -1,9 +1,9 @@
-/* 매일매일 Service Worker (v2.3.5)
+/* 매일매일 Service Worker (v2.3.6)
  * - 앱 껍데기(index.html·manifest·아이콘)만 미리 저장해 두고,
  *   Supabase 같은 외부 API·POST 요청은 절대 캐시하지 않고 그대로 통과시킨다.
  *   (실시간 채팅·대국·로그인이 캐시에 가로막히면 안 됨)
  */
-var VERSION = '2.3.5';
+var VERSION = '2.3.6';
 var CACHE = 'maeilmaeil-v' + VERSION;
 var CORE = [
   './',
