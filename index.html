@@ -205,7 +205,7 @@
   .museum-sub{font-size:11px;font-weight:800;color:var(--muted)}
   .museum-close{flex:none;border:1.5px solid var(--bline);background:#fff;color:var(--bink);border-radius:12px;font-family:inherit;font-size:12px;font-weight:900;padding:9px 12px;min-height:38px;cursor:pointer}
   .museum-badge{align-self:flex-start;margin:0 2px 8px;font-size:11.5px;font-weight:900;color:#fff;background:linear-gradient(160deg,var(--b0),var(--b2));border-radius:999px;padding:6px 12px;box-shadow:0 6px 14px rgba(234,88,12,.28)}
-  .museum-eras{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:0 0 8px}
+  .museum-eras{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:0 0 8px}
   .museum-era{border:1.5px solid var(--bline);background:#fff;color:var(--bink);border-radius:11px;font-family:inherit;font-size:10.5px;font-weight:900;padding:8px 2px;min-height:38px;cursor:pointer;white-space:nowrap}
   .museum-era.active{background:linear-gradient(160deg,var(--b0),var(--b2));border-color:transparent;color:#fff;box-shadow:0 5px 12px rgba(234,88,12,.28)}
   .museum-era:active{transform:scale(.97)}
@@ -223,11 +223,9 @@
   .ex-desc{margin:0 0 10px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.5}
   .ex-phone{border-radius:18px;padding:10px 10px 9px;background:#fff;border:1.5px solid #ffe1cc;box-shadow:0 8px 18px rgba(234,88,12,.10)}
   .ex-coral{background:linear-gradient(180deg,#fff8f4,#fff);border-color:#ffd7c4}
-  .ex-orange{background:linear-gradient(180deg,#fff7ed,#fff);border-color:#fed7aa}
   .ex-appbar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
   .ex-appbar b{font-size:13px;font-weight:900;color:#1d2030}
   .ex-logo{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:#ffe4d6;font-size:13px}
-  .ex-logo-new{background:linear-gradient(160deg,var(--b0),var(--b2));color:#fff;font-size:13px;font-weight:900}
   .ex-dot-pill{margin-left:auto;font-size:9.5px;font-weight:900;color:var(--bink);background:var(--bsoft2);border-radius:999px;padding:2px 7px}
   .ex-stamp{width:86px;height:86px;margin:2px auto 8px;border-radius:50%;border:2px dashed #ffb59a;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#fff,#fff3ee 72%);color:#e05a36}
   .ex-stamp span{font-size:20px;font-weight:900;line-height:1.05}
@@ -256,10 +254,6 @@
   .ex-bubble{max-width:82%;font-size:11px;font-weight:800;border-radius:12px;padding:7px 10px}
   .ex-bubble.them{align-self:flex-start;background:#fff3ee;color:#6b5560}
   .ex-bubble.me{align-self:flex-end;background:linear-gradient(160deg,#ff7a59,#e0563a);color:#fff}
-  .ex-tl{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
-  .ex-tl-node{font-size:11px;font-weight:900;border-radius:10px;padding:6px 9px;background:#fffaf5;border:1.5px solid #fed7aa;color:#9a7a66}
-  .ex-tl-node.done{background:#fff1e6;border-color:#fb923c;color:#9a3412}
-  .ex-tl-node.on{background:linear-gradient(160deg,var(--b0),var(--b2));border-color:transparent;color:#fff}
 </style>
 </head>
 <body>
@@ -308,7 +302,6 @@
       <button class="museum-era active" type="button" role="tab" aria-selected="true" data-museum-go="0">v1.0</button>
       <button class="museum-era" type="button" role="tab" aria-selected="false" data-museum-go="1">v1.5~2.0</button>
       <button class="museum-era" type="button" role="tab" aria-selected="false" data-museum-go="2">v2.1~2.3</button>
-      <button class="museum-era" type="button" role="tab" aria-selected="false" data-museum-go="3">항상하자 v3.0.0</button>
     </div>
     <div class="museum-stage" id="museum-stage">
       <div class="museum-exhibit" id="museum-exhibit" aria-readonly="true"></div>
@@ -316,7 +309,7 @@
     </div>
     <div class="museum-nav">
       <button class="museum-btn" id="museum-prev" type="button">← 이전</button>
-      <span class="museum-count" id="museum-count">1 / 4</span>
+      <span class="museum-count" id="museum-count">1 / 3</span>
       <button class="museum-btn" id="museum-next" type="button">다음 →</button>
     </div>
   </div>
@@ -360,20 +353,6 @@
           '<div class="ex-cardhead">🎮 휴식 게임 <span class="ex-pts">공부 5개 열림</span></div>' +
           '<div class="ex-games"><span>♟️ 체스</span><span>⚫ 바둑</span><span>🏠 집짓기</span><span>🃏 짝맞추기</span></div>' +
           '<div class="ex-chat"><div class="ex-bubble them">오늘 출석 했어?</div><div class="ex-bubble me">응! 같이 한 판 두자 🎮</div></div>' +
-        '</div>'
-    },
-    {
-      tag: '2026.12.30 · 이름 변경',
-      title: '항상하자 v3.0.0 (개편 전)',
-      desc: '매일매일이 이름을 항상하자로 바꾸고, 주황 타임라인 개편 전의 5탭 화면으로 이어 가던 버전이에요.',
-      html:
-        '<div class="ex-phone ex-orange">' +
-          '<div class="ex-appbar"><span class="ex-logo ex-logo-new">ㅎ</span><b>항상하자</b><span class="ex-dot-pill">v3.0.0</span></div>' +
-          '<div class="ex-tl">' +
-            '<div class="ex-tl-node done">🧡 항상하자의 역사</div>' +
-            '<div class="ex-tl-node on">매일매일 → 항상하자</div>' +
-          '</div>' +
-          '<div class="ex-5tabs"><span class="on">출석 체크</span><span>공부</span><span>휴식 게임</span><span>친구</span><span>프로필</span></div>' +
         '</div>'
     }
   ];
